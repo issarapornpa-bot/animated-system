@@ -60,13 +60,13 @@
 </section>
 
 <section class="section" id="page-map">
-  <div class="page-head"><div><div class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</div><h1 class="page-title">แผนที่กลุ่มเปราะบาง</h1><div class="page-desc">แสดงตำแหน่งบ้านตามพิกัดที่บันทึกไว้บนแผนที่ชุมชน</div></div><button class="btn btn-primary protected-action" onclick="openPatientModal()">＋ เพิ่มผู้ป่วย</button></div>
+  <div class="page-head"><div><div class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</div><h1 class="page-title">แผนที่กลุ่มเปราะบาง</h1><div class="page-desc">แสดงเลขที่บ้านตามพิกัดบนแผนที่ (ข้อมูลตำแหน่งแสดงหลังเข้าสู่ระบบ)</div></div><button class="btn btn-primary protected-action" onclick="openPatientModal()">＋ เพิ่มผู้ป่วย</button></div>
   <div class="map-layout">
     <div><div class="map-box" id="map"></div><div class="map-legend"><span><i class="dot" style="background:#e45b50"></i>ติดเตียง</span><span><i class="dot" style="background:#f28b28"></i>ผู้พิการ</span><span><i class="dot" style="background:#4c82d8"></i>โรคเรื้อรัง</span><span><i class="dot" style="background:#299b72"></i>ติดตามแล้ว</span></div></div>
     <div class="map-side">
       <div class="filter-panel"><div class="filter-title">ตัวกรองแผนที่</div><div class="field"><label>ประเภทกลุ่มเปราะบาง</label><select id="mapType" onchange="renderMapMarkers()"><option value="">ทั้งหมด</option><option>ผู้พิการ</option><option>ผู้ป่วยโรคเรื้อรัง</option><option>ผู้ป่วยติดเตียง</option></select></div><div class="field"><label>หมู่ที่</label><select id="mapVillage" onchange="renderMapMarkers()"><option value="">ทุกหมู่บ้าน</option></select></div><div class="field"><label>สถานะการติดตาม</label><select id="mapFollow" onchange="renderMapMarkers()"><option value="">ทั้งหมด</option><option>รอติดตาม</option><option>ติดตามแล้ว</option></select></div><button class="btn btn-light" style="width:100%" onclick="clearMapFilters()">ล้างตัวกรอง</button></div>
       <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;color:#777;line-height:2">ไม่มีข้อมูล</div></div>
-      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">เลือกตัวกรองเพื่อแสดงกลุ่มเป้าหมาย คลิกหมุดเพื่อดูรายละเอียด (ต้องเข้าสู่ระบบ) และใช้ปุ่มนำทางเพื่อเปิด Google Maps</div></div>
+      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">เข้าสู่ระบบเพื่อดูตำแหน่งบ้าน ซูมเข้าเพื่อแสดงเลขที่บ้านบนแผนที่ คลิกหมุดเพื่อดูพิกัดและเปิด Google Maps</div></div>
     </div>
   </div>
 </section>
@@ -107,7 +107,147 @@
 // ใส่ URL ของ Google Apps Script Web App ที่ได้จากการ Deploy ในบรรทัดนี้
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxl4wWTfnu2JGaGKQqArv-0DfzUtZTVzUZWgZFvyFEYjvLucOuAQ8X-L5wajWYcKPGB/exec";
 const DEMO_MODE = !GAS_URL.startsWith("https://script.google.com/");
-const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],map:null,markers:[],charts:{},currentPage:"dashboard"};
+const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,charts:{},currentPage:"dashboard"};
+// Source PDF labels are reversed: 16.x is latitude and 102.x is longitude.
+const HOUSE_LOCATIONS=[
+  ["16",16.88509484590873,102.25808680057526],
+  ["38",16.88283367822775,102.25765228271484],
+  ["61",16.88170436754228,102.25906312465668],
+  ["26",16.88240762089905,102.25814044475555],
+  ["161",16.88157603635513,102.25837111473083],
+  ["159",16.881647901830686,102.25765764713287],
+  ["158",16.882202291722585,102.2588860988617],
+  ["157",16.880498050939384,102.25828528404236],
+  ["156",16.879871789919093,102.25848913192749],
+  ["155",16.8803697189323,102.25834429264069],
+  ["154",16.881653035077896,102.25801706314087],
+  ["153",16.88145283833341,102.25934743881226],
+  ["151",16.884332571067585,102.25767910480499],
+  ["149",16.88233575571268,102.2588700056076],
+  ["146",16.88452249842032,102.25776493549347],
+  ["145",16.884635428107025,102.25759327411652],
+  ["143",16.882962008560032,102.25875735282898],
+  ["142",16.88084711355735,102.25936353206635],
+  ["141",16.880123321234212,102.2584730386734],
+  ["139",16.88185836485172,102.25742697715759],
+  ["138",16.881863498093203,102.25728750228882],
+  ["136",16.884009180811077,102.25881099700928],
+  ["135",16.88203289498389,102.25930988788605],
+  ["134",16.8817505667483,102.2593206167221],
+  ["133",16.883526660985652,102.25902020931244],
+  ["132",16.883978381710133,102.25819945335388],
+  ["131",16.88144257182798,102.25904703140259],
+  ["130",16.88170436754228,102.25730359554291],
+  ["129",16.88280801215084,102.2591382265091],
+  ["125",16.88407077899788,102.25857496261597],
+  ["124",16.88206882763813,102.25882709026337],
+  ["122",16.882931209288238,102.25913286209106],
+  ["120",16.88224335757574,102.25743234157562],
+  ["119",16.881853231610094,102.25851595401764],
+  ["118",16.884132377164597,102.25824773311615],
+  ["117",16.88405537945307,102.25803852081299],
+  ["116",16.88370632276689,102.25713193416595],
+  ["115",16.881853231610094,102.25840866565704],
+  ["114",16.88334186583227,102.25707828998566],
+  ["113",16.883788453809935,102.25893437862396],
+  ["111",16.881026777888543,102.25934743881226],
+  ["109",16.88190456402004,102.25717484951019],
+  ["108",16.884640561273,102.25743234157562],
+  ["106",16.882397354445523,102.25743234157562],
+  ["104",16.882099627050604,102.25914895534515],
+  ["103",16.882659148835874,102.25920796394348],
+  ["102",16.882458953158274,102.25775420665741],
+  ["101",16.882330622484048,102.25772738456726],
+  ["100",16.8838911175635,102.25778639316559],
+  ["99",16.88374225510263,102.25757718086243],
+  ["97",16.883454796225273,102.25804924964905],
+  ["96",16.88195076317708,102.25798487663269],
+  ["95",16.882002095560512,102.25719094276428],
+  ["94",16.88445063403905,102.25714266300201],
+  ["93",16.883085205596934,102.25832283496857],
+  ["92",16.883218668962854,102.25674033164978],
+  ["90",16.884373636457344,102.25736260414124],
+  ["88",16.882084227344993,102.2573733329773],
+  ["87",16.881632502088234,102.25778639316559],
+  ["86",16.881868631334545,102.25814580917358],
+  ["85",16.880564783548586,102.2593367099762],
+  ["84",16.8816094024722,102.257526218891],
+  ["83",16.882874743943567,102.25672960281372],
+  ["82",16.882556484412344,102.25853741168976],
+  ["79",16.883316199824442,102.25862324237823],
+  ["78",16.88213042645805,102.25768983364105],
+  ["77",16.882089360580345,102.25823163986206],
+  ["76",16.88124750811856,102.25932598114014],
+  ["74",16.881488771098052,102.25776493549347],
+  ["71",16.882669415275153,102.25905239582062],
+  ["70",16.881611969096337,102.2582745552063],
+  ["69",16.881863498093203,102.2579151391983],
+  ["68",16.881853231610094,102.25869834423065],
+  ["66",16.882222824650274,102.25915431976318],
+  ["65",16.882346022169553,102.25912749767303],
+  ["64",16.88253595152094,102.25925624370575],
+  ["63",16.882915809650452,102.25892901420593],
+  ["62",16.88137583952902,102.25809216499329],
+  ["59",16.882346022169553,102.2593206167221],
+  ["57",16.882371688309288,102.25862324237823],
+  ["55",16.883675523616546,102.2577702999115],
+  ["54",16.883018473878582,102.25862860679626],
+  ["53",16.883778187431506,102.25810825824738],
+  ["52",16.882920942863183,102.25800096988678],
+  ["51",16.88366525723197,102.25728213787079],
+  ["50",16.884091311722358,102.2577166557312],
+  ["49",16.883244334983953,102.25888073444366],
+  ["48",16.88231522279728,102.25724458694458],
+  ["47",16.88185836485172,102.25749135017395],
+  ["46",16.87941492606117,102.25869297981262],
+  ["45",16.881945629937963,102.2577702999115],
+  ["44",16.879979589095175,102.25846767425537],
+  ["43",16.882412754125596,102.25699245929718],
+  ["41",16.8826437491759,102.2567617893219],
+  ["40",16.883218668962854,102.25762009620667],
+  ["39",16.882648882396037,102.25713729858398],
+  ["37",16.88385518525611,102.25849449634552],
+  ["36",16.88179676594302,102.25884318351746],
+  ["35",16.881504170852235,102.25812435150146],
+  ["33",16.883398331037228,102.25819408893585],
+  ["32",16.882202291722585,102.2593367099762],
+  ["31",16.881514437354323,102.25733041763306],
+  ["30",16.88283881144272,102.25756108760834],
+  ["29",16.88363445807491,102.2580760717392],
+  ["28",16.883346999033424,102.25831747055054],
+  ["27",16.882094493815544,102.25803852081299],
+  ["25",16.88268994815204,102.25790977478027],
+  ["24",16.883146804085243,102.25808680057526],
+  ["23",16.883264867798314,102.259122133255],
+  ["22",16.882710481026706,102.25760400295258],
+  ["21",16.883280267407613,102.25733041763306],
+  ["20",16.882797745719095,102.25691199302673],
+  ["19",16.883557460160283,102.25752890110016],
+  ["17",16.884250440261276,102.25778639316559],
+  ["15",16.88190456402004,102.25930988788605],
+  ["14",16.883593392524354,102.25837111473083],
+  ["13",16.882253624037634,102.25765228271484],
+  ["12",16.88259755018845,102.25753426551819],
+  ["11",16.882269023729428,102.25841403007507],
+  ["10",16.883511261396453,102.25859105587006],
+  ["9",16.883085205596934,102.25780248641968],
+  ["8",16.881863498093203,102.25825846195221],
+  ["7",16.885647406002505,102.25768767005218],
+  ["6",16.884445500867923,102.25792050361633],
+  ["3",16.883141670878643,102.25770056247711],
+  ["1",16.883516394592988,102.25774347782135],
+  ["123",16.881509304103346,102.2587251663208],
+  ["150",16.881365573019387,102.25781857967377],
+  ["162",16.88148363784638,102.25885391235352],
+  ["2",16.883480462214262,102.25789904594421],
+  ["18",16.88221769141856,102.2580760717392],
+  ["121",16.883454796225273,102.256600856781],
+  ["89",16.883398331037228,102.25692808628082],
+  ["22/1",16.88250515217963,102.25734651088715],
+  ["107",16.88294147571272,102.25742697715759],
+  ["182",16.882048294693682,102.25856959819794],
+  ["5",16.882648882396037,102.25832283496857]
+];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}):"-";
@@ -122,7 +262,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");$("loginTop").onclick=showLogin;$("logoutBtn").onclick=logout;
 function showLogin(){openModal("เข้าสู่ระบบเจ้าหน้าที่",`<div style="text-align:center;margin-bottom:18px"><div class="lock-icon">🔐</div><b>ยินดีต้อนรับกลับ</b><div class="muted" style="font-size:11px;margin-top:5px">กรุณาเข้าสู่ระบบเพื่อเข้าถึงข้อมูลผู้ป่วย</div></div><div class="field"><label>ชื่อผู้ใช้</label><input id="loginUser" value="admin" autocomplete="username"></div><div class="field"><label>รหัสผ่าน</label><input id="loginPass" type="password" value="1234" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div><div class="notice">บัญชีเริ่มต้นสำหรับทดสอบ: admin / 1234 กรุณาเปลี่ยนรหัสผ่านก่อนใช้งานจริง</div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ →</button>`)}
 async function doLogin(){try{const r=await api("login",{username:$("loginUser").value.trim(),password:$("loginPass").value});state.token=r.token;state.user=r.user||"admin";sessionStorage.setItem("vcm_token",state.token);sessionStorage.setItem("vcm_user",state.user);setAuthUI();closeModal();toast("เข้าสู่ระบบสำเร็จ");await refreshData();if(state.currentPage==="dashboard")go("dashboard")}catch(e){toast(e.message)}}
-async function logout(){try{await api("logout",{})}catch(e){}state.token="";state.user="";sessionStorage.removeItem("vcm_token");sessionStorage.removeItem("vcm_user");setAuthUI();state.patients=[];state.visits=[];state.assessments=[];state.assistance=[];closeModal();go("dashboard");renderDashboard();toast("ออกจากระบบแล้ว")}
+async function logout(){try{await api("logout",{})}catch(e){}state.token="";state.user="";sessionStorage.removeItem("vcm_token");sessionStorage.removeItem("vcm_user");setAuthUI();state.patients=[];state.visits=[];state.assessments=[];state.assistance=[];if(state.map)renderMapMarkers();closeModal();go("dashboard");renderDashboard();toast("ออกจากระบบแล้ว")}
 function openModal(title,body,foot){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalFoot").innerHTML=foot;$("modalBackdrop").classList.add("show")}
 function closeModal(){$("modalBackdrop").classList.remove("show")}
 function patientForm(p={}){return `<form id="patientForm" onsubmit="event.preventDefault();savePatientForm()"><input type="hidden" id="p_id" value="${esc(p.id||"")}"><div class="form-grid">
@@ -154,8 +294,45 @@ async function deletePatient(id){if(!confirm("ยืนยันลบทะเ�
 function riskPill(r){return `<span class="pill ${r==="เร่งด่วน"?"pill-red":r==="สูง"?"pill-orange":r==="ปานกลาง"?"pill-blue":"pill-green"}">${esc(r||"ทั่วไป")}</span>`}
 function renderPatients(){const q=($("patientSearch")?.value||"").toLowerCase(),t=$("patientType")?.value||"",r=$("patientRisk")?.value||"";const rows=state.patients.filter(p=>(!q||[p.name,p.id,p.village,p.houseNo].join(" ").toLowerCase().includes(q))&&(!t||p.type===t)&&(!r||p.risk===r));$("patientRows").innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.id)}</td><td><span class="patient-name">${esc(p.name)}</span><br><span class="muted">${esc(p.houseNo||"-")}</span></td><td><span class="pill pill-orange">${esc(p.type)}</span></td><td>${age(p.birthDate)}</td><td>${esc(p.village||"-")}</td><td>${riskPill(p.risk)}</td><td><span class="pill ${p.followStatus==="ติดตามแล้ว"?"pill-green":"pill-gray"}">${esc(p.followStatus||"รอติดตาม")}</span></td><td><button class="btn btn-light" onclick="openPatientModal('${esc(p.id)}')">แก้ไข</button> <button class="btn btn-danger" onclick="deletePatient('${esc(p.id)}')">ลบ</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">ไม่พบข้อมูลผู้ป่วย</td></tr>`}
 function age(b){if(!b)return"-";return Math.max(0,Math.floor((Date.now()-new Date(b).getTime())/31557600000))+" ปี"}
-function initMap(){if(state.map){state.map.invalidateSize();renderMapMarkers();return}state.map=L.map("map").setView([16.05,102.73],11);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics, and the GIS User Community'}).addTo(state.map);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Labels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community'}).addTo(state.map);renderMapMarkers()}
-function renderMapMarkers(){if(!state.map)return;state.markers.forEach(m=>state.map.removeLayer(m));state.markers=[];const t=$("mapType").value,v=$("mapVillage").value,f=$("mapFollow").value;const ps=state.patients.filter(p=>p.lat&&p.lng&&(!t||p.type===t)&&(!v||p.village===v)&&(!f||(p.followStatus||"รอติดตาม")===f));ps.forEach(p=>{const c=typeColor(p.type);const icon=L.divIcon({className:"",html:`<div style="width:18px;height:18px;border:3px solid white;border-radius:50%;background:${c};box-shadow:0 2px 8px #0005"></div>`,iconSize:[18,18],iconAnchor:[9,9]});const m=L.marker([+p.lat,+p.lng],{icon}).addTo(state.map);const detail=isLogged()?`<div>${esc(p.type)} · ${esc(p.risk||"ทั่วไป")}</div><div>หมู่ ${esc(p.village||"-")} ${esc(p.houseNo||"")}</div><div>${esc(p.condition||"")}</div><div style="margin-top:8px"><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">เปิด Google Maps นำทาง ↗</a></div><div><button onclick="openPatientModal('${esc(p.id)}')" style="margin-top:6px;border:0;background:#fff0e5;color:#cf6716;padding:5px 8px;border-radius:6px">ดู/แก้ไขข้อมูล</button></div>`:"<div>กรุณาเข้าสู่ระบบเพื่อดูรายละเอียด</div>";m.bindPopup(`<div class="map-popup"><b>${isLogged()?esc(p.name):"ตำแหน่งกลุ่มเปราะบาง"}</b>${detail}</div>`);state.markers.push(m)});$("mapSummary").innerHTML=`แสดงบนแผนที่ <b>${ps.length}</b> ราย<br>มีพิกัดทั้งหมด ${state.patients.filter(p=>p.lat&&p.lng).length} ราย`;const villages=[...new Set(state.patients.map(p=>p.village).filter(Boolean))].sort();const sel=$("mapVillage"),old=sel.value;sel.innerHTML='<option value="">ทุกหมู่บ้าน</option>'+villages.map(x=>`<option>${esc(x)}</option>`).join("");sel.value=old}
+function initMap(){if(state.map){state.map.invalidateSize();renderMapMarkers();return}state.map=L.map("map").setView([16.05,102.73],11);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics, and the GIS User Community'}).addTo(state.map);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Labels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community'}).addTo(state.map);state.map.on("zoomend",updateHouseLabels);renderMapMarkers()}
+function updateHouseLabels(){if(!state.map)return;const show=state.map.getZoom()>=17;state.houseMarkers.forEach(marker=>{if(show)marker.openTooltip();else marker.closeTooltip()})}
+function renderMapMarkers(){
+  if(!state.map)return;
+  state.markers.forEach(m=>state.map.removeLayer(m));
+  state.markers=[];
+  state.houseMarkers.forEach(m=>state.map.removeLayer(m));
+  state.houseMarkers=[];
+  const t=$("mapType").value,v=$("mapVillage").value,f=$("mapFollow").value;
+  const hasCoordinates=p=>p.lat!=null&&p.lng!=null&&String(p.lat).trim()!==""&&String(p.lng).trim()!==""&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lng))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lng))<=180;
+  const allMapped=state.patients.filter(hasCoordinates);
+  const ps=isLogged()?allMapped.filter(p=>(!t||p.type===t)&&(!v||p.village===v)&&(!f||(p.followStatus||"รอติดตาม")===f)):[];
+  ps.forEach(p=>{
+    const lat=Number(p.lat),lng=Number(p.lng),c=typeColor(p.type);
+    const icon=L.divIcon({className:"",html:`<div style="width:18px;height:18px;border:3px solid white;border-radius:50%;background:${c};box-shadow:0 2px 8px #0005"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
+    const m=L.marker([lat,lng],{icon}).addTo(state.map);
+    const detail=`<div>${esc(p.type)} · ${esc(p.risk||"ทั่วไป")}</div><div>บ้านเลขที่ ${esc(p.houseNo||"-")} · หมู่ ${esc(p.village||"-")}</div><div>พิกัด: ${lat.toFixed(6)}, ${lng.toFixed(6)}</div><div>${esc(p.condition||"")}</div><div style="margin-top:8px"><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}">เปิด Google Maps นำทาง ↗</a></div><div><button onclick="openPatientModal('${esc(p.id)}')" style="margin-top:6px;border:0;background:#fff0e5;color:#cf6716;padding:5px 8px;border-radius:6px">ดู/แก้ไขข้อมูล</button></div>`;
+    m.bindPopup(`<div class="map-popup"><b>${esc(p.name)}</b>${detail}</div>`);
+    state.markers.push(m);
+  });
+  if(isLogged()){
+    HOUSE_LOCATIONS.forEach(([houseNo,lat,lng])=>{
+      const marker=L.circleMarker([lat,lng],{radius:6,color:"#fff",weight:2,fillColor:"#f47b20",fillOpacity:1}).addTo(state.map);
+      marker.bindTooltip(esc(houseNo),{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
+      marker.bindPopup(`<div class="map-popup"><b>บ้านเลขที่ ${esc(houseNo)}</b><div>พิกัด: ${lat.toFixed(6)}, ${lng.toFixed(6)}</div><div style="margin-top:8px"><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}">เปิด Google Maps นำทาง ↗</a></div></div>`);
+      state.houseMarkers.push(marker);
+    });
+    updateHouseLabels();
+    if(!state.houseLocationsFitted&&HOUSE_LOCATIONS.length){
+      state.map.fitBounds(L.latLngBounds(HOUSE_LOCATIONS.map(([,lat,lng])=>[lat,lng])),{padding:[24,24],maxZoom:17});
+      state.houseLocationsFitted=true;
+    }
+  }
+  $("mapSummary").innerHTML=isLogged()?`แสดงบ้านเลขที่ <b>${HOUSE_LOCATIONS.length}</b> หลัง<br>แสดงผู้ป่วย <b>${ps.length}</b> ราย<br>ผู้ป่วยมีพิกัด ${allMapped.length} ราย`:"เข้าสู่ระบบเพื่อดูตำแหน่งบ้านและข้อมูลบนแผนที่";
+  const villages=[...new Set(state.patients.map(p=>p.village).filter(Boolean))].sort();
+  const sel=$("mapVillage"),old=sel.value;
+  sel.innerHTML='<option value="">ทุกหมู่บ้าน</option>'+villages.map(x=>`<option>${esc(x)}</option>`).join("");
+  sel.value=old;
+}
 function clearMapFilters(){$("mapType").value="";$("mapVillage").value="";$("mapFollow").value="";renderMapMarkers()}
 function openVisitModal(){const opts=state.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("");openModal("บันทึกการเยี่ยมบ้าน",`<div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="v_patient">${opts}</select></div><div class="field"><label>วันที่เยี่ยม *</label><input type="date" id="v_date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>ผู้เยี่ยม</label><input id="v_staff" value="${esc(state.user)}"></div><div class="field"><label>ผลการเยี่ยม</label><select id="v_result"><option>เยี่ยมตามแผน</option><option>พบปัญหาต้องติดตาม</option><option>ไม่พบผู้ป่วย</option><option>ส่งต่อ</option></select></div><div class="field full"><label>รายละเอียดการเยี่ยม</label><textarea id="v_detail"></textarea></div><div class="field"><label>วันนัดครั้งถัดไป</label><input type="date" id="v_next"></div><div class="field"><label>สถานะหลังเยี่ยม</label><select id="v_status"><option>ติดตามแล้ว</option><option>รอติดตาม</option></select></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveVisit()">บันทึก</button>`)}
 async function saveVisit(){const d={patientId:$("v_patient").value,date:$("v_date").value,staff:$("v_staff").value,result:$("v_result").value,detail:$("v_detail").value,nextDate:$("v_next").value,status:$("v_status").value};try{await api("saveVisit",d);closeModal();await refreshData();toast("บันทึกการเยี่ยมบ้านแล้ว")}catch(e){toast(e.message)}}

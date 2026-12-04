@@ -17,6 +17,11 @@
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-side{display:grid;grid-template-columns:1fr 1fr}.map-box{height:470px}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0001}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:64px;padding:0 16px}.content{padding:22px 15px 35px}.mobile-menu{display:inline-grid}.date-chip{display:none}.page-title{font-size:21px}.page-head{align-items:center}.stats{gap:10px}.stat-card{padding:14px}.stat-num{font-size:24px}.map-side{grid-template-columns:1fr}.map-box{height:420px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.table th,.table td{padding:11px 8px}}
 </style>
+<style>
+.nav button.locked{color:#999;opacity:.8}
+.nav button .lock-tag{margin-left:auto;font-size:10px}
+.house-number-tooltip{border:0;border-radius:6px;box-shadow:0 2px 8px #0003;font:600 11px 'IBM Plex Sans Thai',sans-serif}
+</style>
 </head>
 <body>
 <div class="app">
@@ -25,12 +30,12 @@
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">▦</span> ภาพรวม</button>
-    <button data-page="map"><span class="ico">⌖</span> แผนที่กลุ่มเปราะบาง</button>
+    <button data-page="map" class="protected"><span class="ico">⌖</span> แผนที่กลุ่มเปราะบาง <span class="lock-tag">🔒</span></button>
     <button data-page="patients" class="protected"><span class="ico">♙</span> ทะเบียนผู้ป่วย <span class="lock-tag">🔒</span></button>
     <button data-page="visits" class="protected"><span class="ico">⌂</span> บันทึกเยี่ยมบ้าน <span class="lock-tag">🔒</span></button>
     <button data-page="assessment" class="protected"><span class="ico">☷</span> ทะเบียนผู้ได้รับประเมิน <span class="lock-tag">🔒</span></button>
     <button data-page="assistance" class="protected"><span class="ico">♡</span> ความช่วยเหลือ <span class="lock-tag">🔒</span></button>
-    <div class="nav-label">ANALYTICS</div>
+    <div class="nav-label protected-nav-label">ANALYTICS</div>
     <button data-page="reports" class="protected"><span class="ico">▤</span> รายงานและสถิติ <span class="lock-tag">🔒</span></button>
   </nav>
   <div class="side-bottom"><div class="user-mini"><div class="avatar">VC</div><div><b id="sideUser">ผู้เยี่ยมชม</b><small id="sideRole">ยังไม่ได้เข้าสู่ระบบ</small></div></div></div>
@@ -62,11 +67,10 @@
 <section class="section" id="page-map">
   <div class="page-head"><div><div class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</div><h1 class="page-title">แผนที่กลุ่มเปราะบาง</h1><div class="page-desc">แสดงเลขที่บ้านตามพิกัดบนแผนที่ (ข้อมูลตำแหน่งแสดงหลังเข้าสู่ระบบ)</div></div><button class="btn btn-primary protected-action" onclick="openPatientModal()">＋ เพิ่มผู้ป่วย</button></div>
   <div class="map-layout">
-    <div><div class="map-box" id="map"></div><div class="map-legend"><span><i class="dot" style="background:#e45b50"></i>ติดเตียง</span><span><i class="dot" style="background:#f28b28"></i>ผู้พิการ</span><span><i class="dot" style="background:#4c82d8"></i>โรคเรื้อรัง</span><span><i class="dot" style="background:#299b72"></i>ติดตามแล้ว</span></div></div>
+    <div><div class="map-box" id="map"></div><div class="map-legend"><span><i class="dot" style="background:#f47b20"></i>บ้านกลุ่มเปราะบาง</span></div></div>
     <div class="map-side">
-      <div class="filter-panel"><div class="filter-title">ตัวกรองแผนที่</div><div class="field"><label>ประเภทกลุ่มเปราะบาง</label><select id="mapType" onchange="renderMapMarkers()"><option value="">ทั้งหมด</option><option>ผู้พิการ</option><option>ผู้ป่วยโรคเรื้อรัง</option><option>ผู้ป่วยติดเตียง</option></select></div><div class="field"><label>หมู่ที่</label><select id="mapVillage" onchange="renderMapMarkers()"><option value="">ทุกหมู่บ้าน</option></select></div><div class="field"><label>สถานะการติดตาม</label><select id="mapFollow" onchange="renderMapMarkers()"><option value="">ทั้งหมด</option><option>รอติดตาม</option><option>ติดตามแล้ว</option></select></div><button class="btn btn-light" style="width:100%" onclick="clearMapFilters()">ล้างตัวกรอง</button></div>
       <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;color:#777;line-height:2">ไม่มีข้อมูล</div></div>
-      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">เข้าสู่ระบบเพื่อดูตำแหน่งบ้าน ซูมเข้าเพื่อแสดงเลขที่บ้านบนแผนที่ คลิกหมุดเพื่อดูพิกัดและเปิด Google Maps</div></div>
+      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">คลิกตำแหน่งบนแผนที่เพื่อเพิ่มบ้านกลุ่มเปราะบาง ระบุเลขที่บ้านแล้วกดบันทึก ซูมเข้าเพื่อแสดงเลขที่บ้านใกล้หมุด</div></div>
     </div>
   </div>
 </section>
@@ -107,8 +111,9 @@
 // ใส่ URL ของ Google Apps Script Web App ที่ได้จากการ Deploy ในบรรทัดนี้
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxl4wWTfnu2JGaGKQqArv-0DfzUtZTVzUZWgZFvyFEYjvLucOuAQ8X-L5wajWYcKPGB/exec";
 const DEMO_MODE = !GAS_URL.startsWith("https://script.google.com/");
-const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,charts:{},currentPage:"dashboard"};
+const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,charts:{},currentPage:"dashboard"};
 // Source PDF labels are reversed: 16.x is latitude and 102.x is longitude.
+const HOUSE_LOCATIONS_KEY="vulnerableCareHouseLocations";
 const HOUSE_LOCATIONS=[
   ["16",16.88509484590873,102.25808680057526],
   ["38",16.88283367822775,102.25765228271484],
@@ -248,6 +253,25 @@ const HOUSE_LOCATIONS=[
   ["182",16.882048294693682,102.25856959819794],
   ["5",16.882648882396037,102.25832283496857]
 ];
+function getHouseLocations(){
+  try{
+    return [...HOUSE_LOCATIONS,...readSavedHouseLocations()];
+  }catch(error){
+    console.error("ไม่สามารถอ่านตำแหน่งบ้านจาก localStorage",error);
+    toast(error.message||"ไม่สามารถอ่านตำแหน่งบ้านจาก localStorage");
+    return HOUSE_LOCATIONS;
+  }
+}
+function readSavedHouseLocations(){
+  const saved=localStorage.getItem(HOUSE_LOCATIONS_KEY);
+  if(!saved)return [];
+  const locations=JSON.parse(saved);
+  if(!Array.isArray(locations))throw new Error("ข้อมูลตำแหน่งบ้านใน localStorage ไม่ถูกต้อง");
+  const isCoordinate=value=>(typeof value==="number"||(typeof value==="string"&&value.trim()!==""))&&Number.isFinite(Number(value));
+  const valid=locations.filter(p=>Array.isArray(p)&&p.length===3&&(typeof p[0]==="string"||typeof p[0]==="number")&&String(p[0]).trim()!==""&&isCoordinate(p[1])&&isCoordinate(p[2])&&Math.abs(Number(p[1]))<=90&&Math.abs(Number(p[2]))<=180);
+  if(valid.length!==locations.length)throw new Error("พบข้อมูลตำแหน่งบ้านใน localStorage ที่ไม่ถูกต้อง");
+  return valid;
+}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}):"-";
@@ -256,15 +280,38 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show")
 function api(action,data={}){return new Promise((resolve,reject)=>{if(DEMO_MODE){setTimeout(()=>resolve(demoApi(action,data)),180);return}const cb="vcmcb_"+Date.now()+"_"+Math.floor(Math.random()*9999);const script=document.createElement("script");const timer=setTimeout(()=>{cleanup();reject(new Error("เชื่อมต่อ GAS ไม่สำเร็จ กรุณาตรวจสอบ URL และการ Deploy"))},18000);function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}window[cb]=(res)=>{cleanup();if(res&&res.ok)resolve(res);else reject(new Error(res?.message||"เกิดข้อผิดพลาด"))};const params=new URLSearchParams({action,callback:cb,token:state.token,payload:JSON.stringify(data)});script.src=GAS_URL+"?"+params.toString();script.onerror=()=>{cleanup();reject(new Error("โหลดข้อมูลจาก GAS ไม่สำเร็จ"))};document.body.appendChild(script)})}
 function demoApi(action,d){const p=state.patients;if(action==="login"){if(d.username==="admin"&&d.password==="1234"){state.token="DEMO";state.user="admin";return{ok:true,token:"DEMO",user:"admin"}}throw Error("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง")}if(action==="logout")return{ok:true};if(["dashboard","listPatients","listVisits","listAssessments","listAssistance","reports"].includes(action))return{ok:true,patients:p,visits:state.visits,assessments:state.assessments,assistance:state.assistance};if(action==="savePatient"){let x={...d};if(x.id){let i=p.findIndex(a=>a.id===x.id);if(i>=0)p[i]=x}else{x.id="VCM-DEMO-"+String(Date.now()).slice(-6);x.createdAt=new Date().toISOString();p.unshift(x)}return{ok:true,patient:x}}if(action==="deletePatient"){state.patients=p.filter(x=>x.id!==d.id);return{ok:true}}if(action==="saveVisit"){state.visits.unshift({...d,id:"V"+Date.now()});return{ok:true}}if(action==="saveAssessment"){const i=d.id?state.assessments.findIndex(a=>a.id===d.id):-1;const a={...d,id:d.id||"A"+Date.now()};if(i>=0)state.assessments[i]=a;else state.assessments.unshift(a);return{ok:true,record:a}}if(action==="deleteAssessment"){state.assessments=state.assessments.filter(a=>a.id!==d.id);return{ok:true}}if(action==="saveAssistance"){state.assistance.unshift({...d,id:"S"+Date.now()});return{ok:true}}return{ok:true}}
 function isLogged(){return !!state.token}
-function setAuthUI(){ $("sideUser").textContent=isLogged()?state.user:"ผู้เยี่ยมชม";$("sideRole").textContent=isLogged()?"เจ้าหน้าที่สาธารณสุข":"ยังไม่ได้เข้าสู่ระบบ";$("loginTop").classList.toggle("hidden",isLogged());$("logoutBtn").classList.toggle("hidden",!isLogged());document.querySelectorAll(".protected").forEach(b=>b.classList.toggle("locked",!isLogged()));}
-function go(page){if(!["dashboard","map"].includes(page)&&!isLogged()){showLogin();toast("กรุณาเข้าสู่ระบบก่อนดูข้อมูล");return}state.currentPage=page;document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$("page-"+page).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumbTitle").textContent="/ "+({dashboard:"ภาพรวม",map:"แผนที่กลุ่มเปราะบาง",patients:"ทะเบียนผู้ป่วย",visits:"บันทึกเยี่ยมบ้าน",assessment:"ทะเบียนผู้ได้รับประเมิน",assistance:"ความช่วยเหลือ",reports:"รายงานและสถิติ"}[page]);$("sidebar").classList.remove("open");if(page==="map")setTimeout(initMap,120);if(page==="patients")renderPatients();if(page==="visits")renderVisits();if(page==="assessment")renderAssessments();if(page==="assistance")renderAssistance();if(page==="reports")renderReports()}
+function setAuthUI(){
+  $("sideUser").textContent=isLogged()?state.user:"ผู้เยี่ยมชม";
+  $("sideRole").textContent=isLogged()?"เจ้าหน้าที่สาธารณสุข":"ยังไม่ได้เข้าสู่ระบบ";
+  $("loginTop").classList.toggle("hidden",isLogged());
+  $("logoutBtn").classList.toggle("hidden",!isLogged());
+  document.querySelectorAll(".protected").forEach(b=>b.classList.toggle("locked",!isLogged()));
+  document.querySelectorAll(".protected .lock-tag").forEach(tag=>tag.classList.toggle("hidden",isLogged()));
+  document.querySelectorAll('.nav button[data-page]:not([data-page="dashboard"]):not([data-page="map"])').forEach(b=>b.classList.toggle("hidden",!isLogged()));
+  document.querySelectorAll(".protected-nav-label").forEach(label=>label.classList.toggle("hidden",!isLogged()));
+}
+function go(page){
+  if(page!=="dashboard"&&!isLogged()){showLogin();toast("กรุณาเข้าสู่ระบบก่อนดูข้อมูล");return}
+  state.currentPage=page;
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  $("page-"+page).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  $("crumbTitle").textContent="/ "+({dashboard:"ภาพรวม",map:"แผนที่กลุ่มเปราะบาง",patients:"ทะเบียนผู้ป่วย",visits:"บันทึกเยี่ยมบ้าน",assessment:"ทะเบียนผู้ได้รับประเมิน",assistance:"ความช่วยเหลือ",reports:"รายงานและสถิติ"}[page]);
+  $("sidebar").classList.remove("open");
+  if(page==="map")setTimeout(initMap,120);
+  if(page==="patients")renderPatients();
+  if(page==="visits")renderVisits();
+  if(page==="assessment")renderAssessments();
+  if(page==="assistance")renderAssistance();
+  if(page==="reports")renderReports();
+}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");$("loginTop").onclick=showLogin;$("logoutBtn").onclick=logout;
 function showLogin(){openModal("เข้าสู่ระบบเจ้าหน้าที่",`<div style="text-align:center;margin-bottom:18px"><div class="lock-icon">🔐</div><b>ยินดีต้อนรับกลับ</b><div class="muted" style="font-size:11px;margin-top:5px">กรุณาเข้าสู่ระบบเพื่อเข้าถึงข้อมูลผู้ป่วย</div></div><div class="field"><label>ชื่อผู้ใช้</label><input id="loginUser" value="admin" autocomplete="username"></div><div class="field"><label>รหัสผ่าน</label><input id="loginPass" type="password" value="1234" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div><div class="notice">บัญชีเริ่มต้นสำหรับทดสอบ: admin / 1234 กรุณาเปลี่ยนรหัสผ่านก่อนใช้งานจริง</div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ →</button>`)}
-async function doLogin(){try{const r=await api("login",{username:$("loginUser").value.trim(),password:$("loginPass").value});state.token=r.token;state.user=r.user||"admin";sessionStorage.setItem("vcm_token",state.token);sessionStorage.setItem("vcm_user",state.user);setAuthUI();closeModal();toast("เข้าสู่ระบบสำเร็จ");await refreshData();if(state.currentPage==="dashboard")go("dashboard")}catch(e){toast(e.message)}}
+async function doLogin(){try{const r=await api("login",{username:$("loginUser").value.trim(),password:$("loginPass").value});state.token=r.token;state.user=r.user||"admin";sessionStorage.setItem("vcm_token",state.token);sessionStorage.setItem("vcm_user",state.user);setAuthUI();closeModal();toast("เข้าสู่ระบบสำเร็จ");await refreshData();go("map")}catch(e){toast(e.message)}}
 async function logout(){try{await api("logout",{})}catch(e){}state.token="";state.user="";sessionStorage.removeItem("vcm_token");sessionStorage.removeItem("vcm_user");setAuthUI();state.patients=[];state.visits=[];state.assessments=[];state.assistance=[];if(state.map)renderMapMarkers();closeModal();go("dashboard");renderDashboard();toast("ออกจากระบบแล้ว")}
 function openModal(title,body,foot){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalFoot").innerHTML=foot;$("modalBackdrop").classList.add("show")}
-function closeModal(){$("modalBackdrop").classList.remove("show")}
+function closeModal(){$("modalBackdrop").classList.remove("show");state.pendingHouseCoordinates=null}
 function patientForm(p={}){return `<form id="patientForm" onsubmit="event.preventDefault();savePatientForm()"><input type="hidden" id="p_id" value="${esc(p.id||"")}"><div class="form-grid">
 <div class="field"><label>ชื่อ-สกุล *</label><input id="p_name" required value="${esc(p.name||"")}" placeholder="ชื่อ นามสกุล"></div>
 <div class="field"><label>เลขประจำตัวประชาชน / รหัสอ้างอิง</label><input id="p_ref" value="${esc(p.refNo||"")}" placeholder="ควรใช้รหัสอ้างอิงแทนเลขบัตร"></div>
@@ -294,46 +341,71 @@ async function deletePatient(id){if(!confirm("ยืนยันลบทะเ�
 function riskPill(r){return `<span class="pill ${r==="เร่งด่วน"?"pill-red":r==="สูง"?"pill-orange":r==="ปานกลาง"?"pill-blue":"pill-green"}">${esc(r||"ทั่วไป")}</span>`}
 function renderPatients(){const q=($("patientSearch")?.value||"").toLowerCase(),t=$("patientType")?.value||"",r=$("patientRisk")?.value||"";const rows=state.patients.filter(p=>(!q||[p.name,p.id,p.village,p.houseNo].join(" ").toLowerCase().includes(q))&&(!t||p.type===t)&&(!r||p.risk===r));$("patientRows").innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.id)}</td><td><span class="patient-name">${esc(p.name)}</span><br><span class="muted">${esc(p.houseNo||"-")}</span></td><td><span class="pill pill-orange">${esc(p.type)}</span></td><td>${age(p.birthDate)}</td><td>${esc(p.village||"-")}</td><td>${riskPill(p.risk)}</td><td><span class="pill ${p.followStatus==="ติดตามแล้ว"?"pill-green":"pill-gray"}">${esc(p.followStatus||"รอติดตาม")}</span></td><td><button class="btn btn-light" onclick="openPatientModal('${esc(p.id)}')">แก้ไข</button> <button class="btn btn-danger" onclick="deletePatient('${esc(p.id)}')">ลบ</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">ไม่พบข้อมูลผู้ป่วย</td></tr>`}
 function age(b){if(!b)return"-";return Math.max(0,Math.floor((Date.now()-new Date(b).getTime())/31557600000))+" ปี"}
-function initMap(){if(state.map){state.map.invalidateSize();renderMapMarkers();return}state.map=L.map("map").setView([16.05,102.73],11);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics, and the GIS User Community'}).addTo(state.map);L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Labels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community'}).addTo(state.map);state.map.on("zoomend",updateHouseLabels);renderMapMarkers()}
-function updateHouseLabels(){if(!state.map)return;const show=state.map.getZoom()>=17;state.houseMarkers.forEach(marker=>{if(show)marker.openTooltip();else marker.closeTooltip()})}
+function initMap(){
+  if(!isLogged()){showLogin();toast("กรุณาเข้าสู่ระบบก่อนดูแผนที่");return}
+  if(state.map){state.map.invalidateSize();renderMapMarkers();return}
+  state.map=L.map("map").setView([16.05,102.73],11);
+  L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics, and the GIS User Community'}).addTo(state.map);
+  L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Labels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community'}).addTo(state.map);
+  state.map.on("zoomend",updateHouseLabels);
+  state.map.on("click",event=>{
+    if(!isLogged()){showLogin();toast("กรุณาเข้าสู่ระบบก่อนเพิ่มตำแหน่งบ้าน");return}
+    state.pendingHouseCoordinates=[event.latlng.lat,event.latlng.lng];
+    openModal("เพิ่มบ้านกลุ่มเปราะบาง",`<form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div></form>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveHouseLocation()">บันทึกหมุด</button>`);
+    $("houseLocationNumber").focus();
+  });
+  renderMapMarkers();
+}
+function updateHouseLabels(){
+  if(!state.map)return;
+  const show=state.map.getZoom()>=17;
+  state.houseMarkers.forEach(marker=>{if(show)marker.openTooltip();else marker.closeTooltip()});
+}
 function renderMapMarkers(){
   if(!state.map)return;
-  state.markers.forEach(m=>state.map.removeLayer(m));
+  state.markers.forEach(marker=>state.map.removeLayer(marker));
   state.markers=[];
-  state.houseMarkers.forEach(m=>state.map.removeLayer(m));
+  state.houseMarkers.forEach(marker=>state.map.removeLayer(marker));
   state.houseMarkers=[];
-  const t=$("mapType").value,v=$("mapVillage").value,f=$("mapFollow").value;
-  const hasCoordinates=p=>p.lat!=null&&p.lng!=null&&String(p.lat).trim()!==""&&String(p.lng).trim()!==""&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lng))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lng))<=180;
-  const allMapped=state.patients.filter(hasCoordinates);
-  const ps=isLogged()?allMapped.filter(p=>(!t||p.type===t)&&(!v||p.village===v)&&(!f||(p.followStatus||"รอติดตาม")===f)):[];
-  ps.forEach(p=>{
-    const lat=Number(p.lat),lng=Number(p.lng),c=typeColor(p.type);
-    const icon=L.divIcon({className:"",html:`<div style="width:18px;height:18px;border:3px solid white;border-radius:50%;background:${c};box-shadow:0 2px 8px #0005"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
-    const m=L.marker([lat,lng],{icon}).addTo(state.map);
-    const detail=`<div>${esc(p.type)} · ${esc(p.risk||"ทั่วไป")}</div><div>บ้านเลขที่ ${esc(p.houseNo||"-")} · หมู่ ${esc(p.village||"-")}</div><div>พิกัด: ${lat.toFixed(6)}, ${lng.toFixed(6)}</div><div>${esc(p.condition||"")}</div><div style="margin-top:8px"><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}">เปิด Google Maps นำทาง ↗</a></div><div><button onclick="openPatientModal('${esc(p.id)}')" style="margin-top:6px;border:0;background:#fff0e5;color:#cf6716;padding:5px 8px;border-radius:6px">ดู/แก้ไขข้อมูล</button></div>`;
-    m.bindPopup(`<div class="map-popup"><b>${esc(p.name)}</b>${detail}</div>`);
-    state.markers.push(m);
-  });
-  if(isLogged()){
-    HOUSE_LOCATIONS.forEach(([houseNo,lat,lng])=>{
-      const marker=L.circleMarker([lat,lng],{radius:6,color:"#fff",weight:2,fillColor:"#f47b20",fillOpacity:1}).addTo(state.map);
-      marker.bindTooltip(esc(houseNo),{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
-      marker.bindPopup(`<div class="map-popup"><b>บ้านเลขที่ ${esc(houseNo)}</b><div>พิกัด: ${lat.toFixed(6)}, ${lng.toFixed(6)}</div><div style="margin-top:8px"><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}">เปิด Google Maps นำทาง ↗</a></div></div>`);
-      state.houseMarkers.push(marker);
-    });
-    updateHouseLabels();
-    if(!state.houseLocationsFitted&&HOUSE_LOCATIONS.length){
-      state.map.fitBounds(L.latLngBounds(HOUSE_LOCATIONS.map(([,lat,lng])=>[lat,lng])),{padding:[24,24],maxZoom:17});
-      state.houseLocationsFitted=true;
-    }
+  if(!isLogged()){
+    $("mapSummary").textContent="กรุณาเข้าสู่ระบบเพื่อดูแผนที่";
+    return;
   }
-  $("mapSummary").innerHTML=isLogged()?`แสดงบ้านเลขที่ <b>${HOUSE_LOCATIONS.length}</b> หลัง<br>แสดงผู้ป่วย <b>${ps.length}</b> ราย<br>ผู้ป่วยมีพิกัด ${allMapped.length} ราย`:"เข้าสู่ระบบเพื่อดูตำแหน่งบ้านและข้อมูลบนแผนที่";
-  const villages=[...new Set(state.patients.map(p=>p.village).filter(Boolean))].sort();
-  const sel=$("mapVillage"),old=sel.value;
-  sel.innerHTML='<option value="">ทุกหมู่บ้าน</option>'+villages.map(x=>`<option>${esc(x)}</option>`).join("");
-  sel.value=old;
+  const locations=getHouseLocations();
+  locations.forEach(([houseNo,latitude,longitude])=>{
+    const lat=Number(latitude),lng=Number(longitude),number=String(houseNo);
+    const marker=L.circleMarker([lat,lng],{radius:6,color:"#fff",weight:2,fillColor:"#f47b20",fillOpacity:1,bubblingMouseEvents:false}).addTo(state.map);
+    marker.bindTooltip(esc(number),{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
+    marker.bindPopup(`<div class="map-popup"><b>บ้านเลขที่ ${esc(number)}</b></div>`);
+    state.houseMarkers.push(marker);
+  });
+  updateHouseLabels();
+  if(!state.houseLocationsFitted&&locations.length){
+    state.map.fitBounds(L.latLngBounds(locations.map(([,lat,lng])=>[Number(lat),Number(lng)])),{padding:[24,24],maxZoom:17});
+    state.houseLocationsFitted=true;
+  }
+  $("mapSummary").textContent=`แสดงบ้านกลุ่มเปราะบาง ${locations.length} หลัง`;
 }
-function clearMapFilters(){$("mapType").value="";$("mapVillage").value="";$("mapFollow").value="";renderMapMarkers()}
+function saveHouseLocation(){
+  if(!isLogged()){toast("กรุณาเข้าสู่ระบบก่อนเพิ่มตำแหน่งบ้าน");return}
+  const houseNo=$("houseLocationNumber").value.trim();
+  const coordinates=state.pendingHouseCoordinates;
+  if(!houseNo){toast("กรุณากรอกบ้านเลขที่");return}
+  if(!coordinates||!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1])){toast("ไม่พบพิกัดตำแหน่งที่เลือก");return}
+  try{
+    const locations=readSavedHouseLocations();
+    locations.push([houseNo,coordinates[0],coordinates[1]]);
+    localStorage.setItem(HOUSE_LOCATIONS_KEY,JSON.stringify(locations));
+  }catch(error){
+    console.error("ไม่สามารถบันทึกตำแหน่งบ้านลง localStorage",error);
+    toast(error.message||"ไม่สามารถบันทึกตำแหน่งบ้านได้");
+    return;
+  }
+  state.pendingHouseCoordinates=null;
+  closeModal();
+  renderMapMarkers();
+  toast("บันทึกหมุดบ้านเรียบร้อย");
+}
 function openVisitModal(){const opts=state.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("");openModal("บันทึกการเยี่ยมบ้าน",`<div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="v_patient">${opts}</select></div><div class="field"><label>วันที่เยี่ยม *</label><input type="date" id="v_date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>ผู้เยี่ยม</label><input id="v_staff" value="${esc(state.user)}"></div><div class="field"><label>ผลการเยี่ยม</label><select id="v_result"><option>เยี่ยมตามแผน</option><option>พบปัญหาต้องติดตาม</option><option>ไม่พบผู้ป่วย</option><option>ส่งต่อ</option></select></div><div class="field full"><label>รายละเอียดการเยี่ยม</label><textarea id="v_detail"></textarea></div><div class="field"><label>วันนัดครั้งถัดไป</label><input type="date" id="v_next"></div><div class="field"><label>สถานะหลังเยี่ยม</label><select id="v_status"><option>ติดตามแล้ว</option><option>รอติดตาม</option></select></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveVisit()">บันทึก</button>`)}
 async function saveVisit(){const d={patientId:$("v_patient").value,date:$("v_date").value,staff:$("v_staff").value,result:$("v_result").value,detail:$("v_detail").value,nextDate:$("v_next").value,status:$("v_status").value};try{await api("saveVisit",d);closeModal();await refreshData();toast("บันทึกการเยี่ยมบ้านแล้ว")}catch(e){toast(e.message)}}
 function renderVisits(){$("visitRows").innerHTML=state.visits.length?state.visits.map(v=>{const p=state.patients.find(x=>x.id===v.patientId);return `<tr><td>${fmtDate(v.date)}</td><td>${esc(p?.name||v.patientName||"-")}</td><td>${esc(v.staff||"-")}</td><td>${esc(v.result||"-")}</td><td>${fmtDate(v.nextDate)}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">ยังไม่มีประวัติการเยี่ยมบ้าน</td></tr>`}

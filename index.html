@@ -43,10 +43,7 @@
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">▦</span> ภาพรวม</button>
     <button data-page="map" class="protected"><span class="ico">⌖</span> แผนที่กลุ่มเปราะบาง <span class="lock-tag">🔒</span></button>
-    <button data-page="patients" class="protected"><span class="ico">♙</span> ทะเบียนผู้ป่วย <span class="lock-tag">🔒</span></button>
     <button data-page="visits" class="protected"><span class="ico">⌂</span> บันทึกเยี่ยมบ้าน <span class="lock-tag">🔒</span></button>
-    <button data-page="assessment" class="protected"><span class="ico">☷</span> ทะเบียนผู้ได้รับประเมิน <span class="lock-tag">🔒</span></button>
-    <button data-page="assistance" class="protected"><span class="ico">♡</span> ความช่วยเหลือ <span class="lock-tag">🔒</span></button>
     <div class="nav-label protected-nav-label">ANALYTICS</div>
     <button data-page="reports" class="protected"><span class="ico">▤</span> รายงานและสถิติ <span class="lock-tag">🔒</span></button>
   </nav>
@@ -72,7 +69,7 @@
     <div class="panel"><div class="panel-head"><div><div class="panel-title">สัดส่วนกลุ่มเปราะบางตามบ้าน</div><div class="panel-sub">บ้านหนึ่งหลังนับได้มากกว่าหนึ่งกลุ่ม</div></div></div><div class="donut-wrap"><canvas id="typeChart"></canvas></div><div class="legend-list" id="typeLegend"></div></div>
   </div>
   <div class="grid bottom-grid">
-    <div class="panel"><div class="panel-head"><div><div class="panel-title">ผู้ป่วยที่เพิ่มล่าสุด</div><div class="panel-sub">รายการทะเบียนล่าสุดในระบบ</div></div><button class="btn btn-light" onclick="go('patients')">ดูทั้งหมด →</button></div><div class="table-wrap"><table class="table"><thead><tr><th>ชื่อ-สกุล</th><th>ประเภท</th><th>หมู่</th><th>ระดับติดตาม</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</td></tr></tbody></table></div></div>
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">ผู้ป่วยที่เพิ่มล่าสุด</div><div class="panel-sub">รายการทะเบียนล่าสุดในระบบ</div></div></div><div class="table-wrap"><table class="table"><thead><tr><th>ชื่อ-สกุล</th><th>ประเภท</th><th>หมู่</th><th>ระดับติดตาม</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</td></tr></tbody></table></div></div>
     <div class="panel"><div class="panel-head"><div><div class="panel-title">รายการติดตามเร่งด่วน</div><div class="panel-sub">ผู้ป่วยที่ควรได้รับการติดตาม</div></div><span class="pill pill-red">Priority</span></div><div id="priorityList" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</div></div>
   </div>
 </section>
@@ -89,25 +86,9 @@
   </div>
 </section>
 
-<section class="section" id="page-patients">
-  <div class="page-head"><div><div class="eyebrow">PATIENT DIRECTORY</div><h1 class="page-title">ทะเบียนกลุ่มเปราะบาง</h1><div class="page-desc">จัดการข้อมูลผู้พิการ ผู้ป่วยโรคเรื้อรัง และผู้ป่วยติดเตียง</div></div><button class="btn btn-primary" onclick="openPatientModal()">＋ เพิ่มทะเบียน</button></div>
-  <div class="toolbar"><div class="search"><span>⌕</span><input id="patientSearch" placeholder="ค้นหาชื่อ เลขทะเบียน หรือหมู่บ้าน..." oninput="renderPatients()"></div><select class="select-small" id="patientType" onchange="renderPatients()"><option value="">ทุกประเภท</option><option>ผู้พิการ</option><option>ผู้ป่วยโรคเรื้อรัง</option><option>ผู้ป่วยติดเตียง</option></select><select class="select-small" id="patientRisk" onchange="renderPatients()"><option value="">ทุกระดับ</option><option>เร่งด่วน</option><option>สูง</option><option>ปานกลาง</option><option>ทั่วไป</option></select></div>
-  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ประเภท</th><th>อายุ</th><th>หมู่</th><th>ระดับติดตาม</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="patientRows"></tbody></table></div></div>
-</section>
-
 <section class="section" id="page-visits">
   <div class="page-head"><div><div class="eyebrow">HOME VISIT MANAGEMENT</div><h1 class="page-title">บันทึกการเยี่ยมบ้าน</h1><div class="page-desc">บันทึกกิจกรรม ผลการเยี่ยม และแผนติดตามผู้ป่วย</div></div><button class="btn btn-primary" onclick="openVisitModal()">＋ บันทึกเยี่ยมบ้าน</button></div>
   <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>วันที่เยี่ยม</th><th>ผู้ป่วย</th><th>ผู้เยี่ยม</th><th>ผลการเยี่ยม</th><th>นัดครั้งถัดไป</th></tr></thead><tbody id="visitRows"></tbody></table></div></div>
-</section>
-
-<section class="section" id="page-assessment">
-  <div class="page-head"><div><div class="eyebrow">HEALTH ASSESSMENT</div><h1 class="page-title">ทะเบียนผู้ได้รับประเมิน</h1><div class="page-desc">จัดการผลประเมิน ADL ระดับการพึ่งพิง และสถานะความเสี่ยง</div></div><button class="btn btn-primary" onclick="openAssessmentModal()">＋ เพิ่มผลประเมิน</button></div>
-  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>วันที่</th><th>ผู้ป่วย</th><th>ADL</th><th>ระดับการพึ่งพิง</th><th>สถานะความเสี่ยง</th><th>หมายเหตุ</th><th>จัดการ</th></tr></thead><tbody id="assessmentRows"></tbody></table></div></div>
-</section>
-
-<section class="section" id="page-assistance">
-  <div class="page-head"><div><div class="eyebrow">CARE & ASSISTANCE</div><h1 class="page-title">ความต้องการช่วยเหลือ</h1><div class="page-desc">ติดตามอุปกรณ์ สิ่งของ และการสนับสนุนที่ผู้ป่วยต้องการ</div></div><button class="btn btn-primary" onclick="openAssistanceModal()">＋ เพิ่มคำขอช่วยเหลือ</button></div>
-  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>วันที่แจ้ง</th><th>ผู้ป่วย</th><th>รายการช่วยเหลือ</th><th>ความเร่งด่วน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="assistanceRows"></tbody></table></div></div>
 </section>
 
 <section class="section" id="page-reports">
@@ -342,7 +323,7 @@ function setAuthUI(){
   $("logoutBtn").classList.toggle("hidden",!isLogged());
   document.querySelectorAll(".protected").forEach(b=>b.classList.toggle("locked",!isLogged()));
   document.querySelectorAll(".protected .lock-tag").forEach(tag=>tag.classList.toggle("hidden",isLogged()));
-  document.querySelectorAll('.nav button[data-page]:not([data-page="dashboard"]):not([data-page="map"])').forEach(b=>b.classList.toggle("hidden",!isLogged()));
+  document.querySelectorAll('.nav button[data-page="visits"],.nav button[data-page="reports"]').forEach(b=>b.classList.toggle("hidden",!isLogged()));
   document.querySelectorAll(".protected-nav-label").forEach(label=>label.classList.toggle("hidden",!isLogged()));
 }
 function go(page){
@@ -351,13 +332,10 @@ function go(page){
   document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   $("page-"+page).classList.add("active");
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  $("crumbTitle").textContent="/ "+({dashboard:"ภาพรวม",map:"แผนที่กลุ่มเปราะบาง",patients:"ทะเบียนผู้ป่วย",visits:"บันทึกเยี่ยมบ้าน",assessment:"ทะเบียนผู้ได้รับประเมิน",assistance:"ความช่วยเหลือ",reports:"รายงานและสถิติ"}[page]);
+  $("crumbTitle").textContent="/ "+({dashboard:"ภาพรวม",map:"แผนที่กลุ่มเปราะบาง",visits:"บันทึกเยี่ยมบ้าน",reports:"รายงานและสถิติ"}[page]);
   $("sidebar").classList.remove("open");
   if(page==="map")setTimeout(initMap,120);
-  if(page==="patients")renderPatients();
   if(page==="visits")renderVisits();
-  if(page==="assessment")renderAssessments();
-  if(page==="assistance")renderAssistance();
   if(page==="reports")renderReports();
 }
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
@@ -451,10 +429,7 @@ async function savePatientForm(){
     toast(error.message);
   }
 }
-async function deletePatient(id){if(!confirm("ยืนยันลบทะเบียนนี้?"))return;try{await api("deletePatient",{id});await refreshData();toast("ลบข้อมูลแล้ว")}catch(e){toast(e.message)}}
 function riskPill(r){return `<span class="pill ${r==="เร่งด่วน"?"pill-red":r==="สูง"?"pill-orange":r==="ปานกลาง"?"pill-blue":"pill-green"}">${esc(r||"ทั่วไป")}</span>`}
-function renderPatients(){const q=($("patientSearch")?.value||"").toLowerCase(),t=$("patientType")?.value||"",r=$("patientRisk")?.value||"";const rows=state.patients.filter(p=>(!q||[p.name,p.id,p.village,p.houseNo].join(" ").toLowerCase().includes(q))&&(!t||p.type===t)&&(!r||p.risk===r));$("patientRows").innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.id)}</td><td><span class="patient-name">${esc(p.name)}</span><br><span class="muted">${esc(p.houseNo||"-")}</span></td><td><span class="pill pill-orange">${esc(p.type)}</span></td><td>${age(p.birthDate)}</td><td>${esc(p.village||"-")}</td><td>${riskPill(p.risk)}</td><td><span class="pill ${p.followStatus==="ติดตามแล้ว"?"pill-green":"pill-gray"}">${esc(p.followStatus||"รอติดตาม")}</span></td><td><button class="btn btn-light" onclick="openPatientModal('${esc(p.id)}')">แก้ไข</button> <button class="btn btn-danger" onclick="deletePatient('${esc(p.id)}')">ลบ</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">ไม่พบข้อมูลผู้ป่วย</td></tr>`}
-function age(b){if(!b)return"-";return Math.max(0,Math.floor((Date.now()-new Date(b).getTime())/31557600000))+" ปี"}
 function initMap(){
   if(!isLogged()){showLogin();toast("กรุณาเข้าสู่ระบบก่อนดูแผนที่");return}
   if(state.map){state.map.invalidateSize();renderMapMarkers();return}
@@ -608,14 +583,6 @@ function saveHouseLocation(){
 function openVisitModal(){const opts=state.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("");openModal("บันทึกการเยี่ยมบ้าน",`<div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="v_patient">${opts}</select></div><div class="field"><label>วันที่เยี่ยม *</label><input type="date" id="v_date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>ผู้เยี่ยม</label><input id="v_staff" value="${esc(state.user)}"></div><div class="field"><label>ผลการเยี่ยม</label><select id="v_result"><option>เยี่ยมตามแผน</option><option>พบปัญหาต้องติดตาม</option><option>ไม่พบผู้ป่วย</option><option>ส่งต่อ</option></select></div><div class="field full"><label>รายละเอียดการเยี่ยม</label><textarea id="v_detail"></textarea></div><div class="field"><label>วันนัดครั้งถัดไป</label><input type="date" id="v_next"></div><div class="field"><label>สถานะหลังเยี่ยม</label><select id="v_status"><option>ติดตามแล้ว</option><option>รอติดตาม</option></select></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveVisit()">บันทึก</button>`)}
 async function saveVisit(){const d={patientId:$("v_patient").value,date:$("v_date").value,staff:$("v_staff").value,result:$("v_result").value,detail:$("v_detail").value,nextDate:$("v_next").value,status:$("v_status").value};try{await api("saveVisit",d);closeModal();await refreshData();toast("บันทึกการเยี่ยมบ้านแล้ว")}catch(e){toast(e.message)}}
 function renderVisits(){$("visitRows").innerHTML=state.visits.length?state.visits.map(v=>{const p=state.patients.find(x=>x.id===v.patientId);return `<tr><td>${fmtDate(v.date)}</td><td>${esc(p?.name||v.patientName||"-")}</td><td>${esc(v.staff||"-")}</td><td>${esc(v.result||"-")}</td><td>${fmtDate(v.nextDate)}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">ยังไม่มีประวัติการเยี่ยมบ้าน</td></tr>`}
-function openAssessmentModal(id){if(!isLogged()){showLogin();return}const a=id?state.assessments.find(x=>x.id===id)||{}:{};const opts=state.patients.map(p=>`<option value="${esc(p.id)}" ${a.patientId===p.id?"selected":""}>${esc(p.name)}</option>`).join("");openModal(id?"แก้ไขผลประเมิน":"เพิ่มผลประเมิน",`<input type="hidden" id="a_id" value="${esc(a.id||"")}"><input type="hidden" id="a_createdAt" value="${esc(a.createdAt||"")}"><div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="a_patient" required>${opts}</select></div><div class="field"><label>วันที่ประเมิน</label><input id="a_date" type="date" value="${esc(a.date||new Date().toISOString().slice(0,10))}"></div><div class="field"><label>คะแนน ADL (0-20)</label><input id="a_adl" type="number" min="0" max="20" value="${esc(a.adl||"")}"></div><div class="field"><label>ระดับการพึ่งพิง</label><select id="a_level"><option ${a.level==="ช่วยเหลือตนเองได้"?"selected":""}>ช่วยเหลือตนเองได้</option><option ${a.level==="พึ่งพิงเล็กน้อย"?"selected":""}>พึ่งพิงเล็กน้อย</option><option ${a.level==="พึ่งพิงปานกลาง"?"selected":""}>พึ่งพิงปานกลาง</option><option ${a.level==="พึ่งพิงมาก"?"selected":""}>พึ่งพิงมาก</option></select></div><div class="field"><label>สถานะความเสี่ยง</label><select id="a_risk"><option ${!a.risk||a.risk==="ทั่วไป"?"selected":""}>ทั่วไป</option><option ${a.risk==="ปานกลาง"?"selected":""}>ปานกลาง</option><option ${a.risk==="สูง"?"selected":""}>สูง</option><option ${a.risk==="เร่งด่วน"?"selected":""}>เร่งด่วน</option></select></div><div class="field"><label>ผู้ประเมิน</label><input id="a_staff" value="${esc(a.staff||state.user)}"></div><div class="field full"><label>หมายเหตุ</label><textarea id="a_note">${esc(a.note||"")}</textarea></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveAssessment()">บันทึก</button>`)}
-async function saveAssessment(){const d={id:$("a_id").value,createdAt:$("a_createdAt").value,patientId:$("a_patient").value,date:$("a_date").value,adl:$("a_adl").value,level:$("a_level").value,risk:$("a_risk").value,staff:$("a_staff").value,note:$("a_note").value};if(!d.patientId){toast("กรุณาเลือกผู้ป่วย");return}try{await api("saveAssessment",d);closeModal();await refreshData();toast("บันทึกผลประเมินแล้ว")}catch(e){toast(e.message)}}
-async function deleteAssessment(id){if(!confirm("ยืนยันลบผลประเมินนี้?"))return;try{await api("deleteAssessment",{id});await refreshData();toast("ลบผลประเมินแล้ว")}catch(e){toast(e.message)}}
-function renderAssessments(){$("assessmentRows").innerHTML=state.assessments.length?state.assessments.map(a=>{const p=state.patients.find(x=>x.id===a.patientId);return `<tr><td>${fmtDate(a.date)}</td><td>${esc(p?.name||"-")}</td><td>${esc(a.adl||"-")}</td><td>${esc(a.level||"-")}</td><td>${riskPill(a.risk)}</td><td>${esc(a.note||"-")}</td><td><button class="btn btn-light" onclick="openAssessmentModal('${esc(a.id)}')">แก้ไข</button> <button class="btn btn-danger" onclick="deleteAssessment('${esc(a.id)}')">ลบ</button></td></tr>`}).join(""):`<tr><td colspan="7" class="empty">ยังไม่มีผลประเมิน</td></tr>`}
-function openAssistanceModal(){const opts=state.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");openModal("เพิ่มคำขอความช่วยเหลือ",`<div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="s_patient">${opts}</select></div><div class="field"><label>วันที่แจ้ง</label><input id="s_date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>รายการช่วยเหลือ *</label><select id="s_item"><option>รถเข็น</option><option>เตียงผู้ป่วย</option><option>ที่นอนลม</option><option>ผ้าอ้อมผู้ใหญ่</option><option>อุปกรณ์ทำแผล</option><option>อาหาร/สิ่งของจำเป็น</option><option>การสนับสนุนทางสังคม</option><option>อื่นๆ</option></select></div><div class="field"><label>ความเร่งด่วน</label><select id="s_urgency"><option>เร่งด่วน</option><option>สูง</option><option>ปานกลาง</option><option>ทั่วไป</option></select></div><div class="field full"><label>รายละเอียด</label><textarea id="s_detail"></textarea></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveAssistance()">บันทึก</button>`)}
-async function saveAssistance(){const d={patientId:$("s_patient").value,date:$("s_date").value,item:$("s_item").value,urgency:$("s_urgency").value,detail:$("s_detail").value,status:"รอดำเนินการ"};try{await api("saveAssistance",d);closeModal();await refreshData();toast("เพิ่มคำขอช่วยเหลือแล้ว")}catch(e){toast(e.message)}}
-async function updateAssistance(id){const a=state.assistance.find(x=>x.id===id);const next=a.status==="รอดำเนินการ"?"ดำเนินการแล้ว":"รอดำเนินการ";try{await api("updateAssistance",{id,status:next});await refreshData();toast("อัปเดตสถานะแล้ว")}catch(e){toast(e.message)}}
-function renderAssistance(){$("assistanceRows").innerHTML=state.assistance.length?state.assistance.map(a=>{const p=state.patients.find(x=>x.id===a.patientId);return `<tr><td>${fmtDate(a.date)}</td><td>${esc(p?.name||"-")}</td><td>${esc(a.item)}</td><td>${riskPill(a.urgency)}</td><td><span class="pill ${a.status==="ดำเนินการแล้ว"?"pill-green":"pill-orange"}">${esc(a.status)}</span></td><td><button class="btn btn-light" onclick="updateAssistance('${esc(a.id)}')">เปลี่ยนสถานะ</button></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">ยังไม่มีรายการช่วยเหลือ</td></tr>`}
 function renderReports(){$("rTotal").textContent=state.patients.length;$("rMapped").textContent=state.patients.filter(p=>p.lat&&p.lng).length;$("rVisits").textContent=state.visits.length;$("rPending").textContent=state.assistance.filter(a=>a.status!=="ดำเนินการแล้ว").length;$("reportRows").innerHTML=state.patients.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.village||"-")}</td><td>${riskPill(p.risk)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">ไม่มีข้อมูล</td></tr>'}
 function exportCSV(){const rows=[["รหัส","ชื่อ","ประเภท","เพศ","วันเกิด","บ้านเลขที่","หมู่","ตำบล","อำเภอ","จังหวัด","ระดับติดตาม","โรค/ความพิการ","Latitude","Longitude"],...state.patients.map(p=>[p.id,p.name,p.type,p.gender,p.birthDate,p.houseNo,p.village,p.subdistrict,p.district,p.province,p.risk,p.condition,p.lat,p.lng])];const csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="Vulnerable_Care_Map.csv";a.click();URL.revokeObjectURL(a.href)}
 function getHouseGroupCounts(locations=getHouseLocations()){
@@ -649,7 +616,7 @@ function drawCharts(){
   const vals=months.map((_,i)=>state.patients.filter(p=>{const d=new Date(p.createdAt||p.birthDate||0);return d.getMonth()===i&&d.getFullYear()===new Date().getFullYear()}).length);
   state.charts.trend=new Chart($("trendChart"),{type:"bar",data:{labels:months,datasets:[{data:vals,backgroundColor:"#f8a15c",borderRadius:6,maxBarThickness:25}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:"IBM Plex Sans Thai",size:10}}},y:{beginAtZero:true,ticks:{precision:0,font:{size:10}},grid:{color:"#f1f1f3"}}}}});
 }
-async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.patients=r.patients||[];state.visits=r.visits||[];state.assessments=r.assessments||[];state.assistance=r.assistance||[];renderDashboard();if(state.currentPage==="map")renderMapMarkers();if(state.currentPage==="patients")renderPatients();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="assessment")renderAssessments();if(state.currentPage==="assistance")renderAssistance();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
+async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.patients=r.patients||[];state.visits=r.visits||[];state.assistance=r.assistance||[];renderDashboard();if(state.currentPage==="map")renderMapMarkers();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
 $("today").textContent=new Date().toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"});setAuthUI();renderDashboard();if(state.token){refreshData()}else{go("dashboard")}
 </script>
 </body>

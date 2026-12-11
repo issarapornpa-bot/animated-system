@@ -33,6 +33,7 @@
 .visit-vitals{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px 0;margin:0 0 14px;min-width:0}
 .visit-vitals legend{font-size:11px;font-weight:600;color:#555;padding:0 5px}
 .vulnerable-chart-wrap{height:300px;position:relative}
+.dashboard-chart-grid{grid-template-columns:minmax(0,1fr);margin-bottom:17px}
 .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .popup-action-clear{background:#f97316!important;border-color:#f97316!important;color:#fff!important}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -67,8 +68,7 @@
     <div class="stat-card"><div class="stat-top">ผู้ป่วยเรื้อรัง (คน) <span class="stat-icon">♡</span></div><div class="stat-num" id="statChronic">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
     <div class="stat-card"><div class="stat-top">ผู้ป่วยติดเตียง (คน) <span class="stat-icon">⌂</span></div><div class="stat-num" id="statBedridden">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
   </div>
-  <div class="grid dash-grid">
-    <div class="panel"><div class="panel-head"><div><div class="panel-title">จำนวนกลุ่มเปราะบางรายเดือน</div><div class="panel-sub">ภาพรวมจำนวนทะเบียนที่เพิ่มในแต่ละเดือน</div></div><span class="pill pill-orange">ปีปัจจุบัน</span></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+  <div class="grid dashboard-chart-grid">
     <div class="panel"><div class="panel-head"><div><div class="panel-title">สัดส่วนกลุ่มเปราะบางตามบ้าน</div><div class="panel-sub">จำนวนคนแยกตามประเภท เรียงจากมากไปน้อย</div></div></div><div class="vulnerable-chart-wrap"><canvas id="typeChart"></canvas></div></div>
   </div>
   <div class="grid bottom-grid">
@@ -655,10 +655,6 @@ function drawCharts(){
   }};
   if(state.charts.type)state.charts.type.destroy();
   state.charts.type=new Chart($("typeChart"),{type:"bar",data:{labels:sortedGroups.map(group=>group.label),datasets:[{data:sortedGroups.map(group=>group.value),backgroundColor:sortedGroups.map(group=>chartColors[group.id]),borderRadius:4,barPercentage:.68,categoryPercentage:.78}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",layout:{padding:{left:2,right:8,top:4,bottom:4}},plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>{const value=Number(context.raw)||0,percentage=totalPeople?value/totalPeople*100:0;return `${value} คน (${percentage.toFixed(1)}%)`}}}},scales:{x:{beginAtZero:true,max:maximum?maximum*1.8:1,grid:{display:false},ticks:{display:false},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{color:"#3D4148",padding:8,font:{family:"IBM Plex Sans Thai",size:14,weight:"600"}}}}},plugins:[endLabels]});
-  if(state.charts.trend)state.charts.trend.destroy();
-  const months=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-  const vals=months.map((_,i)=>state.patients.filter(p=>{const d=new Date(p.createdAt||p.birthDate||0);return d.getMonth()===i&&d.getFullYear()===new Date().getFullYear()}).length);
-  state.charts.trend=new Chart($("trendChart"),{type:"bar",data:{labels:months,datasets:[{data:vals,backgroundColor:"#f8a15c",borderRadius:6,maxBarThickness:25}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:"IBM Plex Sans Thai",size:10}}},y:{beginAtZero:true,ticks:{precision:0,font:{size:10}},grid:{color:"#f1f1f3"}}}}});
 }
 async function syncLegacyHouseLocations(){
   if(!isAdmin()||state.legacyPinsSynced||!state.seedHouseLocationsEnabled)return;

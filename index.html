@@ -34,6 +34,18 @@
 .visit-vitals legend{font-size:11px;font-weight:600;color:#555;padding:0 5px}
 .vulnerable-chart-wrap{height:300px;position:relative}
 .dashboard-chart-grid{grid-template-columns:minmax(0,1fr);margin-bottom:17px}
+#page-dashboard{--orange:#d85f91;--orange-pale:#fff0f6;--shadow:0 14px 36px rgba(190,93,132,.12);position:relative;isolation:isolate}
+#page-dashboard::before{content:"";position:absolute;inset:-12px -18px;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(196,101,142,.15) .8px,transparent .8px),linear-gradient(135deg,rgba(255,235,244,.58),rgba(255,247,241,.3));background-size:18px 18px,100% 100%;border-radius:18px}
+#page-dashboard .stat-card,#page-dashboard .panel{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(255,219,235,.9);box-shadow:0 12px 32px rgba(198,107,148,.12)}
+#page-dashboard .stat-card{transition:transform .24s ease,box-shadow .24s ease}
+#page-dashboard .stat-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#ec6d9e,#f9ae91)}
+#page-dashboard .stat-icon{border-radius:50%;background:#ffe5ef;color:#c94c80}
+#page-dashboard .stat-card:nth-child(3) .stat-icon{background:#dff5f1;color:#087f78}
+#page-dashboard .stat-card:nth-child(4) .stat-icon{background:#fff0d6;color:#ae6b08}
+#page-dashboard .stat-card:nth-child(5) .stat-icon{background:#e8e5fb;color:#6254a4}
+#page-dashboard .panel-title{color:#44313b}
+@media(hover:hover){#page-dashboard .stat-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(198,107,148,.2)}}
+@media(prefers-reduced-motion:reduce){#page-dashboard .stat-card{transition:none}}
 .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .popup-action-clear{background:#f97316!important;border-color:#f97316!important;color:#fff!important}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -642,7 +654,7 @@ function drawCharts(){
   const sortedGroups=HOUSE_GROUPS.map(group=>({id:group.id,label:group.label,value:counts[group.id]})).sort((first,second)=>second.value-first.value);
   const totalPeople=sortedGroups.reduce((total,group)=>total+group.value,0);
   const maximum=Math.max(0,...sortedGroups.map(group=>group.value));
-  const chartColors={elderly:"#D94841",disability:"#087F8C",chronic:"#C77D00",bedridden:"#6254A4"};
+  const chartColors={elderly:["#E64F93","#F48BB8"],disability:["#078F8B","#55C7B9"],chronic:["#C77900","#F3B74E"],bedridden:["#6756B8","#A394E8"]};
   const endLabels={id:"barEndLabels",afterDatasetsDraw(chart){
     const context=chart.ctx,chartArea=chart.chartArea,meta=chart.getDatasetMeta(0);
     context.save();context.font='600 12px "IBM Plex Sans Thai"';context.textBaseline="middle";context.fillStyle="#3D4148";
@@ -654,7 +666,7 @@ function drawCharts(){
     context.restore();
   }};
   if(state.charts.type)state.charts.type.destroy();
-  state.charts.type=new Chart($("typeChart"),{type:"bar",data:{labels:sortedGroups.map(group=>group.label),datasets:[{data:sortedGroups.map(group=>group.value),backgroundColor:sortedGroups.map(group=>chartColors[group.id]),borderRadius:4,barPercentage:.68,categoryPercentage:.78}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",layout:{padding:{left:2,right:8,top:4,bottom:4}},plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>{const value=Number(context.raw)||0,percentage=totalPeople?value/totalPeople*100:0;return `${value} คน (${percentage.toFixed(1)}%)`}}}},scales:{x:{beginAtZero:true,max:maximum?maximum*1.8:1,grid:{display:false},ticks:{display:false},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{color:"#3D4148",padding:8,font:{family:"IBM Plex Sans Thai",size:14,weight:"600"}}}}},plugins:[endLabels]});
+  state.charts.type=new Chart($("typeChart"),{type:"bar",data:{labels:sortedGroups.map(group=>group.label),datasets:[{data:sortedGroups.map(group=>group.value),backgroundColor:context=>{const chart= context.chart,area=chart.chartArea,palette=chartColors[sortedGroups[context.dataIndex].id];if(!area)return palette[1];const gradient=chart.ctx.createLinearGradient(area.left,0,area.right,0);gradient.addColorStop(0,palette[0]);gradient.addColorStop(1,palette[1]);return gradient},borderRadius:999,barPercentage:.68,categoryPercentage:.78}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",animation:{duration:900,easing:"easeOutQuart"},layout:{padding:{left:2,right:8,top:4,bottom:4}},plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>{const value=Number(context.raw)||0,percentage=totalPeople?value/totalPeople*100:0;return `${value} คน (${percentage.toFixed(1)}%)`}}}},scales:{x:{beginAtZero:true,max:maximum?maximum*1.8:1,grid:{display:false},ticks:{display:false},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{color:"#3D4148",padding:8,font:{family:"IBM Plex Sans Thai",size:14,weight:"600"}}}}},plugins:[endLabels]});
 }
 async function syncLegacyHouseLocations(){
   if(!isAdmin()||state.legacyPinsSynced||!state.seedHouseLocationsEnabled)return;

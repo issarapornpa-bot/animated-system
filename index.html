@@ -79,7 +79,7 @@
   <div class="map-layout">
     <div><div class="map-box" id="map"></div><div class="map-legend"><span><i class="dot" style="background:#f97316"></i>บ้านทั่วไป</span><span><i class="dot" style="background:#ef4444"></i>ผู้สูงอายุ</span><span><i class="dot" style="background:#10b981"></i>ผู้พิการ</span><span><i class="dot" style="background:#ec4899"></i>ผู้ป่วยเรื้อรัง</span><span><i class="dot" style="background:#8b5cf6"></i>ผู้ป่วยติดเตียง</span></div></div>
     <div class="map-side">
-      <div class="filter-panel"><div class="filter-title">เพิ่มบ้านกลุ่มเปราะบาง</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><fieldset class="house-groups"><legend>เลือกกลุ่มเปราะบาง</legend><label><input type="checkbox" name="houseGroup" value="elderly"><span class="group-swatch" style="background:#ef4444"></span>กลุ่มผู้สูงอายุ</label><label><input type="checkbox" name="houseGroup" value="disability"><span class="group-swatch" style="background:#10b981"></span>กลุ่มผู้พิการ</label><label><input type="checkbox" name="houseGroup" value="chronic"><span class="group-swatch" style="background:#ec4899"></span>ผู้ป่วยเรื้อรัง</label><label><input type="checkbox" name="houseGroup" value="bedridden"><span class="group-swatch" style="background:#8b5cf6"></span>ผู้ป่วยติดเตียง</label></fieldset><div class="house-coordinate-status" id="houseLocationCoordinates">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><button class="btn btn-primary" type="submit" style="width:100%">บันทึกหมุดบ้าน</button></form></div>
+      <div class="filter-panel"><div class="filter-title">เพิ่มบ้านกลุ่มเปราะบาง</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><fieldset class="house-groups"><legend>เลือกกลุ่มเปราะบาง</legend><label><input type="checkbox" name="houseGroup" value="elderly"><span class="group-swatch" style="background:#ef4444"></span>กลุ่มผู้สูงอายุ</label><label><input type="checkbox" name="houseGroup" value="disability"><span class="group-swatch" style="background:#10b981"></span>กลุ่มผู้พิการ</label><label><input type="checkbox" name="houseGroup" value="chronic"><span class="group-swatch" style="background:#ec4899"></span>ผู้ป่วยเรื้อรัง</label><label><input type="checkbox" name="houseGroup" value="bedridden"><span class="group-swatch" style="background:#8b5cf6"></span>ผู้ป่วยติดเตียง</label></fieldset><div class="field"><label for="houseCount_elderly">จำนวนผู้สูงอายุ (คน)</label><input id="houseCount_elderly" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_disability">จำนวนผู้พิการ (คน)</label><input id="houseCount_disability" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_chronic">จำนวนผู้ป่วยเรื้อรัง (คน)</label><input id="houseCount_chronic" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_bedridden">จำนวนผู้ป่วยติดเตียง (คน)</label><input id="houseCount_bedridden" type="number" min="0" step="1" value="0" required></div><div class="house-coordinate-status" id="houseLocationCoordinates">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><button class="btn btn-primary" id="saveHouseLocationBtn" type="submit" style="width:100%">บันทึกหมุดบ้าน</button><button class="btn btn-light hidden" id="cancelHouseLocationEdit" type="button" onclick="cancelHouseLocationEdit()" style="width:100%;margin-top:8px">ยกเลิกการแก้ไข</button></form></div>
       <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;color:#777;line-height:2">ไม่มีข้อมูล</div></div>
       <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">คลิกตำแหน่งบ้านบนแผนที่ กรอกบ้านเลขที่และเลือกกลุ่มได้หลายข้อ หากไม่เลือกกลุ่ม ระบบจะปักจุดสีส้มสำหรับบ้านทั่วไป</div></div>
     </div>
@@ -106,7 +106,7 @@
 // ใส่ URL ของ Google Apps Script Web App ที่ได้จากการ Deploy ในบรรทัดนี้
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxl4wWTfnu2JGaGKQqArv-0DfzUtZTVzUZWgZFvyFEYjvLucOuAQ8X-L5wajWYcKPGB/exec";
 const DEMO_MODE = !GAS_URL.startsWith("https://script.google.com/");
-const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,charts:{},currentPage:"dashboard"};
+const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",patients:[],visits:[],assessments:[],assistance:[],houses:[],map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,editingHouseNo:"",charts:{},currentPage:"dashboard"};
 // Source PDF labels are reversed: 16.x is latitude and 102.x is longitude.
 const HOUSE_LOCATIONS_KEY="vulnerableCareHouseLocations";
 const HOUSE_GROUP_CLEARS_KEY="vulnerableCareHouseGroupClears";
@@ -260,14 +260,20 @@ function getHouseLocations(){
   try{
     const houses=new Map();
     const deleted=new Set(readDeletedHouseLocations());
-    [...HOUSE_LOCATIONS,...readSavedHouseLocations()].filter(([houseNo])=>!deleted.has(normalizeHouseNo(houseNo))).forEach(([houseNo,lat,lng,groups=[]])=>{
+    const online=state.houses.map(house=>{
+      let groups=house.groups||[];
+      if(typeof groups==="string"){try{groups=JSON.parse(groups)}catch(error){groups=[]}}
+      return [String(house.houseNo),Number(house.lat),Number(house.lng),Array.isArray(groups)?groups:[],{elderly:Number(house.elderlyCount)||0,disability:Number(house.disabilityCount)||0,chronic:Number(house.chronicCount)||0,bedridden:Number(house.bedriddenCount)||0}];
+    });
+    [...HOUSE_LOCATIONS,...readSavedHouseLocations(),...online].filter(([houseNo])=>!deleted.has(normalizeHouseNo(houseNo))).forEach(([houseNo,lat,lng,groups=[],counts={}])=>{
       const key=normalizeHouseNo(houseNo);
       if(!houses.has(key)){
-        houses.set(key,[String(houseNo),Number(lat),Number(lng),[...new Set(groups)]]);
+        houses.set(key,[String(houseNo),Number(lat),Number(lng),[...new Set(groups)],{...counts}]);
         return;
       }
       const existing=houses.get(key);
       existing[3]=[...new Set([...existing[3],...groups])];
+      existing[1]=Number(lat);existing[2]=Number(lng);existing[4]={...existing[4],...counts};
     });
     return [...houses.values()];
   }catch(error){
@@ -304,9 +310,9 @@ function readSavedHouseLocations(){
   const locations=JSON.parse(saved);
   if(!Array.isArray(locations))throw new Error("ข้อมูลตำแหน่งบ้านใน localStorage ไม่ถูกต้อง");
   const isCoordinate=value=>(typeof value==="number"||(typeof value==="string"&&value.trim()!==""))&&Number.isFinite(Number(value));
-  const valid=locations.filter(p=>Array.isArray(p)&&(p.length===3||(p.length===4&&Array.isArray(p[3])&&p[3].every(group=>HOUSE_GROUPS.some(item=>item.id===group))))&&(typeof p[0]==="string"||typeof p[0]==="number")&&String(p[0]).trim()!==""&&isCoordinate(p[1])&&isCoordinate(p[2])&&Math.abs(Number(p[1]))<=90&&Math.abs(Number(p[2]))<=180);
+  const valid=locations.filter(p=>Array.isArray(p)&&(p.length===3||(p.length>=4&&Array.isArray(p[3])&&p[3].every(group=>HOUSE_GROUPS.some(item=>item.id===group))&&(p.length<5||(p[4]&&typeof p[4]==="object"&&!Array.isArray(p[4])))))&&(typeof p[0]==="string"||typeof p[0]==="number")&&String(p[0]).trim()!==""&&isCoordinate(p[1])&&isCoordinate(p[2])&&Math.abs(Number(p[1]))<=90&&Math.abs(Number(p[2]))<=180);
   if(valid.length!==locations.length)throw new Error("พบข้อมูลตำแหน่งบ้านใน localStorage ที่ไม่ถูกต้อง");
-  return valid.map(([houseNo,lat,lng,groups=[]])=>[String(houseNo),Number(lat),Number(lng),[...new Set(groups)]]);
+  return valid.map(([houseNo,lat,lng,groups=[],counts={}])=>[String(houseNo),Number(lat),Number(lng),[...new Set(groups)],counts]);
 }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -342,7 +348,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");$("loginTop").onclick=showLogin;$("logoutBtn").onclick=logout;
 function showLogin(){openModal("เข้าสู่ระบบเจ้าหน้าที่",`<div style="text-align:center;margin-bottom:18px"><div class="lock-icon">🔐</div><b>ยินดีต้อนรับกลับ</b><div class="muted" style="font-size:11px;margin-top:5px">กรุณาเข้าสู่ระบบเพื่อเข้าถึงข้อมูลผู้ป่วย</div></div><div class="field"><label>ชื่อผู้ใช้</label><input id="loginUser" value="admin" autocomplete="username"></div><div class="field"><label>รหัสผ่าน</label><input id="loginPass" type="password" value="1234" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div><div class="notice">บัญชีเริ่มต้นสำหรับทดสอบ: admin / 1234 กรุณาเปลี่ยนรหัสผ่านก่อนใช้งานจริง</div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ →</button>`)}
 async function doLogin(){try{const r=await api("login",{username:$("loginUser").value.trim(),password:$("loginPass").value});state.token=r.token;state.user=r.user||"admin";sessionStorage.setItem("vcm_token",state.token);sessionStorage.setItem("vcm_user",state.user);setAuthUI();closeModal();toast("เข้าสู่ระบบสำเร็จ");await refreshData();go("map")}catch(e){toast(e.message)}}
-async function logout(){try{await api("logout",{})}catch(e){}state.token="";state.user="";sessionStorage.removeItem("vcm_token");sessionStorage.removeItem("vcm_user");setAuthUI();state.patients=[];state.visits=[];state.assessments=[];state.assistance=[];if(state.map)renderMapMarkers();closeModal();go("dashboard");renderDashboard();toast("ออกจากระบบแล้ว")}
+async function logout(){try{await api("logout",{})}catch(e){}state.token="";state.user="";sessionStorage.removeItem("vcm_token");sessionStorage.removeItem("vcm_user");setAuthUI();state.patients=[];state.visits=[];state.assessments=[];state.assistance=[];state.houses=[];if(state.map)renderMapMarkers();closeModal();go("dashboard");renderDashboard();toast("ออกจากระบบแล้ว")}
 function openModal(title,body,foot){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalFoot").innerHTML=foot;$("modalBackdrop").classList.add("show")}
 function closeModal(){$("modalBackdrop").classList.remove("show");state.pendingHouseCoordinates=null}
 function patientGroupsFromType(type){const group=HOUSE_GROUPS.find(item=>item.label===type);return group?[group.id]:[]}
@@ -462,19 +468,21 @@ function renderMapMarkers(){
     return;
   }
   const locations=getHouseLocations();
-  locations.forEach(([houseNo,latitude,longitude,groups=[]])=>{
+  locations.forEach(([houseNo,latitude,longitude,groups=[],counts={}])=>{
     const lat=Number(latitude),lng=Number(longitude),number=String(houseNo);
     const householdPatients=state.patients.filter(patient=>normalizeHouseNo(patient.houseNo)===normalizeHouseNo(number));
     const groupsForHouse=getHouseholdGroups(number,groups);
     const displayedGroups=groupsForHouse.length?groupsForHouse.map(id=>HOUSE_GROUPS.find(group=>group.id===id)).filter(Boolean):[{id:"general",label:"บ้านทั่วไป",color:"#f97316"}];
     const groupsCleared=areHouseGroupsCleared(number);
+    const totalPeople=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(counts[group.id])||0),0);
+    const countDetails=HOUSE_GROUPS.map(group=>`<div>${esc(group.label)}: ${Number(counts[group.id])||0} คน</div>`).join("");
     const patientDetails=householdPatients.length?householdPatients.map(patient=>`<div>${esc(patient.name||"ไม่ระบุชื่อ")}${!groupsCleared&&patient.type?` · ${esc(patient.type)}`:""}${patient.condition?` · ${esc(patient.condition)}`:""}${patient.phone?` · โทร. ${esc(patient.phone)}`:""}</div>`).join(""):"<div>ยังไม่มีรายละเอียดผู้ป่วยในทะเบียน</div>";
-    const popupActions=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="btn btn-primary popup-action-clear" style="padding:6px 8px;font-size:10px" onclick="clearHouseholdGroupsFromPopup('${encodeURIComponent(number)}')">ล้างกลุ่มผู้ป่วย</button><button type="button" class="btn btn-danger" style="padding:6px 8px;font-size:10px" onclick="deleteHouseLocationFromPopup('${encodeURIComponent(number)}')">ลบหมุดนี้ทิ้ง</button></div>`;
-    const popup=`<div class="map-popup"><b>บ้านเลขที่ ${esc(number)}</b><div style="margin-top:6px"><b>กลุ่มเปราะบาง</b></div>${displayedGroups.map(group=>`<div>${esc(group.label)}</div>`).join("")}<div style="margin-top:6px"><b>รายละเอียดผู้ป่วย</b></div>${patientDetails}${popupActions}</div>`;
+    const popupActions=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="btn btn-light" style="padding:6px 8px;font-size:10px" onclick="editHouseLocation('${encodeURIComponent(number)}')">แก้ไขข้อมูลหมุด</button><button type="button" class="btn btn-primary popup-action-clear" style="padding:6px 8px;font-size:10px" onclick="clearHouseholdGroupsFromPopup('${encodeURIComponent(number)}')">ล้างกลุ่มผู้ป่วย</button><button type="button" class="btn btn-danger" style="padding:6px 8px;font-size:10px" onclick="deleteHouseLocationFromPopup('${encodeURIComponent(number)}')">ลบหมุดนี้ทิ้ง</button></div>`;
+    const popup=`<div class="map-popup"><b>บ้านเลขที่ ${esc(number)}</b><div style="margin-top:6px"><b>จำนวนกลุ่มเปราะบางรวม: ${totalPeople} คน</b></div>${countDetails}<div style="margin-top:6px"><b>กลุ่มที่ระบุบนหมุด</b></div>${displayedGroups.map(group=>`<div>${esc(group.label)}</div>`).join("")}<div style="margin-top:6px"><b>รายละเอียดผู้ป่วย</b></div>${patientDetails}${popupActions}</div>`;
     displayedGroups.forEach((group,index)=>{
       const offset=(index-(displayedGroups.length-1)/2)*0.00004;
       const marker=L.circleMarker([lat,lng+offset],{radius:7,color:"#fff",weight:2,fillColor:group.color,fillOpacity:1,bubblingMouseEvents:false}).addTo(state.map);
-      marker.bindTooltip(esc(number),{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
+      marker.bindTooltip(`${esc(number)} · ${totalPeople} คน`,{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
       marker.bindPopup(popup);
       state.houseMarkers.push(marker);
     });
@@ -484,7 +492,30 @@ function renderMapMarkers(){
     state.map.fitBounds(L.latLngBounds(locations.map(([,lat,lng])=>[Number(lat),Number(lng)])),{padding:[24,24],maxZoom:17});
     state.houseLocationsFitted=true;
   }
-  $("mapSummary").textContent=`แสดงบ้านกลุ่มเปราะบาง ${locations.length} หลัง`;
+  const totalPeople=locations.reduce((sum,house)=>sum+HOUSE_GROUPS.reduce((houseTotal,group)=>houseTotal+(Number(house[4]?.[group.id])||0),0),0);
+  $("mapSummary").innerHTML=`<div>จำนวนหลังคาเรือนทั้งหมด: <b>${locations.length}</b> หลัง</div><div>จำนวนกลุ่มเปราะบางรวมทั้งหมด: <b>${totalPeople}</b> คน</div>`;
+}
+function editHouseLocation(encodedHouseNo){
+  if(!isLogged()){toast("กรุณาเข้าสู่ระบบก่อนแก้ไขข้อมูล");return}
+  const house=findHouseLocation(decodeURIComponent(encodedHouseNo));
+  if(!house){toast("ไม่พบบ้านที่ต้องการแก้ไข");return}
+  state.editingHouseNo=house[0];
+  state.pendingHouseCoordinates=[Number(house[1]),Number(house[2])];
+  $("houseLocationNumber").value=house[0];
+  document.querySelectorAll('input[name="houseGroup"]').forEach(input=>input.checked=house[3].includes(input.value));
+  HOUSE_GROUPS.forEach(group=>$("houseCount_"+group.id).value=Number(house[4]?.[group.id])||0);
+  $("houseLocationCoordinates").textContent=`กำลังแก้ไขพิกัดบ้านเลขที่ ${house[0]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`;
+  $("saveHouseLocationBtn").textContent="บันทึกการแก้ไข";
+  $("cancelHouseLocationEdit").classList.remove("hidden");
+  $("houseLocationForm").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function cancelHouseLocationEdit(){
+  state.editingHouseNo="";
+  state.pendingHouseCoordinates=null;
+  $("houseLocationForm").reset();
+  $("houseLocationCoordinates").textContent="คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด";
+  $("saveHouseLocationBtn").textContent="บันทึกหมุดบ้าน";
+  $("cancelHouseLocationEdit").classList.add("hidden");
 }
 function clearHouseholdGroupsFromPopup(encodedHouseNo){
   if(!isLogged()){toast("กรุณาเข้าสู่ระบบก่อนแก้ไขข้อมูล");return}
@@ -540,45 +571,30 @@ function deleteHouseLocationFromPopup(encodedHouseNo){
   updateHouseSummaryCards();
   toast(`ลบหมุดบ้านเลขที่ ${houseNo} แล้ว`);
 }
-function saveHouseLocation(){
+async function saveHouseLocation(){
   if(!isLogged()){toast("กรุณาเข้าสู่ระบบก่อนเพิ่มตำแหน่งบ้าน");return}
-  const houseNo=$("houseLocationNumber").value.trim();
-  const coordinates=state.pendingHouseCoordinates;
+  const houseNo=$("houseLocationNumber").value.trim(),coordinates=state.pendingHouseCoordinates;
   if(!houseNo){toast("กรุณากรอกบ้านเลขที่");return}
   if(!coordinates||!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1])){toast("ไม่พบพิกัดตำแหน่งที่เลือก");return}
-  const groups=[...document.querySelectorAll('input[name="houseGroup"]:checked')].map(input=>input.value);
-  let previousLocations,previousClears,previousDeleted;
+  const counts=Object.fromEntries(HOUSE_GROUPS.map(group=>[group.id,Number($("houseCount_"+group.id).value)]));
+  if(Object.values(counts).some(count=>!Number.isInteger(count)||count<0)){toast("จำนวนคนต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป");return}
+  const groups=[...new Set([...document.querySelectorAll('input[name="houseGroup"]:checked')].map(input=>input.value).concat(HOUSE_GROUPS.filter(group=>counts[group.id]>0).map(group=>group.id)))];
+  const data={houseNo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden};
   try{
-    previousLocations=localStorage.getItem(HOUSE_LOCATIONS_KEY);
-    previousClears=localStorage.getItem(HOUSE_GROUP_CLEARS_KEY);
-    previousDeleted=localStorage.getItem(HOUSE_DELETED_KEY);
-    const locations=readSavedHouseLocations();
-    const savedIndex=locations.findIndex(location=>normalizeHouseNo(location[0])===normalizeHouseNo(houseNo));
-    if(savedIndex>=0){
-      locations[savedIndex]=[locations[savedIndex][0],locations[savedIndex][1],locations[savedIndex][2],[...new Set([...locations[savedIndex][3],...groups])]];
-    }else{
-      const existing=findHouseLocation(houseNo);
-      locations.push(existing?[existing[0],existing[1],existing[2],[...new Set([...existing[3],...groups])]]:[houseNo,coordinates[0],coordinates[1],groups]);
-    }
-    localStorage.setItem(HOUSE_LOCATIONS_KEY,JSON.stringify(locations));
-    if(groups.length)localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify(readClearedHouseGroups().filter(key=>key!==normalizeHouseNo(houseNo))));
-    localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(readDeletedHouseLocations().filter(key=>key!==normalizeHouseNo(houseNo))));
-  }catch(error){
+    const result=await api("saveHouseLocation",data),savedHouse=result.house||{...data,groups:JSON.stringify(groups)};
+    state.houses=state.houses.filter(house=>normalizeHouseNo(house.houseNo)!==normalizeHouseNo(houseNo));
+    state.houses.push(savedHouse);
     try{
-      if(previousLocations===null)localStorage.removeItem(HOUSE_LOCATIONS_KEY);else if(previousLocations!==undefined)localStorage.setItem(HOUSE_LOCATIONS_KEY,previousLocations);
-      if(previousClears===null)localStorage.removeItem(HOUSE_GROUP_CLEARS_KEY);else if(previousClears!==undefined)localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,previousClears);
-      if(previousDeleted===null)localStorage.removeItem(HOUSE_DELETED_KEY);else if(previousDeleted!==undefined)localStorage.setItem(HOUSE_DELETED_KEY,previousDeleted);
-    }catch(rollbackError){console.error("ไม่สามารถย้อนการบันทึกตำแหน่งบ้านได้",rollbackError)}
-    console.error("ไม่สามารถบันทึกตำแหน่งบ้านลง localStorage",error);
-    toast(error.message||"ไม่สามารถบันทึกตำแหน่งบ้านได้");
-    return;
-  }
-  state.pendingHouseCoordinates=null;
-  $("houseLocationForm").reset();
-  $("houseLocationCoordinates").textContent="คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด";
-  renderMapMarkers();
-  updateHouseSummaryCards();
-  toast("บันทึกหมุดบ้านเรียบร้อย");
+      const saved=readSavedHouseLocations(),index=saved.findIndex(house=>normalizeHouseNo(house[0])===normalizeHouseNo(houseNo)),record=[houseNo,coordinates[0],coordinates[1],groups,counts];
+      if(index>=0)saved[index]=record;else saved.push(record);
+      localStorage.setItem(HOUSE_LOCATIONS_KEY,JSON.stringify(saved));
+      localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(readDeletedHouseLocations().filter(key=>key!==normalizeHouseNo(houseNo))));
+    }catch(error){console.warn("บันทึกสำเนาหมุดในเบราว์เซอร์ไม่สำเร็จ",error)}
+    cancelHouseLocationEdit();
+    renderMapMarkers();
+    updateHouseSummaryCards();
+    toast("บันทึกข้อมูลหมุดออนไลน์แล้ว");
+  }catch(error){toast(error.message||"ไม่สามารถบันทึกข้อมูลหมุดได้")}
 }
 function openVisitModal(){const opts=state.patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("");openModal("บันทึกการเยี่ยมบ้าน",`<div class="form-grid"><div class="field"><label>ผู้ป่วย *</label><select id="v_patient">${opts}</select></div><div class="field"><label>วันที่เยี่ยม *</label><input type="date" id="v_date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>ผู้เยี่ยม</label><input id="v_staff" value="${esc(state.user)}"></div><div class="field"><label>ผลการเยี่ยม</label><select id="v_result"><option>เยี่ยมตามแผน</option><option>พบปัญหาต้องติดตาม</option><option>ไม่พบผู้ป่วย</option><option>ส่งต่อ</option></select></div><div class="field full"><label>รายละเอียดการเยี่ยม</label><textarea id="v_detail"></textarea></div><div class="field"><label>วันนัดครั้งถัดไป</label><input type="date" id="v_next"></div><div class="field"><label>สถานะหลังเยี่ยม</label><select id="v_status"><option>ติดตามแล้ว</option><option>รอติดตาม</option></select></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveVisit()">บันทึก</button>`)}
 async function saveVisit(){const d={patientId:$("v_patient").value,date:$("v_date").value,staff:$("v_staff").value,result:$("v_result").value,detail:$("v_detail").value,nextDate:$("v_next").value,status:$("v_status").value};try{await api("saveVisit",d);closeModal();await refreshData();toast("บันทึกการเยี่ยมบ้านแล้ว")}catch(e){toast(e.message)}}
@@ -616,7 +632,7 @@ function drawCharts(){
   const vals=months.map((_,i)=>state.patients.filter(p=>{const d=new Date(p.createdAt||p.birthDate||0);return d.getMonth()===i&&d.getFullYear()===new Date().getFullYear()}).length);
   state.charts.trend=new Chart($("trendChart"),{type:"bar",data:{labels:months,datasets:[{data:vals,backgroundColor:"#f8a15c",borderRadius:6,maxBarThickness:25}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:"IBM Plex Sans Thai",size:10}}},y:{beginAtZero:true,ticks:{precision:0,font:{size:10}},grid:{color:"#f1f1f3"}}}}});
 }
-async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.patients=r.patients||[];state.visits=r.visits||[];state.assistance=r.assistance||[];renderDashboard();if(state.currentPage==="map")renderMapMarkers();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
+async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.patients=r.patients||[];state.visits=r.visits||[];state.assistance=r.assistance||[];state.houses=r.houses||[];renderDashboard();if(state.currentPage==="map")renderMapMarkers();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
 $("today").textContent=new Date().toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"});setAuthUI();renderDashboard();if(state.token){refreshData()}else{go("dashboard")}
 </script>
 </body>

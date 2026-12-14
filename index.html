@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F472B6">
+<meta name="theme-color" content="#f47b20">
 <title>ระบบแผนที่กลุ่มเปราะบาง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,42 +12,29 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-:root{
-  color-scheme:light;
-  --page:#FFF5F8;--surface:rgba(255,255,255,.85);--surface-solid:#FFFFFF;
-  --primary:#F472B6;--primary-deep:#C94F8D;--secondary:#FDA4AF;--ink:#3B2F38;--muted:#8D7F89;
-  --line:rgba(126,91,110,.13);--pink-line:rgba(244,114,182,.2);
-  --lavender:#BBADEB;--lavender-soft:#F0ECFC;--peach:#FED7C2;--peach-deep:#B86D58;--mint:#A8DDD0;--mint-deep:#4D8D7D;
-  --rose-soft:#FCE3EF;--rose-deep:#B9497A;--chart-track:#FBEAF2;
-  --group-elderly:#F4A6C1;--group-disability:#9ADBCB;--group-chronic:#F7C58D;--group-bedridden:#B8A9E5;--map-general:#D35400;--map-elderly:#C62828;--map-disability:#1B7F3A;--map-chronic:#AD1457;--map-bedridden:#1E40AF;--map-marker-outline:#FFFFFF;--primary-end:#FB7185;--peach-soft:#FFF0E7;--mint-soft:#E6F6F1;--lavender-deep:#7969AB;--rose-pale:#FCE9E8;--neutral-soft:#F2EDF0;
-  --text-on-primary:#FFFFFF;--glass-chrome:rgba(255,255,255,.72);--glass-control:rgba(255,255,255,.74);--glass-tile:rgba(255,255,255,.58);--glass-edge:rgba(255,255,255,.24);--overlay:rgba(59,47,56,.42);--toast-bg:rgba(76,60,71,.94);--shadow-modal:rgba(87,51,72,.2);--shadow-sidebar:rgba(87,51,72,.14);--pink-line-hover:rgba(244,114,182,.38);--peach-line:rgba(253,164,175,.3);--glow-pink:rgba(244,114,182,.22);--glow-peach:rgba(253,164,175,.19);--glow-lavender:rgba(187,173,235,.2);--pattern-dot:rgba(185,73,122,.09);
-  --shadow:0 14px 38px rgba(116,75,98,.09);--shadow-hover:0 20px 44px rgba(196,94,142,.17);--shadow-primary:0 10px 22px rgba(244,114,182,.26);
-  --radius-card:18px;--font-thai:'IBM Plex Sans Thai',sans-serif;--font-latin:'Manrope','IBM Plex Sans Thai',sans-serif;
-}
-*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth}
-body{position:relative;isolation:isolate;min-height:100vh;margin:0;overflow-x:hidden;background:var(--page);color:var(--ink);font-family:var(--font-thai);font-size:14px;font-weight:400}
-body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}body::before{z-index:-2;background:radial-gradient(ellipse at 10% 12%,var(--glow-pink),transparent 34%),radial-gradient(ellipse at 90% 14%,var(--glow-lavender),transparent 30%),radial-gradient(ellipse at 73% 86%,var(--glow-peach),transparent 34%);filter:blur(24px)}body::after{z-index:-1;background-image:radial-gradient(var(--pattern-dot) .75px,transparent .75px);background-size:19px 19px;opacity:.48}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.app{position:relative;z-index:1;min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:252px;padding:25px 16px;background:var(--glass-chrome);border-right:1px solid var(--pink-line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:20;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 27px}.brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:15px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-end) 100%);display:grid;place-items:center;color:var(--text-on-primary);font-size:22px;box-shadow:var(--shadow-primary)}.brand-name{font:800 15px var(--font-latin);letter-spacing:-.5px;color:var(--ink)}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}
-.nav-label{font:700 10px var(--font-latin);color:var(--muted);letter-spacing:1.2px;padding:13px 12px 8px}.nav{display:grid;gap:5px}.nav button{width:100%;border:0;background:transparent;color:var(--muted);border-radius:12px;padding:11px 12px;text-align:left;display:flex;align-items:center;gap:12px;font-size:13px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button:hover{background:var(--rose-soft);color:var(--primary-deep);transform:translateX(2px)}.nav button.active{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-end) 100%);color:var(--text-on-primary);font-weight:700;box-shadow:var(--shadow-primary)}.nav button.locked{color:var(--muted);opacity:.78}.nav button .lock-tag{margin-left:auto;font-size:10px}
-.side-bottom{margin-top:auto;border-top:1px solid var(--pink-line);padding:16px 8px 0}.user-mini{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);display:grid;place-items:center;font-weight:700}.user-mini b{font-size:12px}.user-mini small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
-.main{margin-left:252px;min-height:100vh}.topbar{height:76px;background:var(--glass-chrome);border-bottom:1px solid var(--pink-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink);font-size:14px;margin-left:8px}.top-actions{display:flex;align-items:center;gap:13px}.date-chip{background:var(--rose-soft);padding:8px 12px;border-radius:10px;color:var(--rose-deep);font-size:11px}.icon-btn{width:38px;height:38px;border:1px solid var(--pink-line);background:var(--surface);border-radius:12px;color:var(--primary-deep);transition:background .2s,transform .2s}.icon-btn:hover{background:var(--rose-soft);transform:translateY(-1px)}
-.content{padding:30px 34px 48px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.eyebrow{font:700 10px var(--font-latin);color:var(--primary-deep);letter-spacing:1.3px;text-transform:uppercase}.page-title{font-size:25px;font-weight:700;letter-spacing:-.4px;margin:5px 0;color:var(--ink)}.page-desc{color:var(--muted);font-size:12px;font-weight:300;line-height:1.7}
-.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .2s,box-shadow .2s,background .2s}.btn-primary{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-end) 100%);color:var(--text-on-primary);box-shadow:var(--shadow-primary)}.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}.btn-light{background:var(--surface);border:1px solid var(--pink-line);color:var(--ink)}.btn-light:hover{background:var(--rose-soft)}.btn-danger{background:var(--rose-soft);color:var(--rose-deep);border:1px solid var(--pink-line)}.btn-danger:hover{background:var(--secondary);color:var(--ink)}
-.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:18px}.stat-card,.panel,.filter-panel,.locked-card{background:var(--surface);border:1px solid var(--pink-line);border-radius:var(--radius-card);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.stat-card{padding:19px 20px;position:relative;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}.stat-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--lavender));opacity:.9}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;line-height:1.5}.stat-icon{width:37px;height:37px;flex:0 0 37px;border-radius:13px;background:var(--rose-soft);color:var(--rose-deep);display:grid;place-items:center;font-size:17px}.stat-card:nth-child(2) .stat-icon{background:var(--peach-soft);color:var(--peach-deep)}.stat-card:nth-child(3) .stat-icon{background:var(--mint-soft);color:var(--mint-deep)}.stat-card:nth-child(4) .stat-icon{background:var(--lavender-soft);color:var(--lavender-deep)}.stat-card:nth-child(5) .stat-icon{background:var(--rose-pale);color:var(--peach-deep)}.stat-num{font:800 29px var(--font-latin);color:var(--ink);margin:13px 0 3px;letter-spacing:-1px}.stat-foot{font-size:10px;color:var(--muted);font-weight:300}.stat-foot strong{color:var(--mint-deep)}
-@media(hover:hover){.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--pink-line-hover)}}.dash-grid{grid-template-columns:1.45fr 1fr;margin-bottom:17px}.panel{padding:20px 21px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}.panel-title{font-size:14px;font-weight:700;color:var(--ink)}.panel-sub{font-size:10px;color:var(--muted);font-weight:300;margin-top:3px}.chart-wrap{height:245px;position:relative}.donut-wrap{height:210px;position:relative}.legend-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.legend-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--primary)}.bottom-grid{grid-template-columns:1.2fr .8fr}.dashboard-chart-grid{grid-template-columns:minmax(0,1fr);margin-bottom:18px}.vulnerable-chart-wrap{height:300px;position:relative;width:100%}
-.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap}.table th{text-align:left;font-size:10px;color:var(--muted);font-weight:600;padding:11px 10px;border-bottom:1px solid var(--pink-line)}.table td{font-size:11px;padding:13px 10px;border-bottom:1px solid var(--line);color:var(--ink)}.table tr:last-child td{border:0}.patient-name{font-weight:600;color:var(--ink)}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:600}.pill-red{background:var(--rose-soft);color:var(--rose-deep)}.pill-orange{background:var(--peach-soft);color:var(--peach-deep)}.pill-blue{background:var(--lavender-soft);color:var(--lavender-deep)}.pill-green{background:var(--mint-soft);color:var(--mint-deep)}.pill-gray{background:var(--neutral-soft);color:var(--muted)}
-.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}.map-box{height:570px;border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--pink-line);position:relative;box-shadow:var(--shadow)}.map-side{display:flex;flex-direction:column;gap:13px}.filter-panel{padding:16px}.filter-title{font-weight:700;font-size:12px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:600;color:var(--ink)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--pink-line);border-radius:10px;padding:10px 11px;background:var(--glass-control);outline:none;font-size:12px;color:var(--ink);transition:border .2s,box-shadow .2s}.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.72}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--rose-soft)}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:15px}.search{position:relative;flex:1;min-width:190px}.search input{width:100%;border:1px solid var(--pink-line);border-radius:10px;padding:10px 12px 10px 35px;background:var(--surface);outline:none;font-size:12px}.search span{position:absolute;left:12px;top:8px;color:var(--muted)}.select-small{border:1px solid var(--pink-line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink);font-size:11px}
-.section{display:none}.section.active{display:block}.login-lock{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:25px}.locked-card{padding:32px;max-width:420px;text-align:center}.lock-icon{width:58px;height:58px;border-radius:18px;background:var(--rose-soft);color:var(--primary-deep);display:grid;place-items:center;font-size:25px;margin:0 auto 15px}.lock-card h2{font-size:18px;margin:0 0 7px}.lock-card p{color:var(--muted);font-size:12px;line-height:1.7}.login-form{text-align:left;margin-top:20px}.notice{padding:11px 13px;border-radius:11px;background:var(--peach-soft);color:var(--peach-deep);font-size:11px;line-height:1.7;margin:12px 0;border:1px solid var(--peach-line)}
-.modal-backdrop{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{position:relative;z-index:10000;width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--surface-solid);border:1px solid var(--pink-line);border-radius:20px;box-shadow:0 25px 80px var(--shadow-modal)}.modal-head{padding:19px 22px;border-bottom:1px solid var(--pink-line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{font-size:15px;margin:0}.modal-body{padding:20px 22px}.modal-foot{padding:15px 22px;border-top:1px solid var(--pink-line);display:flex;justify-content:flex-end;gap:8px}.close{border:0;background:var(--rose-soft);color:var(--rose-deep);width:32px;height:32px;border-radius:10px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.toast{position:fixed;right:24px;bottom:24px;background:var(--toast-bg);color:var(--text-on-primary);padding:12px 17px;border:1px solid var(--glass-edge);border-radius:13px;font-size:12px;box-shadow:var(--shadow);z-index:100;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}
-.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:11px}.map-legend .dot{margin-right:4px}.map-legend .dot.general{background:var(--map-general)}.map-legend .dot.elderly{background:var(--map-elderly)}.map-legend .dot.disability{background:var(--map-disability)}.map-legend .dot.chronic{background:var(--map-chronic)}.map-legend .dot.bedridden{background:var(--map-bedridden)}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-tile{background:var(--glass-tile);border:1px solid var(--pink-line);border-radius:12px;padding:12px}.info-tile small{display:block;color:var(--muted);font-size:10px}.info-tile b{font-size:12px}.map-popup b{font-size:12px;color:var(--ink)}.map-popup div{font-size:11px;margin-top:4px;color:var(--ink)}.hidden{display:none!important}
-.house-number-tooltip{border:1px solid var(--pink-line)!important;border-radius:8px!important;box-shadow:var(--shadow)!important;font:600 11px var(--font-thai)!important;color:var(--ink)!important;background:var(--surface-solid)!important}.house-number-tooltip::before{border-top-color:var(--surface-solid)!important}.map-box,#map,.leaflet-container{z-index:1}#map,.leaflet-tile-pane,.leaflet-tile-container,.leaflet-tile{filter:none!important;mix-blend-mode:normal!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface-solid);color:var(--ink)}.leaflet-popup-content-wrapper{border:1px solid var(--pink-line);border-radius:13px;box-shadow:var(--shadow)}.leaflet-popup-content{font-family:var(--font-thai)}.leaflet-bar a{color:var(--primary-deep)!important;border-color:var(--pink-line)!important}.leaflet-bar a:hover{background:var(--rose-soft)!important}
-.house-groups{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0}.house-groups legend{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:8px}.house-groups label{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}.house-groups input{margin:0;accent-color:var(--primary)}.group-swatch{width:12px;height:12px;border-radius:50%;background:var(--primary);flex:0 0 12px}.group-swatch.general{background:var(--map-general)}.group-swatch.elderly{background:var(--map-elderly)}.group-swatch.disability{background:var(--map-disability)}.group-swatch.chronic{background:var(--map-chronic)}.group-swatch.bedridden{background:var(--map-bedridden)}.house-coordinate-status{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 12px}.visit-vitals{grid-column:1/-1;border:1px solid var(--pink-line);border-radius:12px;padding:12px 14px 0;margin:0 0 14px;min-width:0}.visit-vitals legend{font-size:11px;font-weight:600;color:var(--ink);padding:0 5px}.popup-action-clear{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--text-on-primary)!important}
-.map-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.map-search{position:relative;flex:1 1 250px;min-width:180px}.map-search input,.map-village-filter select{width:100%;height:40px;border:1px solid var(--pink-line);border-radius:10px;padding:9px 12px;background:var(--surface-solid);outline:none;color:var(--ink);font:400 12px var(--font-thai)}.map-search input:focus,.map-village-filter select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--rose-soft)}.map-search input{padding-left:35px}.map-search::before{content:"⌕";position:absolute;left:12px;top:7px;color:var(--muted);font-size:18px;z-index:1}.map-search-suggestions{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:800;background:var(--surface-solid);border:1px solid var(--pink-line);border-radius:12px;box-shadow:var(--shadow);max-height:260px;overflow:auto;padding:5px}.map-search-suggestions button{display:block;width:100%;text-align:left;border:0;border-radius:8px;background:transparent;padding:9px 10px;color:var(--ink);font:400 11px var(--font-thai);cursor:pointer}.map-search-suggestions button:hover,.map-search-suggestions button:focus{background:var(--rose-soft);outline:0}.map-search-suggestions small{display:block;color:var(--muted);margin-top:3px;font-size:10px}.map-village-filter{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);white-space:nowrap}.map-village-filter select{width:auto;min-width:112px}.house-address-fields{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:10px}.map-legend button{display:inline-flex;align-items:center;gap:3px;padding:4px 5px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}.map-legend button:hover{background:var(--rose-soft)}.map-legend button.is-off{opacity:.42;text-decoration:line-through}.map-legend button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.map-filter-empty{font-size:11px;color:var(--muted);padding:16px 4px}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid,.bottom-grid{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-side{display:grid;grid-template-columns:1fr 1fr}.map-box{height:470px}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px var(--shadow-sidebar)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:64px;padding:0 16px}.content{padding:22px 15px 35px}.mobile-menu{display:inline-grid;place-items:center}.date-chip{display:none}.page-title{font-size:21px}.page-head{align-items:center}.stats{gap:10px}.stat-card{padding:14px}.stat-num{font-size:24px}.map-side{grid-template-columns:1fr}.map-box{height:420px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.table th,.table td{padding:11px 8px}.vulnerable-chart-wrap{height:280px}}
-@media(max-width:390px){.stats{grid-template-columns:1fr}.topbar{padding:0 12px}.content{padding-left:12px;padding-right:12px}.page-head{align-items:flex-start;flex-direction:column}.profile-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+:root{--orange:#f47b20;--orange2:#ff9b45;--orange-pale:#fff1e5;--ink:#24252b;--muted:#858894;--line:#ececf0;--bg:#f7f7f9;--white:#fff;--green:#1e9b70;--red:#e45454;--blue:#4c82d8;--shadow:0 12px 35px rgba(33,34,40,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;z-index:20;display:flex;flex-direction:column;transition:.25s}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 27px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ff9d4d,#ed6811);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 16px #f47b2040}.brand-name{font:800 15px Manrope,sans-serif;letter-spacing:-.5px}.brand-sub{font-size:10px;color:var(--muted);margin-top:2px}.nav-label{font-size:10px;font-weight:700;color:#b0b1b8;letter-spacing:1.2px;padding:13px 12px 8px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#737580;border-radius:11px;padding:11px 12px;text-align:left;display:flex;align-items:center;gap:12px;font-size:13px;transition:.18s}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button:hover{background:#fff7f0;color:var(--orange)}.nav button.active{background:var(--orange-pale);color:#e96e16;font-weight:700}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0}.user-mini{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;background:#ffe1c8;color:#c45b12;display:grid;place-items:center;font-weight:700}.user-mini b{font-size:12px}.user-mini small{display:block;color:var(--muted);font-size:10px}.main{margin-left:252px;min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink);font-size:14px;margin-left:8px}.top-actions{display:flex;align-items:center;gap:13px}.date-chip{background:#f7f7f8;padding:8px 12px;border-radius:9px;color:#666;font-size:11px}.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:white;border-radius:10px;color:#777}.content{padding:29px 34px 45px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}.eyebrow{font:700 10px Manrope,sans-serif;color:var(--orange);letter-spacing:1.3px;text-transform:uppercase}.page-title{font-size:25px;font-weight:700;letter-spacing:-.5px;margin:5px 0}.page-desc{color:var(--muted);font-size:12px}.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}.btn-primary{background:var(--orange);color:#fff;box-shadow:0 6px 14px #f47b2030}.btn-primary:hover{background:#e96d13;transform:translateY(-1px)}.btn-light{background:#fff;border:1px solid var(--line);color:#5e606a}.btn-danger{background:#fff0f0;color:var(--red)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:17px}.stat-card,.panel{background:#fff;border:1px solid #eeeeF1;border-radius:15px;box-shadow:var(--shadow)}.stat-card{padding:19px 20px;position:relative;overflow:hidden}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:35px;height:35px;border-radius:11px;background:var(--orange-pale);display:grid;place-items:center;font-size:17px}.stat-num{font:800 29px Manrope,sans-serif;margin:13px 0 3px;letter-spacing:-1px}.stat-foot{font-size:10px;color:var(--muted)}.stat-foot strong{color:var(--green)}.dash-grid{grid-template-columns:1.45fr 1fr;margin-bottom:17px}.panel{padding:19px 20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}.panel-title{font-size:14px;font-weight:700}.panel-sub{font-size:10px;color:var(--muted);margin-top:3px}.chart-wrap{height:245px;position:relative}.donut-wrap{height:210px;position:relative}.legend-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.legend-item{font-size:11px;color:#666;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.bottom-grid{grid-template-columns:1.2fr .8fr}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap}.table th{text-align:left;font-size:10px;color:#999;font-weight:600;padding:11px 10px;border-bottom:1px solid var(--line)}.table td{font-size:11px;padding:13px 10px;border-bottom:1px solid #f1f1f3}.table tr:last-child td{border:0}.patient-name{font-weight:600;color:#333}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:600}.pill-red{background:#fff0ee;color:#dc5a4d}.pill-orange{background:#fff3e6;color:#dc7b20}.pill-blue{background:#edf4ff;color:#4b7cc9}.pill-green{background:#eaf8f1;color:#218c64}.pill-gray{background:#f1f1f4;color:#777}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}.map-box{height:570px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}.map-side{display:flex;flex-direction:column;gap:13px}.filter-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.filter-title{font-weight:700;font-size:12px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:600;color:#555}.field input,.field select,.field textarea{width:100%;border:1px solid #e5e5e9;border-radius:9px;padding:10px 11px;background:#fff;outline:none;font-size:12px;color:#333}.field input:focus,.field select:focus,.field textarea:focus{border-color:#f5a15f;box-shadow:0 0 0 3px #fff0e4}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:15px}.search{position:relative;flex:1;min-width:190px}.search input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 35px;background:#fff;outline:none;font-size:12px}.search span{position:absolute;left:12px;top:8px;color:#aaa}.select-small{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:#666;font-size:11px}.section{display:none}.section.active{display:block}.login-lock{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:25px}.locked-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;max-width:420px;text-align:center;box-shadow:var(--shadow)}.lock-icon{width:58px;height:58px;border-radius:18px;background:var(--orange-pale);display:grid;place-items:center;font-size:25px;margin:0 auto 15px}.lock-card h2{font-size:18px;margin:0 0 7px}.lock-card p{color:var(--muted);font-size:12px;line-height:1.7}.login-form{text-align:left;margin-top:20px}.notice{padding:11px 13px;border-radius:10px;background:#fff6eb;color:#a65a19;font-size:11px;line-height:1.7;margin:12px 0}.modal-backdrop{position:fixed;inset:0;background:#17191f70;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:17px;box-shadow:0 25px 80px #0003}.modal-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{font-size:15px;margin:0}.modal-body{padding:20px 22px}.modal-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.close{border:0;background:#f4f4f5;width:30px;height:30px;border-radius:8px}.empty{text-align:center;padding:35px;color:#999;font-size:12px}.toast{position:fixed;right:24px;bottom:24px;background:#26272d;color:#fff;padding:12px 17px;border-radius:11px;font-size:12px;box-shadow:0 10px 30px #0002;z-index:100;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#666;margin-top:11px}.map-legend .dot{margin-right:4px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-tile{background:#f8f8fa;border-radius:10px;padding:12px}.info-tile small{display:block;color:#999;font-size:10px}.info-tile b{font-size:12px}.map-popup b{font-size:12px}.map-popup div{font-size:11px;margin-top:4px}.hidden{display:none!important}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-side{display:grid;grid-template-columns:1fr 1fr}.map-box{height:470px}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0001}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:64px;padding:0 16px}.content{padding:22px 15px 35px}.mobile-menu{display:inline-grid}.date-chip{display:none}.page-title{font-size:21px}.page-head{align-items:center}.stats{gap:10px}.stat-card{padding:14px}.stat-num{font-size:24px}.map-side{grid-template-columns:1fr}.map-box{height:420px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.table th,.table td{padding:11px 8px}}
+</style>
+<style>
+.nav button.locked{color:#999;opacity:.8}
+.nav button .lock-tag{margin-left:auto;font-size:10px}
+.house-number-tooltip{border:0;border-radius:6px;box-shadow:0 2px 8px #0003;font:600 11px 'IBM Plex Sans Thai',sans-serif}
+.map-box,#map,.leaflet-container{z-index:1}
+.modal-backdrop{z-index:9999}
+.modal-backdrop .modal{position:relative;z-index:10000}
+.house-groups{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0}
+.house-groups legend{font-size:11px;font-weight:600;color:#555;margin-bottom:8px}
+.house-groups label{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
+.house-groups input{margin:0;accent-color:#f97316}
+.group-swatch{width:12px;height:12px;border-radius:50%}
+.house-coordinate-status{font-size:11px;color:#777;line-height:1.6;margin:0 0 12px}
+.visit-vitals{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px 0;margin:0 0 14px;min-width:0}
+.visit-vitals legend{font-size:11px;font-weight:600;color:#555;padding:0 5px}
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.popup-action-clear{background:#f97316!important;border-color:#f97316!important;color:#fff!important}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -74,13 +61,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
   <div class="page-head"><div><div class="eyebrow">COMMUNITY HEALTH OVERVIEW</div><h1 class="page-title">ระบบแผนที่กลุ่มเปราะบาง</h1><div class="page-desc">ติดตามสถานการณ์และการดูแลประชากรกลุ่มเปราะบางในพื้นที่รับผิดชอบ</div></div><button class="btn btn-primary" onclick="refreshData()">↻ อัปเดตข้อมูล</button></div>
   <div class="grid stats">
     <div class="stat-card"><div class="stat-top">บ้านที่มีพิกัดทั้งหมด <span class="stat-icon">⌂</span></div><div class="stat-num" id="statTotal">—</div><div class="stat-foot">บ้านที่แสดงบนแผนที่</div></div>
-    <div class="stat-card"><div class="stat-top">ผู้สูงอายุ (คน) <span class="stat-icon">♙</span></div><div class="stat-num" id="statElderly">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
-    <div class="stat-card"><div class="stat-top">ผู้พิการ (คน) <span class="stat-icon">♿</span></div><div class="stat-num" id="statDisabled">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
-    <div class="stat-card"><div class="stat-top">ผู้ป่วยเรื้อรัง (คน) <span class="stat-icon">♡</span></div><div class="stat-num" id="statChronic">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
-    <div class="stat-card"><div class="stat-top">ผู้ป่วยติดเตียง (คน) <span class="stat-icon">⌂</span></div><div class="stat-num" id="statBedridden">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>
+    <div class="stat-card"><div class="stat-top">กลุ่มผู้สูงอายุ <span class="stat-icon">♙</span></div><div class="stat-num" id="statElderly">—</div><div class="stat-foot">บ้านที่เลือกกลุ่มผู้สูงอายุ</div></div>
+    <div class="stat-card"><div class="stat-top">กลุ่มผู้พิการ <span class="stat-icon">♿</span></div><div class="stat-num" id="statDisabled">—</div><div class="stat-foot">บ้านที่เลือกกลุ่มผู้พิการ</div></div>
+    <div class="stat-card"><div class="stat-top">ผู้ป่วยโรคเรื้อรัง <span class="stat-icon">♡</span></div><div class="stat-num" id="statChronic">—</div><div class="stat-foot">บ้านที่เลือกกลุ่มผู้ป่วยเรื้อรัง</div></div>
+    <div class="stat-card"><div class="stat-top">ผู้ป่วยติดเตียง <span class="stat-icon">⌂</span></div><div class="stat-num" id="statBedridden">—</div><div class="stat-foot">บ้านที่เลือกกลุ่มผู้ป่วยติดเตียง</div></div>
   </div>
-  <div class="grid dashboard-chart-grid">
-    <div class="panel"><div class="panel-head"><div><div class="panel-title">สัดส่วนกลุ่มเปราะบางตามบ้าน</div><div class="panel-sub">จำนวนคนแยกตามประเภท เรียงจากมากไปน้อย</div></div></div><div class="vulnerable-chart-wrap"><canvas id="typeChart"></canvas></div></div>
+  <div class="grid dash-grid">
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">จำนวนกลุ่มเปราะบางรายเดือน</div><div class="panel-sub">ภาพรวมจำนวนทะเบียนที่เพิ่มในแต่ละเดือน</div></div><span class="pill pill-orange">ปีปัจจุบัน</span></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">สัดส่วนกลุ่มเปราะบางตามบ้าน</div><div class="panel-sub">บ้านหนึ่งหลังนับได้มากกว่าหนึ่งกลุ่ม</div></div></div><div class="donut-wrap"><canvas id="typeChart"></canvas></div><div class="legend-list" id="typeLegend"></div></div>
   </div>
   <div class="grid bottom-grid">
     <div class="panel"><div class="panel-head"><div><div class="panel-title">ผู้ป่วยที่เพิ่มล่าสุด</div><div class="panel-sub">รายการทะเบียนล่าสุดในระบบ</div></div></div><div class="table-wrap"><table class="table"><thead><tr><th>ชื่อ-สกุล</th><th>ประเภท</th><th>หมู่</th><th>ระดับติดตาม</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</td></tr></tbody></table></div></div>
@@ -89,13 +77,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 </section>
 
 <section class="section" id="page-map">
-  <div class="page-head"><div><div class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</div><h1 class="page-title">แผนที่กลุ่มเปราะบาง</h1><div class="page-desc">บ้านหนึ่งหลังเลือกได้หลายกลุ่มและแสดงจุดสีคู่กันตามประเภทกลุ่ม</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary protected-action" onclick="startNewHousePin()">＋ ปักหมุดบ้านใหม่</button><button class="btn btn-light protected-action" onclick="openPatientModal()">＋ เพิ่มผู้ป่วย</button><button class="btn btn-danger protected-action" onclick="clearAllHouseLocations()">ล้างหมุดเก่าทั้งหมด</button></div></div>
+  <div class="page-head"><div><div class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</div><h1 class="page-title">แผนที่กลุ่มเปราะบาง</h1><div class="page-desc">บ้านหนึ่งหลังเลือกได้หลายกลุ่มและแสดงจุดสีคู่กันตามประเภทกลุ่ม</div></div><button class="btn btn-primary protected-action" onclick="openPatientModal()">＋ เพิ่มผู้ป่วย</button></div>
   <div class="map-layout">
-    <div><div class="map-toolbar"><label class="map-search"><input id="mapSearchInput" type="search" autocomplete="off" placeholder="ค้นหาบ้านเลขที่หรือหมู่ที่ เช่น 133 หรือ 133 หมู่ 2" aria-label="ค้นหาบ้านเลขที่หรือหมู่ที่"><div class="map-search-suggestions hidden" id="mapSearchSuggestions" role="listbox"></div></label><label class="map-village-filter" for="mapMooFilter">กรองหมู่ที่<select id="mapMooFilter"><option value="all">ทุกหมู่</option></select></label><button type="button" class="btn btn-light" id="mapShowAll">แสดงทั้งหมด</button></div><div class="map-box" id="map"></div><div class="map-legend" id="mapLegend" aria-label="ตัวกรองประเภทกลุ่มเปราะบาง"><button type="button" data-map-group="general" aria-pressed="true"><i class="dot general"></i>บ้านทั่วไป</button><button type="button" data-map-group="elderly" aria-pressed="true"><i class="dot elderly"></i>ผู้สูงอายุ</button><button type="button" data-map-group="disability" aria-pressed="true"><i class="dot disability"></i>ผู้พิการ</button><button type="button" data-map-group="chronic" aria-pressed="true"><i class="dot chronic"></i>ผู้ป่วยเรื้อรัง</button><button type="button" data-map-group="bedridden" aria-pressed="true"><i class="dot bedridden"></i>ผู้ป่วยติดเตียง</button></div></div>
+    <div><div class="map-box" id="map"></div><div class="map-legend"><span><i class="dot" style="background:#f97316"></i>บ้านทั่วไป</span><span><i class="dot" style="background:#ef4444"></i>ผู้สูงอายุ</span><span><i class="dot" style="background:#10b981"></i>ผู้พิการ</span><span><i class="dot" style="background:#ec4899"></i>ผู้ป่วยเรื้อรัง</span><span><i class="dot" style="background:#8b5cf6"></i>ผู้ป่วยติดเตียง</span></div></div>
     <div class="map-side">
-      <div class="filter-panel"><div class="filter-title">เพิ่มบ้านกลุ่มเปราะบาง</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="house-address-fields"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><div class="field"><label for="houseLocationMoo">หมู่ที่ *</label><select id="houseLocationMoo" required></select></div></div><fieldset class="house-groups"><legend>เลือกกลุ่มเปราะบาง</legend><label><input type="checkbox" name="houseGroup" value="elderly"><span class="group-swatch elderly"></span>กลุ่มผู้สูงอายุ</label><label><input type="checkbox" name="houseGroup" value="disability"><span class="group-swatch disability"></span>กลุ่มผู้พิการ</label><label><input type="checkbox" name="houseGroup" value="chronic"><span class="group-swatch chronic"></span>ผู้ป่วยเรื้อรัง</label><label><input type="checkbox" name="houseGroup" value="bedridden"><span class="group-swatch bedridden"></span>ผู้ป่วยติดเตียง</label></fieldset><div class="field"><label for="houseCount_elderly">จำนวนผู้สูงอายุ (คน)</label><input id="houseCount_elderly" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_disability">จำนวนผู้พิการ (คน)</label><input id="houseCount_disability" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_chronic">จำนวนผู้ป่วยเรื้อรัง (คน)</label><input id="houseCount_chronic" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_bedridden">จำนวนผู้ป่วยติดเตียง (คน)</label><input id="houseCount_bedridden" type="number" min="0" step="1" value="0" required></div><div class="house-coordinate-status" id="houseLocationCoordinates">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><button class="btn btn-primary" id="saveHouseLocationBtn" type="submit" style="width:100%">บันทึกหมุดบ้าน</button><button class="btn btn-light hidden" id="cancelHouseLocationEdit" type="button" onclick="cancelHouseLocationEdit()" style="width:100%;margin-top:8px">ยกเลิกการแก้ไข</button></form></div>
-      <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;line-height:2">ไม่มีข้อมูล</div></div>
-      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;line-height:1.8">คลิกตำแหน่งบ้านบนแผนที่ กรอกบ้านเลขที่และเลือกกลุ่มได้หลายข้อ หากไม่เลือกกลุ่ม ระบบจะปักจุดสีชมพูสำหรับบ้านทั่วไป</div></div>
+      <div class="filter-panel"><div class="filter-title">เพิ่มบ้านกลุ่มเปราะบาง</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><fieldset class="house-groups"><legend>เลือกกลุ่มเปราะบาง</legend><label><input type="checkbox" name="houseGroup" value="elderly"><span class="group-swatch" style="background:#ef4444"></span>กลุ่มผู้สูงอายุ</label><label><input type="checkbox" name="houseGroup" value="disability"><span class="group-swatch" style="background:#10b981"></span>กลุ่มผู้พิการ</label><label><input type="checkbox" name="houseGroup" value="chronic"><span class="group-swatch" style="background:#ec4899"></span>ผู้ป่วยเรื้อรัง</label><label><input type="checkbox" name="houseGroup" value="bedridden"><span class="group-swatch" style="background:#8b5cf6"></span>ผู้ป่วยติดเตียง</label></fieldset><div class="field"><label for="houseCount_elderly">จำนวนผู้สูงอายุ (คน)</label><input id="houseCount_elderly" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_disability">จำนวนผู้พิการ (คน)</label><input id="houseCount_disability" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_chronic">จำนวนผู้ป่วยเรื้อรัง (คน)</label><input id="houseCount_chronic" type="number" min="0" step="1" value="0" required></div><div class="field"><label for="houseCount_bedridden">จำนวนผู้ป่วยติดเตียง (คน)</label><input id="houseCount_bedridden" type="number" min="0" step="1" value="0" required></div><div class="house-coordinate-status" id="houseLocationCoordinates">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><button class="btn btn-primary" id="saveHouseLocationBtn" type="submit" style="width:100%">บันทึกหมุดบ้าน</button><button class="btn btn-light hidden" id="cancelHouseLocationEdit" type="button" onclick="cancelHouseLocationEdit()" style="width:100%;margin-top:8px">ยกเลิกการแก้ไข</button></form></div>
+      <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;color:#777;line-height:2">ไม่มีข้อมูล</div></div>
+      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;color:#888;line-height:1.8">คลิกตำแหน่งบ้านบนแผนที่ กรอกบ้านเลขที่และเลือกกลุ่มได้หลายข้อ หากไม่เลือกกลุ่ม ระบบจะปักจุดสีส้มสำหรับบ้านทั่วไป</div></div>
     </div>
   </div>
 </section>
@@ -120,16 +108,16 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 // ใส่ URL ของ Google Apps Script Web App ที่ได้จากการ Deploy ในบรรทัดนี้
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxl4wWTfnu2JGaGKQqArv-0DfzUtZTVzUZWgZFvyFEYjvLucOuAQ8X-L5wajWYcKPGB/exec";
 const DEMO_MODE = !GAS_URL.startsWith("https://script.google.com/");
-const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",role:sessionStorage.getItem("vcm_role")||"",patients:[],visits:[],assessments:[],assistance:[],houses:[],deletedHouseNos:[],seedHouseLocationsEnabled:true,legacyPinsSynced:false,map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,isPlacingHouse:false,editingHouseNo:"",editingHouseMoo:"2",mapRefreshInFlight:false,charts:{},currentPage:"dashboard"};
+const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",role:sessionStorage.getItem("vcm_role")||"",patients:[],visits:[],assessments:[],assistance:[],houses:[],deletedHouseNos:[],legacyPinsSynced:false,map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,editingHouseNo:"",mapRefreshInFlight:false,charts:{},currentPage:"dashboard"};
 // Source PDF labels are reversed: 16.x is latitude and 102.x is longitude.
 const HOUSE_LOCATIONS_KEY="vulnerableCareHouseLocations";
 const HOUSE_GROUP_CLEARS_KEY="vulnerableCareHouseGroupClears";
 const HOUSE_DELETED_KEY="vulnerableCareDeletedHouseLocations";
 const HOUSE_GROUPS=[
-  {id:"elderly",label:"กลุ่มผู้สูงอายุ",color:"--map-elderly"},
-  {id:"disability",label:"กลุ่มผู้พิการ",color:"--map-disability"},
-  {id:"chronic",label:"ผู้ป่วยเรื้อรัง",color:"--map-chronic"},
-  {id:"bedridden",label:"ผู้ป่วยติดเตียง",color:"--map-bedridden"}
+  {id:"elderly",label:"กลุ่มผู้สูงอายุ",color:"#ef4444"},
+  {id:"disability",label:"กลุ่มผู้พิการ",color:"#10b981"},
+  {id:"chronic",label:"ผู้ป่วยเรื้อรัง",color:"#ec4899"},
+  {id:"bedridden",label:"ผู้ป่วยติดเตียง",color:"#8b5cf6"}
 ];
 const HOUSE_LOCATIONS=[
   ["16",16.88509484590873,102.25808680057526],
@@ -272,58 +260,52 @@ const HOUSE_LOCATIONS=[
 ];
 function getHouseLocations(){
   const houses=new Map();
-  if(state.seedHouseLocationsEnabled)HOUSE_LOCATIONS.forEach(([houseNo,lat,lng])=>houses.set(houseKey(houseNo,2),[String(houseNo),Number(lat),Number(lng),[],{elderly:0,disability:0,chronic:0,bedridden:0},false,"2"]));
+  HOUSE_LOCATIONS.forEach(([houseNo,lat,lng])=>houses.set(normalizeHouseNo(houseNo),[String(houseNo),Number(lat),Number(lng),[],{elderly:0,disability:0,chronic:0,bedridden:0},false]));
   state.houses.forEach(house=>{
     let groups=house.groups||[];
     if(typeof groups==="string"){try{groups=JSON.parse(groups)}catch(error){groups=[]}}
-    const moo=normalizeMoo(house.moo),key=houseKey(house.houseNo,moo);
-    houses.set(key,[String(house.houseNo),Number(house.lat),Number(house.lng),Array.isArray(groups)?groups:[],{elderly:Number(house.elderlyCount)||0,disability:Number(house.disabilityCount)||0,chronic:Number(house.chronicCount)||0,bedridden:Number(house.bedriddenCount)||0},house.groupsCleared===true||String(house.groupsCleared).toLowerCase()==="true",moo]);
+    const key=normalizeHouseNo(house.houseNo);
+    houses.set(key,[String(house.houseNo),Number(house.lat),Number(house.lng),Array.isArray(groups)?groups:[],{elderly:Number(house.elderlyCount)||0,disability:Number(house.disabilityCount)||0,chronic:Number(house.chronicCount)||0,bedridden:Number(house.bedriddenCount)||0},house.groupsCleared===true||String(house.groupsCleared).toLowerCase()==="true"]);
   });
-  const deleted=new Set(state.deletedHouseNos.map(normalizeStoredHouseKey));
-  return [...houses.values()].filter(house=>!deleted.has(houseKey(house[0],house[6])));
+  const deleted=new Set(state.deletedHouseNos.map(normalizeHouseNo));
+  return [...houses.values()].filter(house=>!deleted.has(normalizeHouseNo(house[0])));
 }
 function normalizeHouseNo(value){return String(value??"").replace(/\s+/g,"").toLocaleLowerCase()}
-function normalizeMoo(value){const match=String(value??"2").match(/\d+/);return match?String(Number(match[0])||2):"2"}
-function houseKey(houseNo,moo=2){return JSON.stringify([normalizeHouseNo(houseNo),normalizeMoo(moo)])}
-function decodeHouseKey(value){if(typeof value==="string"){try{const parsed=JSON.parse(value);if(Array.isArray(parsed)&&parsed.length===2)return[String(parsed[0]),normalizeMoo(parsed[1])]}catch(error){}}return[String(value??""),"2"]}
-function normalizeStoredHouseKey(value){const [houseNo,moo]=decodeHouseKey(value);return houseKey(houseNo,moo)}
-function encodeHouseIdentity(houseNo,moo){return encodeURIComponent(JSON.stringify([String(houseNo),normalizeMoo(moo)]))}
-function decodeHouseIdentity(encoded){try{const parsed=JSON.parse(decodeURIComponent(encoded));if(Array.isArray(parsed))return[String(parsed[0]),normalizeMoo(parsed[1])]}catch(error){}return[decodeURIComponent(encoded),"2"]}
-function findHouseLocation(houseNo,moo=2){const key=houseKey(houseNo,moo);return normalizeHouseNo(houseNo)?getHouseLocations().find(house=>houseKey(house[0],house[6])===key):undefined}
+function findHouseLocation(houseNo){const key=normalizeHouseNo(houseNo);return key?getHouseLocations().find(house=>normalizeHouseNo(house[0])===key):undefined}
 function saveHouseLocations(locations){localStorage.setItem(HOUSE_LOCATIONS_KEY,JSON.stringify(locations))}
 function readDeletedHouseLocations(){
   const saved=localStorage.getItem(HOUSE_DELETED_KEY);
   if(!saved)return [];
   const deleted=JSON.parse(saved);
   if(!Array.isArray(deleted)||!deleted.every(houseNo=>typeof houseNo==="string"))throw new Error("ข้อมูลหมุดที่ลบใน localStorage ไม่ถูกต้อง");
-  return [...new Set(deleted.map(normalizeStoredHouseKey))];
+  return [...new Set(deleted.map(normalizeHouseNo))];
 }
 function readClearedHouseGroups(){
   const saved=localStorage.getItem(HOUSE_GROUP_CLEARS_KEY);
   if(!saved)return [];
   const cleared=JSON.parse(saved);
   if(!Array.isArray(cleared)||!cleared.every(houseNo=>typeof houseNo==="string"))throw new Error("ข้อมูลการล้างกลุ่มเปราะบางใน localStorage ไม่ถูกต้อง");
-  return [...new Set(cleared.map(normalizeStoredHouseKey))];
+  return [...new Set(cleared.map(normalizeHouseNo))];
 }
-function areHouseGroupsCleared(houseNo,moo=2){
-  try{return readClearedHouseGroups().includes(houseKey(houseNo,moo))}
+function areHouseGroupsCleared(houseNo){
+  try{return readClearedHouseGroups().includes(normalizeHouseNo(houseNo))}
   catch(error){console.error("ไม่สามารถอ่านสถานะกลุ่มเปราะบางของบ้าน",error);toast(error.message||"ไม่สามารถอ่านสถานะกลุ่มเปราะบางของบ้าน");return false}
 }
-function getHouseholdGroups(houseNo,locationGroups=[],moo=2){const house=findHouseLocation(houseNo,moo);return house?.[5]?[]:[...new Set([...locationGroups,...householdPatientGroups(houseNo,moo)])]}
+function getHouseholdGroups(houseNo,locationGroups=[]){const house=findHouseLocation(houseNo);return house?.[5]?[]:[...new Set([...locationGroups,...householdPatientGroups(houseNo)])]}
 function readSavedHouseLocations(){
   const saved=localStorage.getItem(HOUSE_LOCATIONS_KEY);
   if(!saved)return [];
   const locations=JSON.parse(saved);
   if(!Array.isArray(locations))throw new Error("ข้อมูลตำแหน่งบ้านใน localStorage ไม่ถูกต้อง");
   const isCoordinate=value=>(typeof value==="number"||(typeof value==="string"&&value.trim()!==""))&&Number.isFinite(Number(value));
-  const valid=locations.filter(p=>Array.isArray(p)&&(p.length===3||(p.length>=4&&Array.isArray(p[3])&&p[3].every(group=>HOUSE_GROUPS.some(item=>item.id===group))&&(p.length<5||(p[4]&&typeof p[4]==="object"&&!Array.isArray(p[4])))&&(p.length<7||p[6]!==undefined)))&&(typeof p[0]==="string"||typeof p[0]==="number")&&String(p[0]).trim()!==""&&isCoordinate(p[1])&&isCoordinate(p[2])&&Math.abs(Number(p[1]))<=90&&Math.abs(Number(p[2]))<=180);
+  const valid=locations.filter(p=>Array.isArray(p)&&(p.length===3||(p.length>=4&&Array.isArray(p[3])&&p[3].every(group=>HOUSE_GROUPS.some(item=>item.id===group))&&(p.length<5||(p[4]&&typeof p[4]==="object"&&!Array.isArray(p[4])))))&&(typeof p[0]==="string"||typeof p[0]==="number")&&String(p[0]).trim()!==""&&isCoordinate(p[1])&&isCoordinate(p[2])&&Math.abs(Number(p[1]))<=90&&Math.abs(Number(p[2]))<=180);
   if(valid.length!==locations.length)throw new Error("พบข้อมูลตำแหน่งบ้านใน localStorage ที่ไม่ถูกต้อง");
-  return valid.map(([houseNo,lat,lng,groups=[],counts={},groupsCleared=false,moo="2"])=>[String(houseNo),Number(lat),Number(lng),[...new Set(groups)],counts,groupsCleared,normalizeMoo(moo)]);
+  return valid.map(([houseNo,lat,lng,groups=[],counts={}])=>[String(houseNo),Number(lat),Number(lng),[...new Set(groups)],counts]);
 }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}):"-";
-const typeColor=t=>t==="ผู้ป่วยติดเตียง"?getThemeColor("--map-bedridden"):t==="ผู้พิการ"?getThemeColor("--map-disability"):getThemeColor("--map-elderly");
+const typeColor=t=>t==="ผู้ป่วยติดเตียง"?"#e45b50":t==="ผู้พิการ"?"#f28b28":"#4c82d8";
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
 function api(action,data={}){return new Promise((resolve,reject)=>{if(DEMO_MODE){setTimeout(()=>resolve(demoApi(action,data)),180);return}const cb="vcmcb_"+Date.now()+"_"+Math.floor(Math.random()*9999);const script=document.createElement("script");const timer=setTimeout(()=>{cleanup();reject(new Error("เชื่อมต่อ GAS ไม่สำเร็จ กรุณาตรวจสอบ URL และการ Deploy"))},18000);function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}window[cb]=(res)=>{cleanup();if(res&&res.ok)resolve(res);else reject(new Error(res?.message||"เกิดข้อผิดพลาด"))};const params=new URLSearchParams({action,callback:cb,token:state.token,payload:JSON.stringify(data)});script.src=GAS_URL+"?"+params.toString();script.onerror=()=>{cleanup();reject(new Error("โหลดข้อมูลจาก GAS ไม่สำเร็จ"))};document.body.appendChild(script)})}
 function demoApi(action,d){const p=state.patients;if(action==="login"){if(d.username==="admin"&&d.password==="1234"){state.token="DEMO";state.user="admin";return{ok:true,token:"DEMO",user:"admin"}}throw Error("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง")}if(action==="logout")return{ok:true};if(["dashboard","listPatients","listVisits","listAssessments","listAssistance","reports"].includes(action))return{ok:true,patients:p,visits:state.visits,assessments:state.assessments,assistance:state.assistance};if(action==="savePatient"){let x={...d};if(x.id){let i=p.findIndex(a=>a.id===x.id);if(i>=0)p[i]=x}else{x.id="VCM-DEMO-"+String(Date.now()).slice(-6);x.createdAt=new Date().toISOString();p.unshift(x)}return{ok:true,patient:x}}if(action==="deletePatient"){state.patients=p.filter(x=>x.id!==d.id);return{ok:true}}if(action==="saveVisit"){state.visits.unshift({...d,id:"V"+Date.now()});return{ok:true}}if(action==="saveAssessment"){const i=d.id?state.assessments.findIndex(a=>a.id===d.id):-1;const a={...d,id:d.id||"A"+Date.now()};if(i>=0)state.assessments[i]=a;else state.assessments.unshift(a);return{ok:true,record:a}}if(action==="deleteAssessment"){state.assessments=state.assessments.filter(a=>a.id!==d.id);return{ok:true}}if(action==="saveAssistance"){state.assistance.unshift({...d,id:"S"+Date.now()});return{ok:true}}return{ok:true}}
@@ -364,13 +346,13 @@ function patientGroupsFromType(type){const group=HOUSE_GROUPS.find(item=>item.la
 function patientForm(p={}){const selectedGroups=Array.isArray(p.groups)?p.groups:patientGroupsFromType(p.type);return `<form id="patientForm" onsubmit="event.preventDefault();savePatientForm()"><input type="hidden" id="p_id" value="${esc(p.id||"")}"><div class="form-grid">
 <div class="field"><label>ชื่อ-สกุล *</label><input id="p_name" required value="${esc(p.name||"")}" placeholder="ชื่อ นามสกุล"></div>
 <div class="field"><label>เลขประจำตัวประชาชน / รหัสอ้างอิง</label><input id="p_ref" value="${esc(p.refNo||"")}" placeholder="ควรใช้รหัสอ้างอิงแทนเลขบัตร"></div>
-<div class="field full"><fieldset class="house-groups"><legend>ประเภทกลุ่มเปราะบาง</legend>${HOUSE_GROUPS.map(group=>`<label><input type="checkbox" name="patientGroup" value="${group.id}" ${selectedGroups.includes(group.id)?"checked":""}><span class="group-swatch ${group.id}"></span>${group.label}</label>`).join("")}</fieldset></div>
+<div class="field full"><fieldset class="house-groups"><legend>ประเภทกลุ่มเปราะบาง</legend>${HOUSE_GROUPS.map(group=>`<label><input type="checkbox" name="patientGroup" value="${group.id}" ${selectedGroups.includes(group.id)?"checked":""}><span class="group-swatch" style="background:${group.color}"></span>${group.label}</label>`).join("")}</fieldset></div>
 <div class="field"><label>เพศ</label><select id="p_gender"><option value="">ไม่ระบุ</option><option ${p.gender==="ชาย"?"selected":""}>ชาย</option><option ${p.gender==="หญิง"?"selected":""}>หญิง</option><option ${p.gender==="อื่นๆ"?"selected":""}>อื่นๆ</option></select></div>
 <div class="field"><label>วันเกิด</label><input id="p_birth" type="date" value="${esc(p.birthDate||"")}"></div>
 <div class="field"><label>เบอร์โทรศัพท์</label><input id="p_phone" value="${esc(p.phone||"")}"></div>
 <div class="field"><label>บ้านเลขที่ *</label><input id="p_house" required value="${esc(p.houseNo||"")}" oninput="updatePatientHouseLocation()" placeholder="กรอกเลขที่บ้านจากแผนที่"></div>
 <div class="field full"><small class="muted" id="p_houseLookup">ระบบจะค้นหาพิกัดจากบ้านเลขที่ในแผนที่</small></div>
-<div class="field"><label>หมู่ที่</label><input id="p_village" value="${esc(p.village||"")}" oninput="updatePatientHouseLocation()" placeholder="เช่น 2"></div>
+<div class="field"><label>หมู่ที่</label><input id="p_village" value="${esc(p.village||"")}" placeholder="เช่น 4"></div>
 <div class="field"><label>ตำบล</label><input id="p_subdistrict" value="${esc(p.subdistrict||"")}"></div>
 <div class="field"><label>อำเภอ</label><input id="p_district" value="${esc(p.district||"")}"></div>
 <div class="field"><label>จังหวัด</label><input id="p_province" value="${esc(p.province||"ขอนแก่น")}"></div>
@@ -385,34 +367,34 @@ function patientForm(p={}){const selectedGroups=Array.isArray(p.groups)?p.groups
 </div></form>`}
 function openPatientModal(id){if(!isAdmin()){showLogin();return}const p=id?state.patients.find(x=>x.id===id)||{}:{};openModal(id?"แก้ไขข้อมูลผู้ป่วย":"เพิ่มทะเบียนกลุ่มเปราะบาง",patientForm(p),`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" onclick="savePatientForm()">บันทึกข้อมูล</button>`);updatePatientHouseLocation()}
 function updatePatientHouseLocation(){
-  const houseNo=$("p_house").value.trim(),moo=normalizeMoo($("p_village").value||2),house=findHouseLocation(houseNo,moo);
+  const houseNo=$("p_house").value.trim(),house=findHouseLocation(houseNo);
   $("p_lat").value=house?house[1]:"";
   $("p_lng").value=house?house[2]:"";
-  $("p_houseLookup").textContent=house?`พบพิกัดบ้านเลขที่ ${house[0]} หมู่ ${house[6]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`:"กรอกบ้านเลขที่และหมู่ที่จากแผนที่ หากไม่พบ ให้ปิดฟอร์มแล้วคลิกเลือกตำแหน่งบนแผนที่ก่อน";
+  $("p_houseLookup").textContent=house?`พบพิกัดบ้านเลขที่ ${house[0]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`:"กรอกบ้านเลขที่จากแผนที่ หากไม่พบ ให้ปิดฟอร์มแล้วคลิกเลือกตำแหน่งบนแผนที่ก่อน";
 }
 function useMyLocation(){if(!navigator.geolocation){toast("อุปกรณ์ไม่รองรับ GPS");return}navigator.geolocation.getCurrentPosition(pos=>{$("p_lat").value=pos.coords.latitude.toFixed(7);$("p_lng").value=pos.coords.longitude.toFixed(7);toast("บันทึกพิกัดแล้ว")},()=>toast("ไม่สามารถอ่านตำแหน่งได้ กรุณาอนุญาต GPS"),{enableHighAccuracy:true,timeout:12000})}
-function householdPatientGroups(houseNo,moo=2){
-  return state.patients.filter(patient=>normalizeHouseNo(patient.houseNo)===normalizeHouseNo(houseNo)&&normalizeMoo(patient.village)===normalizeMoo(moo)).flatMap(patient=>Array.isArray(patient.groups)?patient.groups.filter(id=>HOUSE_GROUPS.some(group=>group.id===id)):patientGroupsFromType(patient.type));
+function householdPatientGroups(houseNo){
+  return state.patients.filter(patient=>normalizeHouseNo(patient.houseNo)===normalizeHouseNo(houseNo)).flatMap(patient=>Array.isArray(patient.groups)?patient.groups.filter(id=>HOUSE_GROUPS.some(group=>group.id===id)):patientGroupsFromType(patient.type));
 }
 async function savePatientForm(){
-  const v=id=>$(id).value.trim(),houseNo=v("p_house"),moo=normalizeMoo(v("p_village")||2),house=findHouseLocation(houseNo,moo);
+  const v=id=>$(id).value.trim(),houseNo=v("p_house"),house=findHouseLocation(houseNo);
   if(!house){toast("ไม่พบบ้านเลขที่นี้ในระบบพิกัด กรุณาคลิกเลือกตำแหน่งบนแผนที่โดยตรง");return}
   const groups=[...document.querySelectorAll('input[name="patientGroup"]:checked')].map(input=>input.value);
   const d={id:v("p_id"),name:v("p_name"),refNo:v("p_ref"),type:groups.length?HOUSE_GROUPS.find(group=>group.id===groups[0]).label:(state.patients.find(patient=>patient.id===v("p_id"))?.type||"ทั่วไป"),groups,gender:v("p_gender"),birthDate:v("p_birth"),phone:v("p_phone"),houseNo:house[0],village:v("p_village"),subdistrict:v("p_subdistrict"),district:v("p_district"),province:v("p_province"),risk:v("p_risk"),condition:v("p_condition"),adl:v("p_adl"),caregiver:v("p_caregiver"),caregiverPhone:v("p_caregiverPhone"),lat:String(house[1]),lng:String(house[2]),note:v("p_note")};
   if(!d.name){toast("กรุณากรอกชื่อ-สกุล");return}
-  const allHouseGroups=[...new Set([...getHouseholdGroups(house[0],house[3],house[6]),...groups])];
+  const allHouseGroups=[...new Set([...getHouseholdGroups(house[0],house[3]),...groups])];
   let previousStorage,previousClears,previousDeleted;
   try{
     previousStorage=localStorage.getItem(HOUSE_LOCATIONS_KEY);
     previousClears=localStorage.getItem(HOUSE_GROUP_CLEARS_KEY);
     previousDeleted=localStorage.getItem(HOUSE_DELETED_KEY);
     const saved=readSavedHouseLocations();
-    const savedIndex=saved.findIndex(location=>houseKey(location[0],location[6])===houseKey(house[0],house[6]));
-    if(savedIndex>=0)saved[savedIndex]=[house[0],house[1],house[2],allHouseGroups,house[4],false,house[6]];
-    else saved.push([house[0],house[1],house[2],allHouseGroups,house[4],false,house[6]]);
+    const savedIndex=saved.findIndex(location=>normalizeHouseNo(location[0])===normalizeHouseNo(house[0]));
+    if(savedIndex>=0)saved[savedIndex]=[house[0],house[1],house[2],allHouseGroups];
+    else saved.push([house[0],house[1],house[2],allHouseGroups]);
     saveHouseLocations(saved);
-    if(groups.length)localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify(readClearedHouseGroups().filter(key=>key!==houseKey(house[0],house[6]))));
-    localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(readDeletedHouseLocations().filter(key=>key!==houseKey(house[0],house[6]))));
+    if(groups.length)localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify(readClearedHouseGroups().filter(key=>key!==normalizeHouseNo(house[0]))));
+    localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(readDeletedHouseLocations().filter(key=>key!==normalizeHouseNo(house[0]))));
   }catch(error){
     try{
       if(previousStorage===null)localStorage.removeItem(HOUSE_LOCATIONS_KEY);else if(previousStorage!==undefined)localStorage.setItem(HOUSE_LOCATIONS_KEY,previousStorage);
@@ -453,71 +435,17 @@ function initMap(){
   state.map.on("zoomend",updateHouseLabels);
   state.map.on("click",event=>{
     if(!isAdmin())return;
-    const placingNewHouse=state.isPlacingHouse;
     state.pendingHouseCoordinates=[event.latlng.lat,event.latlng.lng];
-    state.isPlacingHouse=false;
-    state.map.getContainer().style.cursor="";
-    $("houseLocationCoordinates").textContent=`พิกัดที่เลือก: ${event.latlng.lat.toFixed(6)}, ${event.latlng.lng.toFixed(6)}`;
-    if(placingNewHouse){
-      state.editingHouseNo="";
-      state.editingHouseMoo="";
-      $("houseLocationNumber").value="";
-      $("houseLocationMoo").value="2";
-      document.querySelectorAll('input[name="houseGroup"]').forEach(input=>input.checked=false);
-      HOUSE_GROUPS.forEach(group=>$("houseCount_"+group.id).value="0");
-      $("saveHouseLocationBtn").textContent="บันทึกหมุดบ้าน";
-      $("cancelHouseLocationEdit").classList.add("hidden");
-    }
-    $("houseLocationForm").scrollIntoView({behavior:"smooth",block:"nearest"});
     $("houseLocationNumber").focus();
+    $("houseLocationCoordinates").textContent=`พิกัดที่เลือก: ${event.latlng.lat.toFixed(6)}, ${event.latlng.lng.toFixed(6)}`;
   });
   renderMapMarkers();
   refreshMapData();
-}
-function startNewHousePin(){
-  if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อปักหมุด");return}
-  cancelHouseLocationEdit();
-  state.isPlacingHouse=true;
-  if(!state.map){initMap();return}
-  state.map.getContainer().style.cursor="crosshair";
-  toast("คลิกตำแหน่งบ้านใหม่บนแผนที่เพื่อรับพิกัด");
 }
 function updateHouseLabels(){
   if(!state.map)return;
   const show=state.map.getZoom()>=17;
   state.houseMarkers.forEach(marker=>{if(show)marker.openTooltip();else marker.closeTooltip()});
-}
-function mapMooOptions(selected="2"){
-  const moos=[...new Set([...Array.from({length:20},(_,index)=>String(index+1)),...getHouseLocations().map(house=>normalizeMoo(house[6]))])].sort((a,b)=>Number(a)-Number(b));
-  return moos.map(moo=>`<option value="${moo}" ${normalizeMoo(selected)===moo?"selected":""}>หมู่ ${moo}</option>`).join("");
-}
-function refreshMapFilters(){
-  const formMoo=$("houseLocationMoo");
-  if(formMoo){const selected=state.editingHouseNo?state.editingHouseMoo:(formMoo.value||"2");formMoo.innerHTML=mapMooOptions(selected)}
-  const filter=$("mapMooFilter");
-  if(filter){
-    const selected=filter.value||"all",moos=[...new Set(getHouseLocations().map(house=>normalizeMoo(house[6])))].sort((a,b)=>Number(a)-Number(b));
-    filter.innerHTML='<option value="all">ทุกหมู่</option>'+moos.map(moo=>`<option value="${moo}">หมู่ ${moo}</option>`).join("");
-    filter.value=moos.includes(selected)?selected:"all";
-  }
-}
-function selectedMapGroups(){return [...document.querySelectorAll("#mapLegend [data-map-group]:not(.is-off)")].map(button=>button.dataset.mapGroup)}
-function visibleMapHouses(locations=getHouseLocations()){
-  const selectedMoo=$("mapMooFilter")?.value||"all",selectedGroups=selectedMapGroups();
-  return locations.map(house=>{
-    const [houseNo,,,groups=[],counts={},,moo="2"]=house;
-    const houseGroups=[...new Set([...getHouseholdGroups(houseNo,groups,moo),...HOUSE_GROUPS.filter(group=>(Number(counts[group.id])||0)>0).map(group=>group.id)])],categories=houseGroups.length?houseGroups:["general"];
-    return{house,moo:normalizeMoo(moo),categories,shownCategories:categories.filter(group=>selectedGroups.includes(group))};
-  }).filter(item=>(selectedMoo==="all"||item.moo===selectedMoo)&&item.shownCategories.length>0);
-}
-function mapHousePopup(house){
-  const [houseNo,lat,lng,groups=[],counts={},,moo="2"]=house;
-  const identity=encodeHouseIdentity(houseNo,moo),categories=[...new Set([...getHouseholdGroups(houseNo,groups,moo),...HOUSE_GROUPS.filter(group=>(Number(counts[group.id])||0)>0).map(group=>group.id)])],totalPeople=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(counts[group.id])||0),0);
-  const countDetails=HOUSE_GROUPS.map(group=>`<div>${esc(group.label)}: ${Number(counts[group.id])||0} คน</div>`).join("");
-  const mooControl=isAdmin()?`<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px">เปลี่ยนหมู่ที่ <select aria-label="เปลี่ยนหมู่ที่ของบ้านเลขที่ ${esc(houseNo)}" style="border:1px solid var(--pink-line);border-radius:7px;padding:4px 6px;background:var(--surface-solid);color:var(--ink);font:inherit" onchange="updateHouseMoo('${identity}',this.value)">${mapMooOptions(moo)}</select></label>`:"";
-  const popupActions=isAdmin()?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="btn btn-light" style="padding:6px 8px;font-size:10px" onclick="editHouseLocation('${identity}')">แก้ไขข้อมูลหมุด</button><button type="button" class="btn btn-primary popup-action-clear" style="padding:6px 8px;font-size:10px" onclick="clearHouseholdGroupsFromPopup('${identity}')">ล้างกลุ่มผู้ป่วย</button><button type="button" class="btn btn-danger" style="padding:6px 8px;font-size:10px" onclick="deleteHouseLocationFromPopup('${identity}')">ลบหมุดนี้ทิ้ง</button></div>`:"";
-  const directions=`https://www.google.com/maps?q=${encodeURIComponent(`${Number(lat)},${Number(lng)}`)}`;
-  return `<div class="map-popup"><b>บ้านเลขที่ ${esc(houseNo)} หมู่ที่ ${esc(moo)}</b><div style="margin-top:6px"><b>จำนวนกลุ่มเปราะบางรวม: ${totalPeople} คน</b></div>${countDetails}<div style="margin-top:6px"><b>กลุ่มที่ระบุบนหมุด</b></div>${(categories.length?categories:["general"]).map(id=>`<div>${esc(id==="general"?"บ้านทั่วไป":HOUSE_GROUPS.find(group=>group.id===id)?.label||id)}</div>`).join("")}${mooControl}${popupActions}<div style="margin-top:10px"><a class="btn btn-light" href="${directions}" target="_blank" rel="noopener noreferrer" style="padding:6px 8px;font-size:10px;text-decoration:none">นำทางด้วย Google Maps</a></div></div>`;
 }
 function renderMapMarkers(){
   if(!state.map)return;
@@ -526,196 +454,101 @@ function renderMapMarkers(){
   state.markers=[];
   state.houseMarkers.forEach(marker=>{marker.closePopup();state.map.removeLayer(marker)});
   state.houseMarkers=[];
-  refreshMapFilters();
-  const locations=getHouseLocations(),visible=visibleMapHouses(locations),selectedGroups=selectedMapGroups();
-  visible.forEach(({house,shownCategories})=>{
-    const [houseNo,latitude,longitude,,, ,moo]=house,lat=Number(latitude),lng=Number(longitude),number=String(houseNo),totalPeople=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(house[4]?.[group.id])||0),0),popup=mapHousePopup(house),identity=houseKey(number,moo);
-    shownCategories.forEach((category,index)=>{
-      const group=category==="general"?{id:"general",label:"บ้านทั่วไป",color:"--map-general"}:HOUSE_GROUPS.find(item=>item.id===category);
-      if(!group)return;
-      const offset=(index-(shownCategories.length-1)/2)*0.00004;
-      const marker=L.circleMarker([lat,lng+offset],{radius:8,color:getThemeColor("--map-marker-outline"),weight:2.5,fillColor:getThemeColor(group.color),fillOpacity:1,bubblingMouseEvents:false}).addTo(state.map);
-      marker.houseIdentity=identity;
-      marker.bindTooltip(`${esc(number)} หมู่ ${esc(moo)} · ${totalPeople} คน`,{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
+  const locations=getHouseLocations();
+  locations.forEach(([houseNo,latitude,longitude,groups=[],counts={}])=>{
+    const lat=Number(latitude),lng=Number(longitude),number=String(houseNo);
+    const householdPatients=state.patients.filter(patient=>normalizeHouseNo(patient.houseNo)===normalizeHouseNo(number));
+    const groupsForHouse=getHouseholdGroups(number,groups);
+    const displayedGroups=groupsForHouse.length?groupsForHouse.map(id=>HOUSE_GROUPS.find(group=>group.id===id)).filter(Boolean):[{id:"general",label:"บ้านทั่วไป",color:"#f97316"}];
+    const groupsCleared=areHouseGroupsCleared(number);
+    const totalPeople=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(counts[group.id])||0),0);
+    const countDetails=HOUSE_GROUPS.map(group=>`<div>${esc(group.label)}: ${Number(counts[group.id])||0} คน</div>`).join("");
+    const patientDetails=householdPatients.length?householdPatients.map(patient=>`<div>${esc(patient.name||"ไม่ระบุชื่อ")}${!groupsCleared&&patient.type?` · ${esc(patient.type)}`:""}${patient.condition?` · ${esc(patient.condition)}`:""}${patient.phone?` · โทร. ${esc(patient.phone)}`:""}</div>`).join(""):"<div>ยังไม่มีรายละเอียดผู้ป่วยในทะเบียน</div>";
+    const popupActions=isAdmin()?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="btn btn-light" style="padding:6px 8px;font-size:10px" onclick="editHouseLocation('${encodeURIComponent(number)}')">แก้ไขข้อมูลหมุด</button><button type="button" class="btn btn-primary popup-action-clear" style="padding:6px 8px;font-size:10px" onclick="clearHouseholdGroupsFromPopup('${encodeURIComponent(number)}')">ล้างกลุ่มผู้ป่วย</button><button type="button" class="btn btn-danger" style="padding:6px 8px;font-size:10px" onclick="deleteHouseLocationFromPopup('${encodeURIComponent(number)}')">ลบหมุดนี้ทิ้ง</button></div>`:"";
+    const privateDetails=isAdmin()?`<div style="margin-top:6px"><b>รายละเอียดผู้ป่วย</b></div>${patientDetails}`:"";
+    const popup=`<div class="map-popup"><b>บ้านเลขที่ ${esc(number)}</b><div style="margin-top:6px"><b>จำนวนกลุ่มเปราะบางรวม: ${totalPeople} คน</b></div>${countDetails}<div style="margin-top:6px"><b>กลุ่มที่ระบุบนหมุด</b></div>${displayedGroups.map(group=>`<div>${esc(group.label)}</div>`).join("")}${privateDetails}${popupActions}</div>`;
+    displayedGroups.forEach((group,index)=>{
+      const offset=(index-(displayedGroups.length-1)/2)*0.00004;
+      const marker=L.circleMarker([lat,lng+offset],{radius:7,color:"#fff",weight:2,fillColor:group.color,fillOpacity:1,bubblingMouseEvents:false}).addTo(state.map);
+      marker.bindTooltip(`${esc(number)} · ${totalPeople} คน`,{permanent:false,direction:"top",offset:[0,-5],className:"house-number-tooltip"});
       marker.bindPopup(popup);
       state.houseMarkers.push(marker);
     });
   });
   updateHouseLabels();
-  if(!state.houseLocationsFitted&&visible.length){
+  if(!state.houseLocationsFitted&&locations.length){
     state.map.fitBounds(L.latLngBounds(locations.map(([,lat,lng])=>[Number(lat),Number(lng)])),{padding:[24,24],maxZoom:17});
     state.houseLocationsFitted=true;
   }
-  const totalPeople=visible.reduce((sum,item)=>sum+HOUSE_GROUPS.filter(group=>selectedGroups.includes(group.id)).reduce((houseTotal,group)=>houseTotal+(Number(item.house[4]?.[group.id])||0),0),0);
-  $("mapSummary").innerHTML=`<div>จำนวนหลังคาเรือนที่แสดง: <b>${visible.length}</b> หลัง</div><div>จำนวนกลุ่มเปราะบางตามประเภทที่เลือก: <b>${totalPeople}</b> คน</div>`+(visible.length?"":"<div class=\"map-filter-empty\">ไม่พบบ้านที่ตรงกับตัวกรอง</div>");
-}
-function mapSearchQuery(value){
-  const text=String(value||"").trim(),mooMatch=text.match(/(?:หมู่(?:ที่)?|ม\.?|moo)\s*(\d+)/i),moo=mooMatch?normalizeMoo(mooMatch[1]):"";
-  const houseText=mooMatch?text.replace(mooMatch[0],"").replace(/บ้านเลขที่/gi,"").trim():text.replace(/บ้านเลขที่/gi,"").trim();
-  return{house:normalizeHouseNo(houseText),moo};
-}
-function renderMapSearchSuggestions(){
-  const input=$("mapSearchInput"),box=$("mapSearchSuggestions");if(!input||!box)return;
-  const query=mapSearchQuery(input.value);
-  if(!input.value.trim()){box.classList.add("hidden");box.innerHTML="";return}
-  const matches=getHouseLocations().filter(house=>(!query.house||normalizeHouseNo(house[0]).includes(query.house))&&(!query.moo||normalizeMoo(house[6])===query.moo)).slice(0,10);
-  box.innerHTML=matches.length?matches.map(house=>{
-    const [houseNo,,,,counts,,moo="2"]=house,total=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(counts?.[group.id])||0),0),identity=encodeHouseIdentity(houseNo,moo);
-    return `<button type="button" role="option" data-house-identity="${identity}">บ้านเลขที่ ${esc(houseNo)} · หมู่ ${esc(moo)}<small>กลุ่มเปราะบาง ${total} คน</small></button>`;
-  }).join(""):'<div class="map-filter-empty">ไม่พบบ้านที่ตรงกับคำค้นหา</div>';
-  box.classList.remove("hidden");
-}
-function selectMapSearchResult(encodedIdentity){
-  const [houseNo,moo]=decodeHouseIdentity(encodedIdentity),house=findHouseLocation(houseNo,moo);
-  $("mapSearchSuggestions").classList.add("hidden");
-  if(!house||!state.map)return;
-  $("mapSearchInput").value=`${house[0]} หมู่ ${house[6]}`;
-  const point=[Number(house[1]),Number(house[2])],zoom=Math.max(state.map.getZoom(),17);
-  state.map.flyTo(point,zoom,{duration:.7});
-  const key=houseKey(house[0],house[6]),marker=state.houseMarkers.find(item=>item.houseIdentity===key);
-  if(marker)marker.openPopup();
-  else setTimeout(()=>{if(state.map)state.map.openPopup(mapHousePopup(house),point)},750);
-}
-function initializeMapControls(){
-  refreshMapFilters();
-  $("mapSearchInput").addEventListener("input",renderMapSearchSuggestions);
-  $("mapSearchInput").addEventListener("keydown",event=>{if(event.key==="Escape")$("mapSearchSuggestions").classList.add("hidden");if(event.key==="Enter"){const option=$("mapSearchSuggestions").querySelector("[data-house-identity]");if(option){event.preventDefault();selectMapSearchResult(option.dataset.houseIdentity)}}});
-  $("mapSearchSuggestions").addEventListener("click",event=>{const option=event.target.closest("[data-house-identity]");if(option)selectMapSearchResult(option.dataset.houseIdentity)});
-  $("mapMooFilter").addEventListener("change",renderMapMarkers);
-  $("mapLegend").addEventListener("click",event=>{const button=event.target.closest("[data-map-group]");if(!button)return;button.classList.toggle("is-off");button.setAttribute("aria-pressed",String(!button.classList.contains("is-off")));renderMapMarkers()});
-  $("mapShowAll").addEventListener("click",()=>{$("mapMooFilter").value="all";$("mapLegend").querySelectorAll("[data-map-group]").forEach(button=>{button.classList.remove("is-off");button.setAttribute("aria-pressed","true")});$("mapSearchInput").value="";$("mapSearchSuggestions").classList.add("hidden");renderMapMarkers()});
-  document.addEventListener("click",event=>{if(!event.target.closest(".map-search"))$("mapSearchSuggestions").classList.add("hidden")});
+  const totalPeople=locations.reduce((sum,house)=>sum+HOUSE_GROUPS.reduce((houseTotal,group)=>houseTotal+(Number(house[4]?.[group.id])||0),0),0);
+  $("mapSummary").innerHTML=`<div>จำนวนหลังคาเรือนทั้งหมด: <b>${locations.length}</b> หลัง</div><div>จำนวนกลุ่มเปราะบางรวมทั้งหมด: <b>${totalPeople}</b> คน</div>`;
 }
 function editHouseLocation(encodedHouseNo){
   if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อแก้ไขข้อมูล");return}
-  const [houseNo,moo]=decodeHouseIdentity(encodedHouseNo),house=findHouseLocation(houseNo,moo);
+  const house=findHouseLocation(decodeURIComponent(encodedHouseNo));
   if(!house){toast("ไม่พบบ้านที่ต้องการแก้ไข");return}
   state.editingHouseNo=house[0];
-  state.editingHouseMoo=house[6];
   state.pendingHouseCoordinates=[Number(house[1]),Number(house[2])];
   $("houseLocationNumber").value=house[0];
-  refreshMapFilters();
-  $("houseLocationMoo").value=house[6];
   document.querySelectorAll('input[name="houseGroup"]').forEach(input=>input.checked=house[3].includes(input.value));
   HOUSE_GROUPS.forEach(group=>$("houseCount_"+group.id).value=Number(house[4]?.[group.id])||0);
-  $("houseLocationCoordinates").textContent=`กำลังแก้ไขพิกัดบ้านเลขที่ ${house[0]} หมู่ ${house[6]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`;
+  $("houseLocationCoordinates").textContent=`กำลังแก้ไขพิกัดบ้านเลขที่ ${house[0]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`;
   $("saveHouseLocationBtn").textContent="บันทึกการแก้ไข";
   $("cancelHouseLocationEdit").classList.remove("hidden");
   $("houseLocationForm").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function cancelHouseLocationEdit(){
   state.editingHouseNo="";
-  state.editingHouseMoo="";
   state.pendingHouseCoordinates=null;
-  state.isPlacingHouse=false;
-  if(state.map)state.map.getContainer().style.cursor="";
   $("houseLocationForm").reset();
-  $("houseLocationMoo").value="2";
   $("houseLocationCoordinates").textContent="คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด";
   $("saveHouseLocationBtn").textContent="บันทึกหมุดบ้าน";
   $("cancelHouseLocationEdit").classList.add("hidden");
 }
-async function clearHouseholdGroupsFromPopup(encodedHouseNo){
+function clearHouseholdGroupsFromPopup(encodedHouseNo){
   if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อแก้ไขข้อมูล");return}
-  const [houseNo,moo]=decodeHouseIdentity(encodedHouseNo),house=findHouseLocation(houseNo,moo);
+  const houseNo=decodeURIComponent(encodedHouseNo),house=findHouseLocation(houseNo);
   if(!house)return;
   try{
-    const result=await api("clearHouseLocationGroups",{houseNo:house[0],moo:house[6],lat:house[1],lng:house[2]});
-    state.houses=state.houses.filter(item=>houseKey(item.houseNo,item.moo)!==houseKey(houseNo,moo));
+    const result=await api("clearHouseLocationGroups",{houseNo:house[0],lat:house[1],lng:house[2]});
+    state.houses=state.houses.filter(item=>normalizeHouseNo(item.houseNo)!==normalizeHouseNo(houseNo));
     state.houses.push(result.house);
-    localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify([...new Set([...readClearedHouseGroups(),houseKey(houseNo,moo)])]));
     state.map.closePopup();renderMapMarkers();updateHouseSummaryCards();
-    toast(`ล้างข้อมูลกลุ่มเปราะบางของบ้านเลขที่ ${houseNo} หมู่ ${moo} แล้ว`);
+    toast(`ล้างข้อมูลกลุ่มเปราะบางของบ้านเลขที่ ${houseNo} แล้ว`);
   }catch(error){toast(error.message||"ไม่สามารถล้างข้อมูลกลุ่มเปราะบางได้")}
 }
 async function deleteHouseLocationFromPopup(encodedHouseNo){
   if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อลบข้อมูล");return}
-  const [houseNo,moo]=decodeHouseIdentity(encodedHouseNo),key=houseKey(houseNo,moo);
-  if(!confirm(`ยืนยันลบหมุดบ้านเลขที่ ${houseNo} หมู่ ${moo}?`))return;
+  const houseNo=decodeURIComponent(encodedHouseNo),key=normalizeHouseNo(houseNo);
+  if(!confirm(`ยืนยันลบหมุดบ้านเลขที่ ${houseNo}?`))return;
   try{
-    await api("deleteHouseLocation",{houseNo,moo});
+    await api("deleteHouseLocation",{houseNo});
     state.deletedHouseNos=[...new Set([...state.deletedHouseNos,key])];
-    localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify([...new Set([...readDeletedHouseLocations(),key])]));
     state.map.closePopup();renderMapMarkers();updateHouseSummaryCards();
-    toast(`ลบหมุดบ้านเลขที่ ${houseNo} หมู่ ${moo} แล้ว`);
+    toast(`ลบหมุดบ้านเลขที่ ${houseNo} แล้ว`);
   }catch(error){toast(error.message||"ไม่สามารถลบหมุดบ้านได้")}
-}
-async function updateHouseMoo(encodedHouseNo,newMoo){
-  if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อแก้ไขข้อมูล");return}
-  const [houseNo,currentMoo]=decodeHouseIdentity(encodedHouseNo),moo=normalizeMoo(newMoo),house=findHouseLocation(houseNo,currentMoo);
-  if(!house||moo===currentMoo)return;
-  if(getHouseLocations().some(item=>houseKey(item[0],item[6])===houseKey(houseNo,moo))){renderMapMarkers();toast("มีบ้านเลขที่นี้อยู่ในหมู่ที่ที่เลือกแล้ว");return}
-  try{
-    const data={houseNo,currentMoo,moo,lat:house[1],lng:house[2],groups:house[3],elderlyCount:house[4].elderly,disabilityCount:house[4].disability,chronicCount:house[4].chronic,bedriddenCount:house[4].bedridden,groupsCleared:house[5]};
-    const result=await api("updateHouseMoo",data),updated=result.house||{...data,groups:JSON.stringify(data.groups)};
-    state.houses=state.houses.filter(item=>houseKey(item.houseNo,item.moo)!==houseKey(houseNo,currentMoo));
-    state.houses.push(updated);
-    const oldKey=houseKey(houseNo,currentMoo),newKey=houseKey(houseNo,moo);
-    state.deletedHouseNos=state.deletedHouseNos.filter(key=>normalizeStoredHouseKey(key)!==newKey);
-    if(!state.deletedHouseNos.some(key=>normalizeStoredHouseKey(key)===oldKey))state.deletedHouseNos.push(oldKey);
-    const saved=readSavedHouseLocations(),index=saved.findIndex(item=>houseKey(item[0],item[6])===houseKey(houseNo,currentMoo)),record=[house[0],house[1],house[2],house[3],house[4],house[5],moo];
-    if(index>=0)saved[index]=record;else saved.push(record);
-    saveHouseLocations(saved);
-    const deleted=readDeletedHouseLocations().filter(key=>key!==newKey);
-    if(!deleted.includes(oldKey))deleted.push(oldKey);
-    localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(deleted));
-    localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify(readClearedHouseGroups().filter(key=>key!==houseKey(houseNo,currentMoo))));
-    if($("mapMooFilter").value===currentMoo)$("mapMooFilter").value=moo;
-    state.map.closePopup();renderMapMarkers();updateHouseSummaryCards();
-    const updatedMarker=state.houseMarkers.find(marker=>marker.houseIdentity===newKey);if(updatedMarker)updatedMarker.openPopup();
-    toast(`เปลี่ยนบ้านเลขที่ ${houseNo} เป็นหมู่ ${moo} แล้ว`);
-  }catch(error){renderMapMarkers();toast(error.message||"ไม่สามารถเปลี่ยนหมู่ที่ได้")}
-}
-async function clearAllHouseLocations(){
-  if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อล้างหมุด");return}
-  if(!confirm("ยืนยันลบหมุดและข้อมูลบ้านทั้งหมดจาก HouseLocations? การดำเนินการนี้ไม่สามารถย้อนกลับได้"))return;
-  try{
-    const result=await api("clearAllHouseLocations",{});
-    state.houses=result.houses||[];
-    state.deletedHouseNos=result.deletedHouseNos||[];
-    state.seedHouseLocationsEnabled=result.seedHouseLocationsEnabled===true;
-    state.legacyPinsSynced=true;
-    state.houseLocationsFitted=false;
-    localStorage.removeItem(HOUSE_LOCATIONS_KEY);
-    localStorage.removeItem(HOUSE_DELETED_KEY);
-    localStorage.removeItem(HOUSE_GROUP_CLEARS_KEY);
-    cancelHouseLocationEdit();
-    if(state.map)renderMapMarkers();
-    updateHouseSummaryCards();
-    renderDashboard();
-    toast("ล้างหมุดและข้อมูลบ้านทั้งหมดแล้ว เริ่มปักหมุดใหม่ได้ทันที");
-  }catch(error){toast(error.message||"ไม่สามารถล้างหมุดทั้งหมดได้")}
 }
 async function saveHouseLocation(){
   if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อเพิ่มหรือแก้ไขหมุด");return}
-  const houseNo=$("houseLocationNumber").value.trim(),moo=normalizeMoo($("houseLocationMoo").value),coordinates=state.pendingHouseCoordinates;
+  const houseNo=$("houseLocationNumber").value.trim(),coordinates=state.pendingHouseCoordinates;
   if(!houseNo){toast("กรุณากรอกบ้านเลขที่");return}
   if(!coordinates||!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1])){toast("ไม่พบพิกัดตำแหน่งที่เลือก");return}
   const counts=Object.fromEntries(HOUSE_GROUPS.map(group=>[group.id,Number($("houseCount_"+group.id).value)]));
   if(Object.values(counts).some(count=>!Number.isInteger(count)||count<0)){toast("จำนวนคนต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป");return}
   const groups=[...new Set([...document.querySelectorAll('input[name="houseGroup"]:checked')].map(input=>input.value).concat(HOUSE_GROUPS.filter(group=>counts[group.id]>0).map(group=>group.id)))];
-  const previousHouseNo=state.editingHouseNo,previousMoo=state.editingHouseMoo;
-  const sourceKey=previousHouseNo?houseKey(previousHouseNo,previousMoo):"",targetKey=houseKey(houseNo,moo),previousKey=sourceKey||targetKey;
-  if(getHouseLocations().some(house=>houseKey(house[0],house[6])===targetKey&&houseKey(house[0],house[6])!==sourceKey)){toast("บ้านเลขที่นี้มีอยู่ในหมู่ที่ที่เลือกแล้ว");return}
-  const data={houseNo,moo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden,previousHouseNo,previousMoo};
+  const data={houseNo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden};
   try{
     const result=await api("saveHouseLocation",data),savedHouse=result.house||{...data,groups:JSON.stringify(groups)};
-    const newKey=targetKey,recordKey=sourceKey||targetKey;
-    state.houses=state.houses.filter(house=>houseKey(house.houseNo,house.moo)!==recordKey);
+    state.houses=state.houses.filter(house=>normalizeHouseNo(house.houseNo)!==normalizeHouseNo(houseNo));
     state.houses.push(savedHouse);
-    state.deletedHouseNos=state.deletedHouseNos.filter(key=>normalizeStoredHouseKey(key)!==newKey);
-    if(sourceKey&&sourceKey!==newKey&&!state.deletedHouseNos.some(key=>normalizeStoredHouseKey(key)===sourceKey))state.deletedHouseNos.push(sourceKey);
+    state.deletedHouseNos=state.deletedHouseNos.filter(key=>normalizeHouseNo(key)!==normalizeHouseNo(houseNo));
     try{
-      const saved=readSavedHouseLocations(),index=saved.findIndex(house=>houseKey(house[0],house[6])===previousKey),record=[houseNo,coordinates[0],coordinates[1],groups,counts,false,moo];
+      const saved=readSavedHouseLocations(),index=saved.findIndex(house=>normalizeHouseNo(house[0])===normalizeHouseNo(houseNo)),record=[houseNo,coordinates[0],coordinates[1],groups,counts];
       if(index>=0)saved[index]=record;else saved.push(record);
       localStorage.setItem(HOUSE_LOCATIONS_KEY,JSON.stringify(saved));
-      const deleted=readDeletedHouseLocations().filter(key=>key!==newKey);
-      if(sourceKey&&sourceKey!==newKey&&!deleted.includes(sourceKey))deleted.push(sourceKey);
-      localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(deleted));
-      if(sourceKey&&sourceKey!==newKey)localStorage.setItem(HOUSE_GROUP_CLEARS_KEY,JSON.stringify(readClearedHouseGroups().filter(key=>key!==sourceKey)));
+      localStorage.setItem(HOUSE_DELETED_KEY,JSON.stringify(readDeletedHouseLocations().filter(key=>key!==normalizeHouseNo(houseNo))));
     }catch(error){console.warn("บันทึกสำเนาหมุดในเบราว์เซอร์ไม่สำเร็จ",error)}
     cancelHouseLocationEdit();
-    if(previousHouseNo&&$("mapMooFilter").value===normalizeMoo(previousMoo))$("mapMooFilter").value=moo;
     renderMapMarkers();
     updateHouseSummaryCards();
     toast("บันทึกข้อมูลหมุดออนไลน์แล้ว");
@@ -737,16 +570,11 @@ function renderReports(){$("rTotal").textContent=state.patients.length;$("rMappe
 function exportCSV(){const rows=[["รหัส","ชื่อ","ประเภท","เพศ","วันเกิด","บ้านเลขที่","หมู่","ตำบล","อำเภอ","จังหวัด","ระดับติดตาม","โรค/ความพิการ","Latitude","Longitude"],...state.patients.map(p=>[p.id,p.name,p.type,p.gender,p.birthDate,p.houseNo,p.village,p.subdistrict,p.district,p.province,p.risk,p.condition,p.lat,p.lng])];const csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="Vulnerable_Care_Map.csv";a.click();URL.revokeObjectURL(a.href)}
 function getHouseGroupCounts(locations=getHouseLocations()){
   const counts=Object.fromEntries(HOUSE_GROUPS.map(group=>[group.id,0]));
-  locations.forEach(house=>getHouseholdGroups(house[0],house[3],house[6]).forEach(id=>{if(Object.prototype.hasOwnProperty.call(counts,id))counts[id]++}));
-  return counts;
-}
-function getHouseGroupPeopleCounts(locations=getHouseLocations()){
-  const counts=Object.fromEntries(HOUSE_GROUPS.map(group=>[group.id,0]));
-  locations.forEach(house=>HOUSE_GROUPS.forEach(group=>{counts[group.id]+=Number(house[4]?.[group.id])||0}));
+  locations.forEach(([houseNo,,,storedGroups=[]])=>getHouseholdGroups(houseNo,storedGroups).forEach(id=>{if(Object.prototype.hasOwnProperty.call(counts,id))counts[id]++}));
   return counts;
 }
 function updateHouseSummaryCards(){
-  const locations=getHouseLocations(),counts=getHouseGroupPeopleCounts(locations);
+  const locations=getHouseLocations(),counts=getHouseGroupCounts(locations);
   $("statTotal").textContent=locations.length;
   $("statElderly").textContent=counts.elderly;
   $("statDisabled").textContent=counts.disability;
@@ -757,54 +585,45 @@ function renderDashboard(){
   const p=state.patients;
   updateHouseSummaryCards();
   $("recentRows").innerHTML=isLogged()?(p.slice(0,5).map(x=>`<tr><td class="patient-name">${esc(x.name)}</td><td>${esc(x.type)}</td><td>${esc(x.village||"-")}</td><td>${riskPill(x.risk)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล</td></tr>'):'<tr><td colspan="4" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</td></tr>';
-  $("priorityList").innerHTML=isLogged()?(p.filter(x=>["เร่งด่วน","สูง"].includes(x.risk)).slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:11px">${esc(x.name)}</b><div class="muted" style="font-size:10px">${esc(x.type)} · หมู่ ${esc(x.village||"-")}</div></div>${riskPill(x.risk)}</div>`).join("")||'<div class="empty">ไม่มีรายการเร่งด่วน</div>'):'เข้าสู่ระบบเพื่อดูข้อมูล';
+  $("priorityList").innerHTML=isLogged()?(p.filter(x=>["เร่งด่วน","สูง"].includes(x.risk)).slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f1f3"><div><b style="font-size:11px">${esc(x.name)}</b><div class="muted" style="font-size:10px">${esc(x.type)} · หมู่ ${esc(x.village||"-")}</div></div>${riskPill(x.risk)}</div>`).join("")||'<div class="empty">ไม่มีรายการเร่งด่วน</div>'):'เข้าสู่ระบบเพื่อดูข้อมูล';
   drawCharts();
 }
-function getThemeColor(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
 function drawCharts(){
   if(typeof Chart==="undefined")return;
-  const counts=getHouseGroupPeopleCounts();
-  const sortedGroups=HOUSE_GROUPS.map(group=>({id:group.id,label:group.label,value:counts[group.id]})).sort((first,second)=>second.value-first.value);
-  const totalPeople=sortedGroups.reduce((total,group)=>total+group.value,0);
-  const maximum=Math.max(0,...sortedGroups.map(group=>group.value));
-  const chartColors={elderly:[getThemeColor("--group-elderly"),getThemeColor("--primary")],disability:[getThemeColor("--group-disability"),getThemeColor("--mint")],chronic:[getThemeColor("--group-chronic"),getThemeColor("--secondary")],bedridden:[getThemeColor("--group-bedridden"),getThemeColor("--lavender")]};
-  const chartTrack=getThemeColor("--chart-track"),chartText=getThemeColor("--ink");
-  const chartDecor={id:"pastelTracksAndLabels",beforeDatasetsDraw(chart){
-    const context=chart.ctx,area=chart.chartArea,meta=chart.getDatasetMeta(0);if(!area||!meta?.data)return;
-    context.save();context.fillStyle=chartTrack;
-    meta.data.forEach(bar=>{const height=Math.max(12,bar.height*.72),radius=height/2,left=area.left,width=area.right-area.left,y=bar.y-height/2;context.beginPath();context.moveTo(left+radius,y);context.lineTo(left+width-radius,y);context.quadraticCurveTo(left+width,y,left+width,y+radius);context.lineTo(left+width,y+height-radius);context.quadraticCurveTo(left+width,y+height,left+width-radius,y+height);context.lineTo(left+radius,y+height);context.quadraticCurveTo(left,y+height,left,y+height-radius);context.lineTo(left,y+radius);context.quadraticCurveTo(left,y,left+radius,y);context.closePath();context.fill()});context.restore();
-  },afterDatasetsDraw(chart){
-    const context=chart.ctx,area=chart.chartArea,meta=chart.getDatasetMeta(0);context.save();context.font='600 12px "IBM Plex Sans Thai"';context.textBaseline="middle";context.textAlign="right";context.fillStyle=chartText;
-    meta.data.forEach((bar,index)=>{const value=sortedGroups[index].value,percentage=totalPeople?value/totalPeople*100:0,label=`${value} คน (${percentage.toFixed(1)}%)`;context.fillText(label,area.right-4,bar.y)});context.restore();
-  }};
+  const counts=getHouseGroupCounts();
   if(state.charts.type)state.charts.type.destroy();
-  state.charts.type=new Chart($("typeChart"),{type:"bar",data:{labels:sortedGroups.map(group=>group.label),datasets:[{data:sortedGroups.map(group=>group.value),backgroundColor:context=>{const area=context.chart.chartArea,palette=chartColors[sortedGroups[context.dataIndex].id];if(!area)return palette[1];const gradient=context.chart.ctx.createLinearGradient(area.left,0,area.right,0);gradient.addColorStop(0,palette[0]);gradient.addColorStop(1,palette[1]);return gradient},borderRadius:999,barPercentage:.58,categoryPercentage:.78}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",animation:{duration:900,easing:"easeOutQuart"},layout:{padding:{left:2,right:4,top:5,bottom:5}},plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>{const value=Number(context.raw)||0,percentage=totalPeople?value/totalPeople*100:0;return `${value} คน (${percentage.toFixed(1)}%)`}}}},scales:{x:{beginAtZero:true,max:maximum?maximum*1.3:1,grid:{display:false},ticks:{display:false},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{color:chartText,padding:9,font:{family:"IBM Plex Sans Thai",size:14,weight:"600"}}}}},plugins:[chartDecor]});
+  state.charts.type=new Chart($("typeChart"),{type:"doughnut",data:{labels:HOUSE_GROUPS.map(group=>group.label),datasets:[{data:HOUSE_GROUPS.map(group=>counts[group.id]),backgroundColor:HOUSE_GROUPS.map(group=>group.color),borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:"72%",plugins:{legend:{display:false}}}});
+  $("typeLegend").innerHTML=HOUSE_GROUPS.map(group=>`<div class="legend-item"><i class="dot" style="background:${group.color}"></i>${group.label} <b style="margin-left:auto;color:#333">${counts[group.id]}</b></div>`).join("");
+  if(state.charts.trend)state.charts.trend.destroy();
+  const months=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  const vals=months.map((_,i)=>state.patients.filter(p=>{const d=new Date(p.createdAt||p.birthDate||0);return d.getMonth()===i&&d.getFullYear()===new Date().getFullYear()}).length);
+  state.charts.trend=new Chart($("trendChart"),{type:"bar",data:{labels:months,datasets:[{data:vals,backgroundColor:"#f8a15c",borderRadius:6,maxBarThickness:25}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:"IBM Plex Sans Thai",size:10}}},y:{beginAtZero:true,ticks:{precision:0,font:{size:10}},grid:{color:"#f1f1f3"}}}}});
 }
 async function syncLegacyHouseLocations(){
-  if(!isAdmin()||state.legacyPinsSynced||!state.seedHouseLocationsEnabled)return;
+  if(!isAdmin()||state.legacyPinsSynced)return;
   state.legacyPinsSynced=true;
-  const remote=new Set(state.houses.map(house=>houseKey(house.houseNo,house.moo)));
+  const remote=new Set(state.houses.map(house=>normalizeHouseNo(house.houseNo)));
   try{
     const savedLocations=readSavedHouseLocations();
-    for(const deletedKey of readDeletedHouseLocations()){
-      const [houseNo,moo]=decodeHouseKey(deletedKey),key=houseKey(houseNo,moo);
+    for(const houseNo of readDeletedHouseLocations()){
+      const key=normalizeHouseNo(houseNo);
       if(remote.has(key))continue;
-      if(!HOUSE_LOCATIONS.some(house=>houseKey(house[0],2)===key)&&!savedLocations.some(house=>houseKey(house[0],house[6])===key))continue;
-      await api("deleteHouseLocation",{houseNo,moo});
-      state.deletedHouseNos.push(key);remote.add(key);
+      if(!HOUSE_LOCATIONS.some(house=>normalizeHouseNo(house[0])===key)&&!savedLocations.some(house=>normalizeHouseNo(house[0])===key))continue;
+      await api("deleteHouseLocation",{houseNo});
+      state.deletedHouseNos.push(houseNo);remote.add(key);
     }
-    for(const clearedKey of readClearedHouseGroups()){
-      const [houseNo,moo]=decodeHouseKey(clearedKey),key=houseKey(houseNo,moo),location=savedLocations.find(house=>houseKey(house[0],house[6])===key)||HOUSE_LOCATIONS.find(house=>houseKey(house[0],2)===key);
+    for(const houseNo of readClearedHouseGroups()){
+      const key=normalizeHouseNo(houseNo),location=savedLocations.find(house=>normalizeHouseNo(house[0])===key)||HOUSE_LOCATIONS.find(house=>normalizeHouseNo(house[0])===key);
       if(remote.has(key)||!location)continue;
-      const result=await api("clearHouseLocationGroups",{houseNo:location[0],moo,lat:location[1],lng:location[2]});
+      const result=await api("clearHouseLocationGroups",{houseNo:location[0],lat:location[1],lng:location[2]});
       state.houses.push(result.house);remote.add(key);
     }
-    for(const [houseNo,lat,lng,groups=[],counts={},,moo="2"] of savedLocations){
-      const key=houseKey(houseNo,moo);
-      if(remote.has(key)||state.deletedHouseNos.some(deleted=>normalizeStoredHouseKey(deleted)===key))continue;
-      const data={houseNo,moo,lat,lng,groups,elderlyCount:Number(counts.elderly)||0,disabilityCount:Number(counts.disability)||0,chronicCount:Number(counts.chronic)||0,bedriddenCount:Number(counts.bedridden)||0};
+    for(const [houseNo,lat,lng,groups=[],counts={}] of savedLocations){
+      const key=normalizeHouseNo(houseNo);
+      if(remote.has(key)||state.deletedHouseNos.includes(key))continue;
+      const data={houseNo,lat,lng,groups,elderlyCount:Number(counts.elderly)||0,disabilityCount:Number(counts.disability)||0,chronicCount:Number(counts.chronic)||0,bedriddenCount:Number(counts.bedridden)||0};
       const result=await api("saveHouseLocation",data);
-      state.houses.push(result.house||data);
+      state.houses.push(result.house);
       remote.add(key);
     }
   }catch(error){state.legacyPinsSynced=false;console.warn("ไม่สามารถย้ายหมุดเดิมขึ้นฐานข้อมูลออนไลน์ได้",error)}
@@ -815,8 +634,7 @@ async function refreshMapData(){
   try{
     const result=await api(isAdmin()?"dashboard":"publicMap");
     state.houses=result.houses||[];
-    state.deletedHouseNos=result.deletedHouseNos||state.houses.filter(house=>house.deleted===true||String(house.deleted).toLowerCase()==="true").map(house=>houseKey(house.houseNo,house.moo));
-    state.seedHouseLocationsEnabled=result.seedHouseLocationsEnabled!==false;
+    state.deletedHouseNos=result.deletedHouseNos||state.houses.filter(house=>house.deleted===true||String(house.deleted).toLowerCase()==="true").map(house=>String(house.houseNo));
     if(isAdmin()){
       state.role=result.role||state.role;
       state.patients=result.patients||[];
@@ -828,9 +646,9 @@ async function refreshMapData(){
   }catch(error){if(!state.houses.length)toast(error.message||"ไม่สามารถโหลดข้อมูลแผนที่ได้");else console.warn("อัปเดตข้อมูลแผนที่ไม่สำเร็จ",error)}
   finally{state.mapRefreshInFlight=false}
 }
-async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.role=r.role||state.role;state.patients=r.patients||[];state.visits=r.visits||[];state.assistance=r.assistance||[];state.houses=r.houses||[];state.deletedHouseNos=state.houses.filter(house=>house.deleted===true||String(house.deleted).toLowerCase()==="true").map(house=>houseKey(house.houseNo,house.moo));state.seedHouseLocationsEnabled=r.seedHouseLocationsEnabled!==false;setAuthUI();await syncLegacyHouseLocations();renderDashboard();if(state.currentPage==="map")await refreshMapData();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
+async function refreshData(){if(!isLogged()){renderDashboard();return}try{const r=await api("dashboard");state.role=r.role||state.role;state.patients=r.patients||[];state.visits=r.visits||[];state.assistance=r.assistance||[];state.houses=r.houses||[];state.deletedHouseNos=state.houses.filter(house=>house.deleted===true||String(house.deleted).toLowerCase()==="true").map(house=>String(house.houseNo));setAuthUI();await syncLegacyHouseLocations();renderDashboard();if(state.currentPage==="map")await refreshMapData();if(state.currentPage==="visits")renderVisits();if(state.currentPage==="reports")renderReports()}catch(e){toast(e.message)}}
 setInterval(()=>{if(state.currentPage==="map")refreshMapData()},15000);
-initializeMapControls();$("today").textContent=new Date().toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"});setAuthUI();renderDashboard();if(state.token){refreshData()}else{go("dashboard")}
+$("today").textContent=new Date().toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"});setAuthUI();renderDashboard();if(state.token){refreshData()}else{go("dashboard")}
 </script>
 </body>
 </html>

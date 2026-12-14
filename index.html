@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F472B6">
-<title>ระบบแผนที่กลุ่มเปราะบาง</title>
+<title>ระบบแผนที่กลุ่มเปราะบาง รพ.สต.กุดธาตุ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">✚</div><div><div class="brand-name">ระบบแผนที่กลุ่มเปราะบาง</div><div class="brand-sub">แผนที่และดูแลสุขภาพชุมชน</div></div></div>
+  <div class="brand"><div class="brand-mark">✚</div><div><div class="brand-name">ระบบแผนที่กลุ่มเปราะบาง รพ.สต.กุดธาตุ</div><div class="brand-sub">แผนที่และดูแลสุขภาพชุมชน</div></div></div>
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">▦</span> ภาพรวม</button>
@@ -89,12 +89,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 </aside>
 <main class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">ระบบแผนที่กลุ่มเปราะบาง <b id="crumbTitle">/ ภาพรวม</b></div></div>
+  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">ระบบแผนที่กลุ่มเปราะบาง รพ.สต.กุดธาตุ <b id="crumbTitle">/ ภาพรวม</b></div></div>
   <div class="top-actions"><div class="date-chip" id="today"></div><button class="icon-btn hidden" id="databaseSettingsBtn" type="button" title="ตั้งค่าฐานข้อมูล Google Sheets" aria-label="ตั้งค่าฐานข้อมูล Google Sheets">⚙</button><button class="btn btn-light" id="loginTop" type="button">เข้าสู่ระบบแอดมิน</button><button class="btn btn-light hidden" id="logoutBtn" type="button">ออกจากระบบ</button></div>
 </header>
 <div class="content">
 <section class="section active" id="page-dashboard">
-  <div class="page-head dashboard-page-head"><div><div class="eyebrow">COMMUNITY HEALTH OVERVIEW</div><h1 class="page-title">ระบบแผนที่กลุ่มเปราะบาง</h1><div class="page-desc">ติดตามสถานการณ์และการดูแลประชากรกลุ่มเปราะบางในพื้นที่รับผิดชอบ</div></div><div class="dashboard-live-tools"><div class="live-indicator is-offline" id="liveIndicator" role="status" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span id="liveStatusText">กำลังเชื่อมต่อข้อมูล</span></div><button class="btn btn-light" type="button" onclick="refreshDashboardSummary(true)">↻ รีเฟรชทันที</button></div></div>
+  <div class="page-head dashboard-page-head"><div><div class="eyebrow">COMMUNITY HEALTH OVERVIEW</div><h1 class="page-title">ระบบแผนที่กลุ่มเปราะบาง รพ.สต.กุดธาตุ</h1><div class="page-desc">ติดตามสถานการณ์และการดูแลประชากรกลุ่มเปราะบางในพื้นที่รับผิดชอบ</div></div><div class="dashboard-live-tools"><div class="live-indicator is-offline" id="liveIndicator" role="status" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span id="liveStatusText">กำลังเชื่อมต่อข้อมูล</span></div><button class="btn btn-light" type="button" onclick="refreshDashboardSummary(true)">↻ รีเฟรชทันที</button></div></div>
   <div class="grid stats">
     <div class="stat-card"><div class="stat-top">บ้านที่มีพิกัดทั้งหมด <span class="stat-icon">⌂</span></div><div class="stat-num" id="statTotal">—</div><div class="stat-foot">บ้านที่แสดงบนแผนที่</div></div>
     <div class="stat-card"><div class="stat-top">ผู้สูงอายุ (คน) <span class="stat-icon">♙</span></div><div class="stat-num" id="statElderly">—</div><div class="stat-foot">รวมทุกหลังคาเรือน</div></div>

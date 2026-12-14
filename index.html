@@ -53,14 +53,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 .house-members{display:grid;gap:10px;margin:0 0 14px;padding:0;border:0;min-width:0}
 .house-members legend{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:2px}
 .house-member-list{display:grid;gap:9px}
-.house-member-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,.8fr) minmax(75px,.6fr) auto;align-items:end;gap:7px;padding:10px;border:1px solid var(--pink-line);border-radius:12px;background:var(--glass-tile)}
-.house-member-row .field{margin:0;min-width:0}.house-member-row .field label{font-size:10px}.house-member-row .field select,.house-member-row .field input{padding:8px 7px;font-size:11px;min-width:0}
-.member-remove{height:35px;padding:6px 9px;color:var(--rose-deep);border:1px solid var(--pink-line);border-radius:9px;background:var(--rose-soft)}.member-add{justify-self:start;padding:8px 11px}
+.house-member-row{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;padding:42px 11px 11px;border:1px solid var(--pink-line);border-radius:12px;background:var(--glass-tile)}
+.house-member-row .field{display:grid;gap:6px;margin:0;min-width:0;font-size:11px;font-weight:600;color:var(--ink)}.house-member-row .field>span{font-size:10px;line-height:1.4}.house-member-row .member-type-field{grid-column:1/-1}.house-member-row .field select,.house-member-row .field input{display:block;width:100%;height:39px;min-width:0;padding:8px 9px;font-size:11px}
+.member-remove{position:absolute;top:8px;right:9px;height:27px;padding:4px 10px;color:var(--rose-deep);border:1px solid var(--pink-line);border-radius:9px;background:var(--rose-soft);font-size:10px;line-height:1}.member-add{justify-self:start;padding:8px 11px}
 .pdpa-consent{margin:4px 0 12px;padding:10px;border:1px solid var(--peach-line);border-radius:11px;background:var(--peach-soft)}.pdpa-consent label{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.6;cursor:pointer}.pdpa-consent input{margin:3px 0 0;accent-color:var(--primary);flex:0 0 auto}
 .btn:disabled{opacity:.48;cursor:not-allowed;transform:none}.member-demographics{margin-bottom:17px}.member-demographic-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.member-demographic{display:grid;gap:5px;padding:12px;background:var(--glass-tile);border:1px solid var(--pink-line);border-radius:12px;min-width:0}.member-demographic span{font-size:10px;color:var(--muted)}.member-demographic b{font:800 21px var(--font-latin);color:var(--ink)}
 .map-group-filter select{min-width:170px!important;max-width:230px}
 @media(max-width:1100px){.member-demographic-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.house-member-row{grid-template-columns:1fr 1fr}.house-member-row .field:first-child{grid-column:1/-1}.member-demographic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-group-filter{white-space:normal}.map-group-filter select{min-width:145px!important}}
+@media(max-width:760px){.house-member-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:42px 9px 9px}.member-demographic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-group-filter{white-space:normal}.map-group-filter select{min-width:145px!important}}
 </style>
 </head>
 <body>
@@ -344,7 +344,7 @@ const typeColor=t=>t==="ผู้ป่วยติดเตียง"?getThemeC
 const MEMBER_GROUP_LABELS={elderly:"ผู้สูงอายุ",disability:"ผู้พิการ",chronic:"ผู้ป่วยเรื้อรัง",bedridden:"ผู้ป่วยติดเตียง"};
 function houseMemberRow(member={}){
   const options=HOUSE_GROUPS.map(group=>`<option value="${group.id}"${member.group===group.id?" selected":""}>${esc(MEMBER_GROUP_LABELS[group.id]||group.label)}</option>`).join("");
-  return `<div class="house-member-row"><label class="field">ประเภทกลุ่ม<select class="member-group" required><option value="">เลือกประเภท</option>${options}</select></label><label class="field">เพศ<select class="member-gender" required><option value="">เลือกเพศ</option><option value="male"${member.gender==="male"?" selected":""}>ชาย</option><option value="female"${member.gender==="female"?" selected":""}>หญิง</option></select></label><label class="field">อายุ (ปี)<input class="member-age" type="number" min="0" max="120" step="1" value="${Number.isInteger(Number(member.age))?Number(member.age):""}" required></label><button class="member-remove" type="button" aria-label="ลบสมาชิก">ลบ</button></div>`;
+  return `<div class="house-member-row"><label class="field member-type-field"><span>ประเภทกลุ่มเปราะบาง</span><select class="member-group" required><option value="">เลือกประเภท</option>${options}</select></label><label class="field"><span>เพศ</span><select class="member-gender" required><option value="">เลือกเพศ</option><option value="male"${member.gender==="male"?" selected":""}>ชาย</option><option value="female"${member.gender==="female"?" selected":""}>หญิง</option></select></label><label class="field"><span>อายุ (ปี)</span><input class="member-age" type="number" min="0" max="120" step="1" value="${Number.isInteger(Number(member.age))?Number(member.age):""}" required></label><button class="member-remove" type="button" aria-label="ลบสมาชิก">ลบ</button></div>`;
 }
 function renderHouseMembers(members=[]){$("houseMembers").innerHTML=(Array.isArray(members)?members:[]).map(houseMemberRow).join("")}
 function updateConsentButton(){$("saveHouseLocationBtn").disabled=!$("pdpaConsent").checked}

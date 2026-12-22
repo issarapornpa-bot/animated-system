@@ -19,7 +19,7 @@
   --line:rgba(126,91,110,.13);--pink-line:rgba(244,114,182,.2);
   --lavender:#BBADEB;--lavender-soft:#F0ECFC;--peach:#FED7C2;--peach-deep:#B86D58;--mint:#A8DDD0;--mint-deep:#4D8D7D;
   --rose-soft:#FCE3EF;--rose-deep:#B9497A;--chart-track:#FBEAF2;
-  --group-elderly:#F4A6C1;--group-disability:#9ADBCB;--group-chronic:#F7C58D;--group-bedridden:#B8A9E5;--group-pregnant:#F7A7A0;--group-young-child:#F2CF79;--map-general:#D35400;--map-elderly:#C62828;--map-disability:#1B7F3A;--map-chronic:#AD1457;--map-bedridden:#1E40AF;--map-pregnant:#C2418B;--map-youngChild:#A16207;--map-marker-outline:#FFFFFF;--primary-end:#FB7185;--peach-soft:#FFF0E7;--mint-soft:#E6F6F1;--lavender-deep:#7969AB;--rose-pale:#FCE9E8;--neutral-soft:#F2EDF0;
+  --group-elderly:#F4A6C1;--group-disability:#9ADBCB;--group-chronic:#F7C58D;--group-bedridden:#B8A9E5;--map-general:#D35400;--map-elderly:#C62828;--map-disability:#1B7F3A;--map-chronic:#AD1457;--map-bedridden:#1E40AF;--map-marker-outline:#FFFFFF;--primary-end:#FB7185;--peach-soft:#FFF0E7;--mint-soft:#E6F6F1;--lavender-deep:#7969AB;--rose-pale:#FCE9E8;--neutral-soft:#F2EDF0;
   --text-on-primary:#FFFFFF;--glass-chrome:rgba(255,255,255,.72);--glass-control:rgba(255,255,255,.74);--glass-tile:rgba(255,255,255,.58);--glass-edge:rgba(255,255,255,.24);--overlay:rgba(59,47,56,.42);--toast-bg:rgba(76,60,71,.94);--shadow-modal:rgba(87,51,72,.2);--shadow-sidebar:rgba(87,51,72,.14);--pink-line-hover:rgba(244,114,182,.38);--peach-line:rgba(253,164,175,.3);--glow-pink:rgba(244,114,182,.22);--glow-peach:rgba(253,164,175,.19);--glow-lavender:rgba(187,173,235,.2);--pattern-dot:rgba(185,73,122,.09);
   --shadow:0 14px 38px rgba(116,75,98,.09);--shadow-hover:0 20px 44px rgba(196,94,142,.17);--shadow-primary:0 10px 22px rgba(244,114,182,.26);
   --radius-card:18px;--font-thai:'IBM Plex Sans Thai',sans-serif;--font-latin:'Manrope','IBM Plex Sans Thai',sans-serif;
@@ -193,14 +193,12 @@ const HOUSE_GROUPS=[
   {id:"elderly",label:"กลุ่มผู้สูงอายุ",color:"--map-elderly"},
   {id:"disability",label:"กลุ่มผู้พิการ",color:"--map-disability"},
   {id:"chronic",label:"ผู้ป่วยเรื้อรัง",color:"--map-chronic"},
-  {id:"bedridden",label:"ผู้ป่วยติดเตียง",color:"--map-bedridden"},
-  {id:"pregnant",label:"หญิงตั้งครรภ์",color:"--map-pregnant"},
-  {id:"youngChild",label:"เด็กเล็ก",color:"--map-youngChild"}
+  {id:"bedridden",label:"ผู้ป่วยติดเตียง",color:"--map-bedridden"}
 ];
 
 function getHouseLocations(){
   const houses=new Map();
-  if(state.seedHouseLocationsEnabled)(state.legacyHouseLocations||[]).forEach(([houseNo,lat,lng])=>houses.set(houseKey(houseNo,2),[String(houseNo),Number(lat),Number(lng),[],{elderly:0,disability:0,chronic:0,bedridden:0,pregnant:0,youngChild:0},false,"2",[],false,""]));
+  if(state.seedHouseLocationsEnabled)(state.legacyHouseLocations||[]).forEach(([houseNo,lat,lng])=>houses.set(houseKey(houseNo,2),[String(houseNo),Number(lat),Number(lng),[],{elderly:0,disability:0,chronic:0,bedridden:0},false,"2",[],false,""]));
   state.houses.forEach(house=>{
     let groups=house.groups||[];
     if(typeof groups==="string"){try{groups=JSON.parse(groups)}catch(error){groups=[]}}
@@ -208,7 +206,7 @@ function getHouseLocations(){
     if(typeof members==="string"){try{members=JSON.parse(members)}catch(error){members=[]}}
     const moo=normalizeMoo(house.moo),key=houseKey(house.houseNo,moo);
     const pdpaConsent=house.pdpaConsent===true||String(house.pdpaConsent).toLowerCase()==="true";
-    houses.set(key,[String(house.houseNo),Number(house.lat),Number(house.lng),Array.isArray(groups)?groups:[],{elderly:Number(house.elderlyCount)||0,disability:Number(house.disabilityCount)||0,chronic:Number(house.chronicCount)||0,bedridden:Number(house.bedriddenCount)||0,pregnant:Number(house.pregnantCount)||0,youngChild:Number(house.youngChildCount)||0},house.groupsCleared===true||String(house.groupsCleared).toLowerCase()==="true",moo,Array.isArray(members)?members:[],pdpaConsent,String(house.consentTimestamp||"")]);
+    houses.set(key,[String(house.houseNo),Number(house.lat),Number(house.lng),Array.isArray(groups)?groups:[],{elderly:Number(house.elderlyCount)||0,disability:Number(house.disabilityCount)||0,chronic:Number(house.chronicCount)||0,bedridden:Number(house.bedriddenCount)||0},house.groupsCleared===true||String(house.groupsCleared).toLowerCase()==="true",moo,Array.isArray(members)?members:[],pdpaConsent,String(house.consentTimestamp||"")]);
   });
   const deleted=new Set(state.deletedHouseNos.map(normalizeStoredHouseKey));
   return [...houses.values()].filter(house=>!deleted.has(houseKey(house[0],house[6])));
@@ -256,7 +254,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmtDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}):"-";
 const todayLocalISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const typeColor=t=>t==="ผู้ป่วยติดเตียง"?getThemeColor("--map-bedridden"):t==="ผู้พิการ"?getThemeColor("--map-disability"):getThemeColor("--map-elderly");
-const MEMBER_GROUP_LABELS={elderly:"ผู้สูงอายุ",disability:"ผู้พิการ",chronic:"ผู้ป่วยเรื้อรัง",bedridden:"ผู้ป่วยติดเตียง",pregnant:"หญิงตั้งครรภ์",youngChild:"เด็กเล็ก"};
+const MEMBER_GROUP_LABELS={elderly:"ผู้สูงอายุ",disability:"ผู้พิการ",chronic:"ผู้ป่วยเรื้อรัง",bedridden:"ผู้ป่วยติดเตียง"};
 const ASSISTANCE_NEEDS=[{id:"goods",label:"ขาดแคลนเครื่องอุปโภคบริโภค (ถุงยังชีพ/ข้าวสาร)"},{id:"diapers",label:"ขาดแคลนผ้าอ้อมผู้ใหญ่ / แผ่นรองซับ"},{id:"equipment",label:"ต้องการกายอุปกรณ์ (รถเข็น, ไม้เท้า, เตียงผู้ป่วย)"},{id:"medication",label:"ขาดแคลนยาประจำตัว / ไปหาหมอตามนัดลำบาก"},{id:"caregiver",label:"ไม่มีผู้ดูแล / อยู่ลำพัง"},{id:"homeSafety",label:"สภาพบ้านชำรุด / ห้องน้ำไม่ปลอดภัย"}];
 const ASSISTANCE_STATUSES=["รอดำเนินการ","กำลังประสานงาน","ได้รับความช่วยเหลือแล้ว"];
 function createRequestId(prefix){return `${prefix}-${Date.now()}-${Math.floor(Math.random()*1000000)}`}
@@ -515,7 +513,7 @@ function mapHousePopup(house){
   const [houseNo,lat,lng,groups=[],counts={},,moo="2"]=house;
   const identity=encodeHouseIdentity(houseNo,moo),categories=[...new Set([...getHouseholdGroups(houseNo,groups,moo),...HOUSE_GROUPS.filter(group=>(Number(counts[group.id])||0)>0).map(group=>group.id)])],totalPeople=HOUSE_GROUPS.reduce((sum,group)=>sum+(Number(counts[group.id])||0),0);
   const countDetails=HOUSE_GROUPS.map(group=>`<div>${esc(group.label)}: ${Number(counts[group.id])||0} คน</div>`).join("");
-  const members=Array.isArray(house[7])?house[7]:[],memberDetails=isAdmin()&&house[8]===true&&members.length?`<div style="margin-top:8px"><b>สมาชิกในบ้าน</b></div>${members.map(member=>`<div>${esc(MEMBER_GROUP_LABELS[member.group]||member.group)} (${member.gender==="female"?"หญิง":"ชาย"}, ${Number(member.age)} ปี)</div>`).join("")}`:"";
+  const members=Array.isArray(house[7])?house[7].filter(member=>HOUSE_GROUPS.some(group=>group.id===member.group)):[],memberDetails=isAdmin()&&house[8]===true&&members.length?`<div style="margin-top:8px"><b>สมาชิกในบ้าน</b></div>${members.map(member=>`<div>${esc(MEMBER_GROUP_LABELS[member.group]||member.group)} (${member.gender==="female"?"หญิง":"ชาย"}, ${Number(member.age)} ปี)</div>`).join("")}`:"";
   const mooControl=isAdmin()?`<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px">เปลี่ยนหมู่ที่ <select aria-label="เปลี่ยนหมู่ที่ของบ้านเลขที่ ${esc(houseNo)}" style="border:1px solid var(--pink-line);border-radius:7px;padding:4px 6px;background:var(--surface-solid);color:var(--ink);font:inherit" onchange="updateHouseMoo('${identity}',this.value)">${mapMooOptions(moo)}</select></label>`:"";
   const popupActions=isAdmin()?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="btn btn-light" style="padding:6px 8px;font-size:10px" onclick="editHouseLocation('${identity}')">แก้ไขข้อมูลหมุด</button><button type="button" class="btn btn-primary popup-action-clear" style="padding:6px 8px;font-size:10px" onclick="clearHouseholdGroupsFromPopup('${identity}')">ล้างกลุ่มผู้ป่วย</button><button type="button" class="btn btn-danger" style="padding:6px 8px;font-size:10px" onclick="deleteHouseLocationFromPopup('${identity}')">ลบหมุดนี้ทิ้ง</button></div>`:"";
   const directions=`https://www.google.com/maps?q=${encodeURIComponent(`${Number(lat)},${Number(lng)}`)}`;
@@ -655,7 +653,7 @@ async function updateHouseMoo(encodedHouseNo,newMoo){
   if(!house||moo===currentMoo)return;
   if(getHouseLocations().some(item=>houseKey(item[0],item[6])===houseKey(houseNo,moo))){renderMapMarkers();toast("มีบ้านเลขที่นี้อยู่ในหมู่ที่ที่เลือกแล้ว");return}
   try{
-    const data={houseNo,currentMoo,moo,lat:house[1],lng:house[2],groups:house[3],elderlyCount:house[4].elderly,disabilityCount:house[4].disability,chronicCount:house[4].chronic,bedriddenCount:house[4].bedridden,pregnantCount:house[4].pregnant,youngChildCount:house[4].youngChild,groupsCleared:house[5]};
+    const data={houseNo,currentMoo,moo,lat:house[1],lng:house[2],groups:house[3],elderlyCount:house[4].elderly,disabilityCount:house[4].disability,chronicCount:house[4].chronic,bedriddenCount:house[4].bedridden,groupsCleared:house[5]};
     const result=await api("updateHouseMoo",data),updated=result.house||{...data,groups:JSON.stringify(data.groups)};
     state.houses=state.houses.filter(item=>houseKey(item.houseNo,item.moo)!==houseKey(houseNo,currentMoo));
     state.houses.push(updated);
@@ -708,7 +706,7 @@ async function saveHouseLocation(){
   const previousHouseNo=state.editingHouseNo,previousMoo=state.editingHouseMoo;
   const sourceKey=previousHouseNo?houseKey(previousHouseNo,previousMoo):"",targetKey=houseKey(houseNo,moo),previousKey=sourceKey||targetKey;
   if(getHouseLocations().some(house=>houseKey(house[0],house[6])===targetKey&&houseKey(house[0],house[6])!==sourceKey)){toast("บ้านเลขที่นี้มีอยู่ในหมู่ที่ที่เลือกแล้ว");return}
-  const data={houseNo,moo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden,pregnantCount:counts.pregnant,youngChildCount:counts.youngChild,members,pdpaConsent:true,previousHouseNo,previousMoo};
+  const data={houseNo,moo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden,members,pdpaConsent:true,previousHouseNo,previousMoo};
   try{
     const result=await api("saveHouseLocation",data),consentTimestamp=result.house?.consentTimestamp||new Date().toISOString(),savedHouse=result.house||{...data,groups:JSON.stringify(groups),membersJson:JSON.stringify(members),consentTimestamp};
     const newKey=targetKey,recordKey=sourceKey||targetKey;
@@ -996,9 +994,10 @@ function updateHouseSummaryCards(){renderDashboardAnalytics()}
 function drawCharts(){drawDemographicCharts(getDashboardAggregate(dashboardSelectedMoo()).memberStats||{})}
 function renderDashboard(){
   renderDashboardAnalytics();const selected=dashboardSelectedMoo(),patients=(state.patients||[]).filter(patient=>selected==="all"||normalizeMoo(patient.village||patient.moo)===selected);
-  if(isAdmin()){$("recentRows").innerHTML=patients.slice(0,5).map(patient=>`<tr><td class="patient-name">${esc(patient.name)}</td><td>${esc(patient.type)}</td><td>${esc(patient.village||"-")}</td><td>${riskPill(patient.risk)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล</td></tr>';$ ("priorityList").innerHTML=patients.filter(patient=>["เร่งด่วน","สูง"].includes(patient.risk)).slice(0,5).map(patient=>`<div style="padding:9px 0">${esc(patient.name)} · ${esc(patient.type)} ${riskPill(patient.risk)}</div>`).join("")||'<div class="empty">ไม่มีรายการเร่งด่วน</div>'}
+  if(isAdmin()){$("recentRows").innerHTML=patients.slice(0,5).map(patient=>`<tr><td class="patient-name">${esc(patient.name)}</td><td>${esc(dashboardPatientType(patient))}</td><td>${esc(patient.village||"-")}</td><td>${riskPill(patient.risk)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล</td></tr>';$ ("priorityList").innerHTML=patients.filter(patient=>["เร่งด่วน","สูง"].includes(patient.risk)).slice(0,5).map(patient=>`<div style="padding:9px 0">${esc(patient.name)} · ${esc(dashboardPatientType(patient))} ${riskPill(patient.risk)}</div>`).join("")||'<div class="empty">ไม่มีรายการเร่งด่วน</div>'}
   else{$("recentRows").innerHTML='<tr><td colspan="4" class="empty">ข้อมูลส่วนบุคคลสำหรับ Admin เท่านั้น</td></tr>';$ ("priorityList").textContent="ข้อมูลส่วนบุคคลสำหรับ Admin เท่านั้น"}
 }
+function dashboardPatientType(patient){return /ตั้งครรภ์|เด็กเล็ก/.test(String(patient.type||""))?"ทั่วไป":patient.type||"ทั่วไป"}
 function openVillageTargetsModal(){if(!isAdmin()){toast("ต้องเข้าสู่ระบบ Admin");return}const rows=villageRows().map(village=>`<div class="village-target-row"><label for="targetMoo${village.moo}">หมู่ ${village.moo} · ${esc(village.name)}</label><input id="targetMoo${village.moo}" type="number" min="0" step="1" value="${village.targetHouseholds}"></div>`).join("");openModal("ตั้งเป้าหมายหลังคาเรือน",`<div class="notice">แก้ไขเป้าหมายได้ครบทั้ง 9 หมู่บ้าน</div><div class="village-target-list">${rows}</div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-primary" id="saveVillageTargetsBtn" onclick="saveVillageTargets()">บันทึก</button>`)}
 async function saveVillageTargets(){const villages=villageRows().map(village=>({moo:village.moo,targetHouseholds:Number($("targetMoo"+village.moo).value)}));if(villages.some(village=>!Number.isInteger(village.targetHouseholds)||village.targetHouseholds<0)){toast("เป้าหมายต้องเป็นจำนวนเต็มบวก");return}try{const result=await api("saveVillageTargets",{villages});state.villageTargets=result.villageTargets||villages.map(item=>({...item,name:VILLAGES.find(village=>village.moo===item.moo)?.name||""}));closeModal();renderDashboard();toast("บันทึกเป้าหมายแล้ว")}catch(error){toast(error.message||"บันทึกเป้าหมายไม่สำเร็จ")}}
 function initializeDashboardControls(){$("dashboardMooFilter").addEventListener("change",renderDashboard);$("villageProgressGrid").addEventListener("click",event=>{const card=event.target.closest(".village-progress-card");if(card){$("dashboardMooFilter").value=card.dataset.moo;renderDashboard()}})}
@@ -1029,7 +1028,7 @@ async function syncLegacyHouseLocations(){
       if(!isAdmin())return;
       const key=houseKey(houseNo,moo);
       if(remote.has(key)||state.deletedHouseNos.some(deleted=>normalizeStoredHouseKey(deleted)===key)||!pdpaConsent)continue;
-      const data={houseNo,moo,lat,lng,groups,members,pdpaConsent:true,elderlyCount:Number(counts.elderly)||0,disabilityCount:Number(counts.disability)||0,chronicCount:Number(counts.chronic)||0,bedriddenCount:Number(counts.bedridden)||0,pregnantCount:Number(counts.pregnant)||0,youngChildCount:Number(counts.youngChild)||0};
+      const data={houseNo,moo,lat,lng,groups,members,pdpaConsent:true,elderlyCount:Number(counts.elderly)||0,disabilityCount:Number(counts.disability)||0,chronicCount:Number(counts.chronic)||0,bedriddenCount:Number(counts.bedridden)||0};
       const result=await api("saveHouseLocation",data);
       if(!isAdmin())return;
       state.houses.push(result.house||data);

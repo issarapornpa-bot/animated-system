@@ -119,9 +119,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
   <div class="map-layout">
     <div><div class="map-toolbar"><label class="map-search"><input id="mapSearchInput" type="search" autocomplete="off" placeholder="ค้นหาบ้านเลขที่หรือหมู่ที่ เช่น 133 หรือ 133 หมู่ 2" aria-label="ค้นหาบ้านเลขที่หรือหมู่ที่"><div class="map-search-suggestions hidden" id="mapSearchSuggestions" role="listbox"></div></label><label class="map-village-filter" for="mapMooFilter">กรองหมู่ที่<select id="mapMooFilter"><option value="all">ทุกหมู่</option></select></label><label class="map-village-filter map-group-filter" for="mapGroupFilter">ประเภทกลุ่ม<select id="mapGroupFilter"><option value="all">ทุกประเภท</option><option value="general">บ้านปกติ / ไม่มีกลุ่มเปราะบาง</option><option value="elderly">กลุ่มผู้สูงอายุ</option><option value="disability">กลุ่มผู้พิการ</option><option value="chronic">ผู้ป่วยเรื้อรัง</option><option value="bedridden">ผู้ป่วยติดเตียง</option></select></label><button type="button" class="btn btn-light" id="mapShowAll">แสดงทั้งหมด</button></div><div class="map-box" id="map"></div><div class="map-legend" id="mapLegend" aria-label="ตัวกรองประเภทกลุ่มเปราะบาง"><button type="button" data-map-group="general" aria-pressed="true"><i class="dot general"></i>บ้านทั่วไป</button><button type="button" data-map-group="elderly" aria-pressed="true"><i class="dot elderly"></i>ผู้สูงอายุ</button><button type="button" data-map-group="disability" aria-pressed="true"><i class="dot disability"></i>ผู้พิการ</button><button type="button" data-map-group="chronic" aria-pressed="true"><i class="dot chronic"></i>ผู้ป่วยเรื้อรัง</button><button type="button" data-map-group="bedridden" aria-pressed="true"><i class="dot bedridden"></i>ผู้ป่วยติดเตียง</button></div></div>
     <div class="map-side">
-      <div class="filter-panel"><div class="filter-title">บันทึกข้อมูลหลังคาเรือน</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="house-address-fields"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><div class="field"><label for="houseLocationMoo">หมู่ที่ / ชื่อหมู่บ้าน *</label><select id="houseLocationMoo" required></select></div></div><fieldset class="house-members"><legend>สมาชิกประชากรในบ้าน</legend><div class="house-coordinate-status">เพิ่มทั้งประชากรทั่วไปและกลุ่มเปราะบาง เลือก “ทั่วไป / ไม่ระบุกลุ่ม” หากไม่มีกลุ่ม</div><div class="house-member-list" id="houseMembers"></div><button class="btn btn-light member-add" type="button" id="addHouseMember">＋ เพิ่มสมาชิก</button></fieldset><div class="house-coordinate-status" id="houseLocationCoordinates">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><div class="pdpa-consent"><label><input id="pdpaConsent" type="checkbox" required><span>ข้าพเจ้ายินยอมให้จัดเก็บและใช้ข้อมูลส่วนบุคคลเพื่อการดูแลและสรุปสถิติประชากร</span></label></div><button class="btn btn-primary" id="saveHouseLocationBtn" type="submit" style="width:100%" disabled>บันทึกหมุดบ้าน</button><button class="btn btn-light hidden" id="cancelHouseLocationEdit" type="button" onclick="cancelHouseLocationEdit()" style="width:100%;margin-top:8px">ยกเลิกการแก้ไข</button></form></div>
+      <div class="filter-panel"><div class="filter-title">บันทึกข้อมูลหลังคาเรือน</div><form id="houseLocationForm" onsubmit="event.preventDefault();saveHouseLocation()"><div class="house-address-fields"><div class="field"><label for="houseLocationNumber">บ้านเลขที่ *</label><input id="houseLocationNumber" required maxlength="40" autocomplete="off" placeholder="กรอกเลขที่บ้าน"></div><div class="field"><label for="houseLocationMoo">หมู่ที่ / ชื่อหมู่บ้าน *</label><select id="houseLocationMoo" required></select></div></div><fieldset class="house-members"><legend>สมาชิกประชากรในบ้าน</legend><div class="house-coordinate-status">เพิ่มทั้งประชากรทั่วไปและกลุ่มเปราะบาง เลือก “ทั่วไป / ไม่ระบุกลุ่ม” หากไม่มีกลุ่ม</div><div class="house-member-list" id="houseMembers"></div><button class="btn btn-light member-add" type="button" id="addHouseMember">＋ เพิ่มสมาชิก</button></fieldset><button type="button" class="btn btn-light" id="useCurrentLocationBtn" onclick="useCurrentGpsLocation()" style="width:100%;margin-bottom:8px">📍 ใช้ตำแหน่ง GPS ปัจจุบัน</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px"><div class="field"><label for="houseLatitude">ละติจูด (Latitude)</label><input id="houseLatitude" type="number" step="any" readonly placeholder="เลือกตำแหน่ง"></div><div class="field"><label for="houseLongitude">ลองจิจูด (Longitude)</label><input id="houseLongitude" type="number" step="any" readonly placeholder="เลือกตำแหน่ง"></div></div><div class="house-coordinate-status" id="houseLocationCoordinates" aria-live="polite">คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด</div><div class="pdpa-consent"><label><input id="pdpaConsent" type="checkbox" required><span>ข้าพเจ้ายินยอมให้จัดเก็บและใช้ข้อมูลส่วนบุคคลเพื่อการดูแลและสรุปสถิติประชากร</span></label></div><button class="btn btn-primary" id="saveHouseLocationBtn" type="submit" style="width:100%" disabled>บันทึกหมุดบ้าน</button><button class="btn btn-light hidden" id="cancelHouseLocationEdit" type="button" onclick="cancelHouseLocationEdit()" style="width:100%;margin-top:8px">ยกเลิกการแก้ไข</button></form></div>
       <div class="filter-panel"><div class="filter-title">สรุปบนแผนที่</div><div id="mapSummary" style="font-size:12px;line-height:2">ไม่มีข้อมูล</div></div>
-      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;line-height:1.8">คลิกตำแหน่งบ้านบนแผนที่ กรอกบ้านเลขที่และเลือกกลุ่มได้หลายข้อ หากไม่เลือกกลุ่ม ระบบจะปักจุดสีชมพูสำหรับบ้านทั่วไป</div></div>
+      <div class="filter-panel"><div class="filter-title">วิธีใช้งาน</div><div style="font-size:11px;line-height:1.8">ใช้ปุ่ม GPS หรือคลิกตำแหน่งบ้านบนแผนที่ แล้วลากหมุดเพื่อปรับตำแหน่งได้ กรอกบ้านเลขที่และเลือกกลุ่มได้หลายข้อ หากไม่เลือกกลุ่ม ระบบจะปักจุดสีชมพูสำหรับบ้านทั่วไป</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +184,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 // ใส่ URL ของ Google Apps Script Web App ที่ได้จากการ Deploy ในบรรทัดนี้
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxl4wWTfnu2JGaGKQqArv-0DfzUtZTVzUZWgZFvyFEYjvLucOuAQ8X-L5wajWYcKPGB/exec";
 const DEMO_MODE = !GAS_URL.startsWith("https://script.google.com/");
-const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",role:sessionStorage.getItem("vcm_role")||"",patients:[],visits:[],assessments:[],assistance:[],houses:[],legacyHouseLocations:[],deletedHouseNos:[],memberStats:{male:0,female:0,ageBands:{}},publicSummary:null,villageTargets:[],seedHouseLocationsEnabled:true,legacyPinsSynced:false,map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,isPlacingHouse:false,editingHouseNo:"",editingHouseMoo:"2",mapRefreshInFlight:false,dashboardRefreshInFlight:false,lastDashboardRefreshOk:false,lastDashboardRefreshAt:"",charts:{},currentPage:"dashboard"};
+const state={token:sessionStorage.getItem("vcm_token")||"",user:sessionStorage.getItem("vcm_user")||"",role:sessionStorage.getItem("vcm_role")||"",patients:[],visits:[],assessments:[],assistance:[],houses:[],legacyHouseLocations:[],deletedHouseNos:[],memberStats:{male:0,female:0,ageBands:{}},publicSummary:null,villageTargets:[],seedHouseLocationsEnabled:true,legacyPinsSynced:false,map:null,markers:[],houseMarkers:[],houseLocationsFitted:false,pendingHouseCoordinates:null,pendingHouseMarker:null,pendingCoordinateSource:"map",gpsRequestId:0,isPlacingHouse:false,editingHouseNo:"",editingHouseMoo:"2",mapRefreshInFlight:false,dashboardRefreshInFlight:false,lastDashboardRefreshOk:false,lastDashboardRefreshAt:"",charts:{},currentPage:"dashboard"};
 const HOUSE_LOCATIONS_KEY="vulnerableCareHouseLocations";
 const HOUSE_GROUP_CLEARS_KEY="vulnerableCareHouseGroupClears";
 const HOUSE_DELETED_KEY="vulnerableCareDeletedHouseLocations";
@@ -446,6 +446,49 @@ async function savePatientForm(){
   }
 }
 function riskPill(r){return `<span class="pill ${r==="เร่งด่วน"?"pill-red":r==="สูง"?"pill-orange":r==="ปานกลาง"?"pill-blue":"pill-green"}">${esc(r||"ทั่วไป")}</span>`}
+function setPendingHouseLocation(latitude,longitude,label="พิกัดที่เลือก",source="map"){
+  const lat=Number(latitude),lng=Number(longitude);
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return false;
+  state.pendingHouseCoordinates=[lat,lng];
+  state.pendingCoordinateSource=source;
+  $("houseLatitude").value=lat.toFixed(6);$("houseLongitude").value=lng.toFixed(6);
+  $("houseLocationCoordinates").textContent=`${label}: ${lat.toFixed(6)}, ${lng.toFixed(6)} · ลากหมุดเพื่อปรับตำแหน่ง`;
+  if(state.map){
+    if(state.pendingHouseMarker)state.pendingHouseMarker.setLatLng([lat,lng]);
+    else{
+      state.pendingHouseMarker=L.marker([lat,lng],{draggable:true,autoPan:true,zIndexOffset:1000,title:"ตำแหน่งบ้านที่กำลังเลือก"}).addTo(state.map);
+      state.pendingHouseMarker.bindTooltip("ลากหมุดเพื่อปรับตำแหน่งบ้าน",{direction:"top",offset:[0,-8]});
+      state.pendingHouseMarker.on("dragend",()=>{const point=state.pendingHouseMarker.getLatLng();setPendingHouseLocation(point.lat,point.lng,"พิกัดที่เลือก","manual")});
+    }
+  }
+  return true;
+}
+function useCurrentGpsLocation(){
+  if(!isAdmin()){toast("ต้องเข้าสู่ระบบด้วยสิทธิ์ Admin เพื่อใช้ตำแหน่ง GPS");return}
+  const button=$("useCurrentLocationBtn"),status=$("houseLocationCoordinates");
+  if(!navigator.geolocation){status.textContent="อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับตำแหน่ง GPS";toast(status.textContent);return}
+  if(!window.isSecureContext){status.textContent="GPS ใช้ได้เมื่อเปิดเว็บผ่าน HTTPS หรือ localhost";toast(status.textContent);return}
+  const requestId=++state.gpsRequestId;
+  button.disabled=true;status.textContent="กำลังค้นหาตำแหน่ง GPS...";
+  navigator.geolocation.getCurrentPosition(position=>{
+    if(requestId!==state.gpsRequestId)return;
+    button.disabled=false;
+    const lat=position.coords.latitude,lng=position.coords.longitude;
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){status.textContent="พิกัด GPS ที่ได้รับไม่ถูกต้อง กรุณาลองใหม่";toast(status.textContent);return}
+    if(!state.map)initMap();
+    state.houseLocationsFitted=true;
+    state.map.setView([lat,lng],18);
+    if(setPendingHouseLocation(lat,lng,"ปักหมุดจาก GPS","gps"))toast(`ปักหมุดตำแหน่ง GPS แล้ว (${lat.toFixed(6)}, ${lng.toFixed(6)})`);
+  },error=>{
+    if(requestId!==state.gpsRequestId)return;
+    button.disabled=false;
+    let message="ไม่สามารถค้นหาตำแหน่ง GPS ได้ กรุณาลองอีกครั้ง";
+    if(error.code===1)message="เบราว์เซอร์ยังไม่อนุญาต Location: เปิดสิทธิ์ตำแหน่งจากไอคอนข้างที่อยู่เว็บ แล้วเลือกอนุญาต จากนั้นลองอีกครั้ง";
+    else if(error.code===2)message="ระบุตำแหน่ง GPS ไม่ได้ กรุณาเปิดบริการตำแหน่งของอุปกรณ์แล้วลองอีกครั้ง";
+    else if(error.code===3)message="ค้นหาตำแหน่ง GPS ใช้เวลานานเกินไป กรุณาลองอีกครั้งในบริเวณที่รับสัญญาณได้ดี";
+    status.textContent=message;toast(message);
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
 function initMap(){
   if(state.map){state.map.invalidateSize();renderMapMarkers();refreshMapData();return}
   state.map=L.map("map").setView([16.05,102.73],11);
@@ -455,10 +498,10 @@ function initMap(){
   state.map.on("click",event=>{
     if(!isAdmin())return;
     const placingNewHouse=state.isPlacingHouse;
-    state.pendingHouseCoordinates=[event.latlng.lat,event.latlng.lng];
+    state.gpsRequestId++;$("useCurrentLocationBtn").disabled=false;
+    setPendingHouseLocation(event.latlng.lat,event.latlng.lng,"พิกัดที่เลือก");
     state.isPlacingHouse=false;
     state.map.getContainer().style.cursor="";
-    $("houseLocationCoordinates").textContent=`พิกัดที่เลือก: ${event.latlng.lat.toFixed(6)}, ${event.latlng.lng.toFixed(6)}`;
     if(placingNewHouse){
       state.editingHouseNo="";
       state.editingHouseMoo="";
@@ -597,24 +640,29 @@ function editHouseLocation(encodedHouseNo){
   if(!house){toast("ไม่พบบ้านที่ต้องการแก้ไข");return}
   state.editingHouseNo=house[0];
   state.editingHouseMoo=house[6];
-  state.pendingHouseCoordinates=[Number(house[1]),Number(house[2])];
+  setPendingHouseLocation(house[1],house[2],`กำลังแก้ไขพิกัดบ้านเลขที่ ${house[0]} หมู่ ${house[6]}`);
+  if(state.map)state.map.panTo([Number(house[1]),Number(house[2])]);
   $("houseLocationNumber").value=house[0];
   refreshMapFilters();
   $("houseLocationMoo").value=house[6];
   renderHouseMembers(house[7]||[]);$("pdpaConsent").checked=house[8]===true;updateConsentButton();
-  $("houseLocationCoordinates").textContent=`กำลังแก้ไขพิกัดบ้านเลขที่ ${house[0]} หมู่ ${house[6]}: ${Number(house[1]).toFixed(6)}, ${Number(house[2]).toFixed(6)}`;
   $("saveHouseLocationBtn").textContent="บันทึกการแก้ไข";
   $("cancelHouseLocationEdit").classList.remove("hidden");
   $("houseLocationForm").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function cancelHouseLocationEdit(){
+  state.gpsRequestId++;
+  if(state.pendingHouseMarker&&state.map){state.map.removeLayer(state.pendingHouseMarker);state.pendingHouseMarker=null}
+  $("useCurrentLocationBtn").disabled=false;
   state.editingHouseNo="";
   state.editingHouseMoo="";
   state.pendingHouseCoordinates=null;
+  state.pendingCoordinateSource="map";
   state.isPlacingHouse=false;
   if(state.map)state.map.getContainer().style.cursor="";
   $("houseLocationForm").reset();
   $("houseLocationMoo").value="2";
+  $("houseLatitude").value="";$("houseLongitude").value="";
   renderHouseMembers([]);updateConsentButton();
   $("houseLocationCoordinates").textContent="คลิกตำแหน่งบ้านบนแผนที่เพื่อเลือกพิกัด";
   $("saveHouseLocationBtn").textContent="บันทึกหมุดบ้าน";
@@ -706,7 +754,7 @@ async function saveHouseLocation(){
   const previousHouseNo=state.editingHouseNo,previousMoo=state.editingHouseMoo;
   const sourceKey=previousHouseNo?houseKey(previousHouseNo,previousMoo):"",targetKey=houseKey(houseNo,moo),previousKey=sourceKey||targetKey;
   if(getHouseLocations().some(house=>houseKey(house[0],house[6])===targetKey&&houseKey(house[0],house[6])!==sourceKey)){toast("บ้านเลขที่นี้มีอยู่ในหมู่ที่ที่เลือกแล้ว");return}
-  const data={houseNo,moo,lat:coordinates[0],lng:coordinates[1],groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden,members,pdpaConsent:true,previousHouseNo,previousMoo};
+  const data={houseNo,moo,lat:coordinates[0],lng:coordinates[1],coordinateSource:state.pendingCoordinateSource,groups,elderlyCount:counts.elderly,disabilityCount:counts.disability,chronicCount:counts.chronic,bedriddenCount:counts.bedridden,members,pdpaConsent:true,previousHouseNo,previousMoo};
   try{
     const result=await api("saveHouseLocation",data),consentTimestamp=result.house?.consentTimestamp||new Date().toISOString(),savedHouse=result.house||{...data,groups:JSON.stringify(groups),membersJson:JSON.stringify(members),consentTimestamp};
     const newKey=targetKey,recordKey=sourceKey||targetKey;

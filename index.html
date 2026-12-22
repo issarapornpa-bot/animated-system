@@ -78,6 +78,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
  @media(max-width:900px){.village-progress-grid,.vulnerability-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-demographic-grid{grid-template-columns:1fr}}
  @media(max-width:760px){.survey-progress-card{align-items:flex-start;padding:17px;gap:12px}.survey-progress-card h2{font-size:17px}.survey-progress-number strong{font-size:27px}.village-progress-grid{gap:8px}.village-progress-card{padding:10px}.dashboard-filter-row .btn{margin-left:0}}
  @media(max-width:420px){.survey-progress-card{display:grid}.survey-progress-number{text-align:left}.village-progress-grid{grid-template-columns:1fr}.vulnerability-cards{grid-template-columns:1fr 1fr}}
+.household-pyramid-panel{margin-bottom:17px;overflow:hidden}.household-pyramid-panel-head{align-items:flex-start}.household-pyramid-total{flex:0 0 auto;padding:6px 9px;border-radius:9px;background:var(--rose-soft);color:var(--rose-deep);font-size:10px;font-weight:700}.household-pyramid-headings,.household-pyramid-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.78fr) minmax(0,1fr);column-gap:12px;align-items:center}.household-pyramid-headings{margin:2px 4px 7px;color:var(--muted);font-size:9px;font-weight:600}.household-pyramid-rows{display:grid;gap:3px}.household-pyramid-row{width:100%;padding:6px 4px;border:1px solid transparent;border-radius:10px;background:transparent;text-align:left;transition:background .16s,border-color .16s}.household-pyramid-row:hover,.household-pyramid-row:focus-visible,.household-pyramid-row.is-selected{background:var(--rose-soft);border-color:var(--pink-line);outline:none}.household-pyramid-target-side,.household-pyramid-survey-side{display:grid;align-items:center;gap:7px;min-width:0}.household-pyramid-target-side{grid-template-columns:36px minmax(0,1fr)}.household-pyramid-survey-side{grid-template-columns:minmax(0,1fr) 36px}.household-pyramid-value{font:700 10px var(--font-latin);color:var(--ink);font-variant-numeric:tabular-nums}.household-pyramid-target-side .household-pyramid-value{text-align:right}.household-pyramid-track{position:relative;height:12px;overflow:hidden;border-radius:99px;background:var(--chart-track)}.household-pyramid-target-side .household-pyramid-track{display:flex;justify-content:flex-end}.household-pyramid-bar{display:block;height:100%;border-radius:inherit}.household-pyramid-bar.target{background:linear-gradient(90deg,#F7D5E4,#E9A8C4)}.household-pyramid-bar.surveyed{position:relative;background:linear-gradient(90deg,var(--secondary),var(--primary))}.household-pyramid-bar.vulnerable{position:absolute;inset:0 auto 0 0;background:var(--rose-deep);opacity:.88}.household-pyramid-village{text-align:center;line-height:1.2}.household-pyramid-village b{display:block;color:var(--ink);font-size:10px}.household-pyramid-village small{display:block;margin-top:2px;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.household-pyramid-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:12px 0 0;color:var(--muted);font-size:9px}.household-pyramid-legend span{display:inline-flex;align-items:center;gap:5px}.household-pyramid-swatch{width:9px;height:9px;border-radius:50%;background:#E9A8C4}.household-pyramid-swatch.surveyed{background:var(--primary)}.household-pyramid-swatch.vulnerable{background:var(--rose-deep)}.household-pyramid-detail{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.68);color:var(--muted);font-size:10px}.household-pyramid-detail>b{color:var(--ink)}.household-pyramid-detail>span:not(:first-child){padding:4px 7px;border-radius:7px;background:var(--neutral-soft)}.household-pyramid-detail strong{color:var(--rose-deep)}
+@media(max-width:760px){.household-pyramid-panel-head{align-items:flex-start;flex-direction:column;gap:7px}.household-pyramid-headings,.household-pyramid-row{grid-template-columns:minmax(0,1fr) minmax(92px,.72fr) minmax(0,1fr);column-gap:6px}.household-pyramid-target-side{grid-template-columns:30px minmax(0,1fr)}.household-pyramid-survey-side{grid-template-columns:minmax(0,1fr) 30px}.household-pyramid-value{font-size:9px}.household-pyramid-village b{font-size:9px}.household-pyramid-village small{font-size:8px}.household-pyramid-legend{gap:8px}.household-pyramid-legend span{font-size:8px}}
 </style>
 </head>
 <body>
@@ -106,12 +108,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
   <div class="dashboard-filter-row"><label for="dashboardMooFilter">หมู่บ้านที่แสดง</label><select id="dashboardMooFilter" class="select-small"><option value="all">ภาพรวมทั้ง 9 หมู่บ้าน</option></select><button class="btn btn-light hidden" id="editVillageTargetsBtn" type="button" onclick="openVillageTargetsModal()">ตั้งเป้าหมายหลังคาเรือน</button></div>
   <section class="survey-progress-card panel"><div class="survey-progress-copy"><div class="eyebrow">SURVEY COVERAGE</div><h2 id="surveyProgressTitle">สำรวจแล้ว 0 จาก 1,482 หลังคาเรือน</h2><p id="surveyProgressHint">ภาพรวมเป้าหมายทั้ง 9 หมู่บ้าน</p><div class="survey-progress-track" role="progressbar" id="surveyProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="surveyProgressFill"></span></div></div><div class="survey-progress-number"><strong id="surveyProgressPercent">0.0%</strong><span id="surveyProgressCount">0 / 1,482 หลังคาเรือน</span></div></section>
   <section class="panel village-progress-panel"><div class="panel-head"><div><div class="panel-title">ความคืบหน้ารายหมู่บ้าน</div><div class="panel-sub">จำนวนหลังคาเรือนที่สำรวจแล้ว เทียบกับเป้าหมาย</div></div></div><div class="village-progress-grid" id="villageProgressGrid"></div></section>
+  <section class="panel household-pyramid-panel">
+    <div class="panel-head household-pyramid-panel-head"><div><div class="panel-title">พีระมิดหลังคาเรือน (Household Pyramid)</div><div class="panel-sub">เป้าหมายเทียบกับบ้านที่สำรวจและบ้านที่พบกลุ่มเปราะบาง · ใช้ตัวกรองหมู่บ้านด้านบน</div></div><span class="household-pyramid-total" id="householdPyramidTotal">รวม 1,482 หลังคาเรือน</span></div>
+    <div class="household-pyramid-headings" aria-hidden="true"><span>เป้าหมายทั้งหมด</span><span>หมู่บ้าน</span><span>สำรวจแล้ว</span></div>
+    <div class="household-pyramid-rows" id="householdPyramidRows"></div>
+    <div class="household-pyramid-legend" aria-label="คำอธิบายกราฟ"><span><i class="household-pyramid-swatch target"></i>เป้าหมาย</span><span><i class="household-pyramid-swatch surveyed"></i>สำรวจแล้ว</span><span><i class="household-pyramid-swatch vulnerable"></i>พบกลุ่มเปราะบาง</span></div>
+    <div class="household-pyramid-detail" id="householdPyramidTooltip" role="status" aria-live="polite"><span>ชี้เมาส์หรือเลือกหมู่บ้านเพื่อดูรายละเอียด</span></div>
+  </section>
   <section class="vulnerability-section"><div class="vulnerability-section-head"><div><div class="panel-title">สัดส่วนกลุ่มเปราะบางตามบ้าน</div><div class="panel-sub">แสดงจำนวนสมาชิกและหลังคาเรือนที่พบ แยกตามประเภท</div></div><div class="vulnerable-house-total"><span>บ้านที่มีกลุ่มเปราะบาง</span><b id="vulnerableHouseholdCount">0 หลังคาเรือน</b></div></div><div class="vulnerability-cards" id="vulnerabilityCards"></div></section>
   <div class="grid dashboard-demographic-grid"><div class="panel"><div class="panel-head"><div><div class="panel-title">สัดส่วนประชากรตามเพศ</div><div class="panel-sub">จำนวนและสัดส่วนผู้ที่สำรวจพบ</div></div></div><div class="dashboard-donut-wrap"><canvas id="genderChart"></canvas></div><div class="dashboard-chart-legend" id="genderChartLegend"></div></div><div class="panel"><div class="panel-head"><div><div class="panel-title">ประชากรตามช่วงอายุ</div><div class="panel-sub">จำนวนและสัดส่วนผู้ที่สำรวจพบ</div></div></div><div class="dashboard-age-chart-wrap"><canvas id="ageChart"></canvas></div></div></div>
   <div class="grid bottom-grid" id="dashboardPrivatePanels">
     <div class="panel"><div class="panel-head"><div><div class="panel-title">ผู้ป่วยที่เพิ่มล่าสุด</div><div class="panel-sub">รายการทะเบียนล่าสุดในระบบ</div></div></div><div class="table-wrap"><table class="table"><thead><tr><th>ชื่อ-สกุล</th><th>ประเภท</th><th>หมู่</th><th>ระดับติดตาม</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</td></tr></tbody></table></div></div>
     <div class="panel"><div class="panel-head"><div><div class="panel-title">รายการติดตามเร่งด่วน</div><div class="panel-sub">ผู้ป่วยที่ควรได้รับการติดตาม</div></div><span class="pill pill-red">Priority</span></div><div id="priorityList" class="empty">เข้าสู่ระบบเพื่อดูข้อมูล</div></div>
   </div>
+
   <div class="nurse-sticker" aria-hidden="true"><img src="assets/nurse-sticker.jpg" alt=""></div>
 </section>
 
@@ -1028,6 +1038,43 @@ function renderDashboardAnalytics(){
   $("vulnerableHouseholdCount").textContent=`${Number(summary.vulnerableHouseholds)||0} หลังคาเรือน`;
   $("vulnerabilityCards").innerHTML=HOUSE_GROUPS.map(group=>{const people=Number(summary.groupCounts?.[group.id])||0,houses=Number(summary.groupHouseCounts?.[group.id])||0,pct=population?people/population*100:0;return `<article class="vulnerability-card"><div class="vulnerability-card-top"><span>${esc(group.label.replace(/^กลุ่ม/,""))}</span><span>${pct.toFixed(1)}%</span></div><div class="vulnerability-card-num">${people.toLocaleString("th-TH")} <small style="font:500 10px var(--font-thai)">คน</small></div><div class="vulnerability-card-foot">${houses.toLocaleString("th-TH")} หลังคาเรือน</div></article>`}).join("");
   drawDemographicCharts(stats);
+  renderHouseholdPyramid();
+}
+function householdPyramidVillageRows(){
+  const publicRows=state.publicSummary?.villages||[];
+  return villageRows().map(village=>{
+    const summary=isAdmin()?getDashboardAggregate(village.moo):(publicRows.find(item=>normalizeMoo(item.moo)===village.moo)||{});
+    return{moo:village.moo,name:village.name,targetHouseholds:Number(village.targetHouseholds)||0,surveyed:Number(summary.houseCount)||0,vulnerable:Number(summary.vulnerableHouseholds)||0};
+  }).sort((left,right)=>right.targetHouseholds-left.targetHouseholds||Number(left.moo)-Number(right.moo));
+}
+function householdPyramidPercent(value,total){return total?((Number(value)||0)/total*100).toFixed(1):"0.0"}
+function householdPyramidTooltipText(village){return "เป้าหมายทั้งหมด: "+village.targetHouseholds.toLocaleString("th-TH")+" หลังคาเรือน · สำรวจแล้ว: "+village.surveyed.toLocaleString("th-TH")+" ("+householdPyramidPercent(village.surveyed,village.targetHouseholds)+"% ของเป้าหมาย) · พบกลุ่มเปราะบาง: "+village.vulnerable.toLocaleString("th-TH")+" ("+householdPyramidPercent(village.vulnerable,village.targetHouseholds)+"% ของเป้าหมาย; "+householdPyramidPercent(village.vulnerable,village.surveyed)+"% ของที่สำรวจ)"}
+function showHouseholdPyramidTooltip(village){
+  $("householdPyramidTooltip").innerHTML='<b>หมู่ '+esc(village.moo)+' '+esc(village.name)+'</b><span>เป้าหมาย <strong>'+village.targetHouseholds.toLocaleString("th-TH")+'</strong></span><span>สำรวจแล้ว <strong>'+village.surveyed.toLocaleString("th-TH")+' ('+householdPyramidPercent(village.surveyed,village.targetHouseholds)+'%)</strong></span><span>พบกลุ่มเปราะบาง <strong>'+village.vulnerable.toLocaleString("th-TH")+' ('+householdPyramidPercent(village.vulnerable,village.targetHouseholds)+'%)</strong></span>';
+}
+function renderHouseholdPyramid(){
+  const allRows=householdPyramidVillageRows(),selected=dashboardSelectedMoo(),rows=selected==="all"?allRows:allRows.filter(village=>village.moo===selected),container=$("householdPyramidRows"),totalTarget=rows.reduce((sum,village)=>sum+village.targetHouseholds,0),scale=Math.max(1,...rows.flatMap(village=>[village.targetHouseholds,village.surveyed]));
+  $("householdPyramidTotal").textContent="รวม "+totalTarget.toLocaleString("th-TH")+" หลังคาเรือนเป้าหมาย";
+  container.innerHTML=rows.map(village=>{
+    const targetWidth=village.targetHouseholds/scale*100,surveyWidth=village.surveyed/scale*100,vulnerableWidth=village.surveyed?Math.min(100,village.vulnerable/village.surveyed*100):0,label=householdPyramidTooltipText(village);
+    return '<button type="button" class="household-pyramid-row" data-moo="'+esc(village.moo)+'" data-name="'+esc(village.name)+'" data-target="'+village.targetHouseholds+'" data-surveyed="'+village.surveyed+'" data-vulnerable="'+village.vulnerable+'" title="'+esc(label)+'" aria-label="'+esc(label)+'"><span class="household-pyramid-target-side"><span class="household-pyramid-value">'+village.targetHouseholds.toLocaleString("th-TH")+'</span><span class="household-pyramid-track"><span class="household-pyramid-bar target" style="width:'+targetWidth+'%"></span></span></span><span class="household-pyramid-village"><b>หมู่ '+esc(village.moo)+'</b><small>'+esc(village.name)+'</small></span><span class="household-pyramid-survey-side"><span class="household-pyramid-track"><span class="household-pyramid-bar surveyed" style="width:'+surveyWidth+'%"><span class="household-pyramid-bar vulnerable" style="width:'+vulnerableWidth+'%"></span></span></span><span class="household-pyramid-value">'+village.surveyed.toLocaleString("th-TH")+'</span></span></button>';
+  }).join("")||'<div class="empty">ไม่พบข้อมูลหมู่บ้าน</div>';
+  if(!container.dataset.tooltipReady){
+    const showFromEvent=event=>{
+      const button=event.target.closest(".household-pyramid-row");
+      if(button&&container.contains(button))showHouseholdPyramidTooltip({moo:button.dataset.moo,name:button.dataset.name,targetHouseholds:Number(button.dataset.target)||0,surveyed:Number(button.dataset.surveyed)||0,vulnerable:Number(button.dataset.vulnerable)||0});
+    };
+    container.addEventListener("pointerover",showFromEvent);
+    container.addEventListener("focusin",showFromEvent);
+    container.addEventListener("click",event=>{
+      const button=event.target.closest(".household-pyramid-row");
+      if(!button||!container.contains(button))return;
+      container.querySelectorAll(".household-pyramid-row.is-selected").forEach(row=>row.classList.remove("is-selected"));
+      button.classList.add("is-selected");
+      showFromEvent(event);
+    });
+    container.dataset.tooltipReady="true";
+  }
 }
 function drawDemographicCharts(stats={}){
   if(typeof Chart==="undefined")return;
